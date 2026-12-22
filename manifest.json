@@ -2,8 +2,8 @@
  "name": "Order Chaser",
  "short_name": "Order Chaser",
  "display": "standalone",
- "background_color": "#0f3d35",
- "theme_color": "#0f3d35",
+ "background_color": "#0d2f29",
+ "theme_color": "#0d2f29",
  "icons": [
   {
    "src": "icon-192.png",

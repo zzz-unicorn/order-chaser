@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0f3d35">
+<meta name="theme-color" content="#0d2f29">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Order Chaser">
@@ -487,6 +487,9 @@ body { height: 100dvh; overscroll-behavior: none; -webkit-tap-highlight-color: t
 #gate .gerr { min-height: 22px; margin: 12px 0 0; color: #ffc9c2; font-weight: 600; }
 #whoPop { right: 12px; top: 54px; width: 240px; } #whoPop button { width: 100%; margin-top: 8px; }
 
+.callto { display: inline-block; margin-top: 3px; padding: 2px 10px; border: 1px solid #9fd3b3; border-radius: 999px; background: var(--ord-bg); color: var(--ord); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; text-decoration: none; white-space: nowrap; }
+.callto.textto { border-color: #a9c3f0; background: #e6eefb; color: #2b4ea2; cursor: pointer; } .ctt { display: flex; flex-wrap: wrap; gap: 0 6px; } #wkSub .ctt { display: inline-flex; margin-right: 8px; }
+#omCall { padding: 6px 8px; } #omCall .ctt { flex-wrap: nowrap; margin-bottom: 4px; } #omCall .callto { flex: 1; margin: 0; padding: 8px 10px; border-radius: 8px; font-size: 14px; text-align: center; } #omCall .textto { flex: 0 0 auto; width: auto; min-height: 0; border: 1px solid #a9c3f0; background: #e6eefb; }
 /* only used on a phone (below); on a computer the groups lay out as if they weren't there */
 .sheet { display: contents; } .sheet > .shd, #pgTitle, #hdBtns, #nowBar, #veil, .signrow { display: none; }
 
@@ -562,6 +565,8 @@ body { height: 100dvh; overscroll-behavior: none; -webkit-tap-highlight-color: t
   /* Order list */
   .ocols { padding: 0 0 12px; gap: 8px; grid-template-columns: minmax(0, 1fr); } .ovan { border-width: 1px 0; border-radius: 0; } .ovan .vh { top: 0; padding: 7px 12px; } .ovan .vh b, .ovan .vh .sub, .ovan .vh .pc { white-space: nowrap; } .ocols > .sub, .ocols > .card, .ocols > .wssum, .gapday { margin: 8px 10px 0; } .ocols > .wssum { padding: 0; }
   .orow { grid-template-columns: 38px 24px minmax(0,1fr) auto 38px; min-height: 52px; padding: 4px 4px 4px 10px; } .orow .tick, .wsr .tick { width: 34px; height: 34px; font-size: 19px; } .wsr { grid-template-columns: 38px 30px minmax(0,1fr) auto; }
+  .callto { padding: 6px 13px; margin: 4px 0 2px; font-size: 14px; } #omCall .callto { padding: 12px; font-size: 15px; }
+  #clientTable td:nth-child(2) { display: contents; } #clientTable td .name { grid-column: 2; grid-row: 1; align-self: center; } #clientTable td .ctt { grid-column: 2 / -1; grid-row: 2; }
   .orow .nl { row-gap: 0; } body.find #oBody:has([data-ref]) .ovan:not(:has([data-ref])) { display: none; }   /* searching: only the runs with a match */
   .orow .more { min-height: 44px; font-size: 22px; } .orow .nl { flex-wrap: wrap; } .orow .nl > b, .orow .addr, .orow .oline { white-space: normal; }
 
@@ -584,6 +589,87 @@ body { height: 100dvh; overscroll-behavior: none; -webkit-tap-highlight-color: t
   header { padding-top: 0; padding-bottom: 0; } #hdBtns button { height: 38px; }
   body > nav button { min-height: 36px; padding: 4px 2px; } body > nav button::before { display: inline; font-size: 14px; margin-right: 5px; } body > nav .count { position: static; margin-left: 5px; }
   .phonewarn { padding-top: 3px; padding-bottom: 3px; }
+}
+
+/* ==== the look (web app only): one place for colours, type, corners, shadows and icons. Layout is in shell.css. ==== */
+:root {
+  --ink: #13201c; --muted: #596661; --faint: #72807a; --line: #dfe5e2; --line-soft: #ebefed; --bg: #f3f6f4; --surface: #fff;
+  --accent: #0c6e5b; --accent-soft: #e0f1ec; --wait: #c2202c; --wait-bg: #fdeaea; --rep: #8a5a00; --rep-bg: #fdf1cf; --ord: #11763a; --ord-bg: #def4e6; --none: #55615c; --none-bg: #edf1ef;
+  --radius: 14px; --deep: #0d2f29; --lift: 0 1px 2px rgba(13,47,41,.05), 0 4px 14px rgba(13,47,41,.05); --float: 0 12px 40px rgba(13,47,41,.2);
+  --i-today: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M8.3 12.3l2.6 2.6 4.9-5.3'/%3E%3C/svg%3E");
+  --i-clients: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8.2' r='3.4'/%3E%3Cpath d='M2.8 19.5c.4-3.6 2.9-5.6 6.2-5.6s5.8 2 6.2 5.6M15.8 5.1a3.3 3.3 0 0 1 0 6.2M18 14.3c1.9.8 3 2.6 3.2 5.2'/%3E%3C/svg%3E");
+  --i-orders: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.5h11v10h-11zM13.5 10h4l3.5 3.3v3.2h-7.5z'/%3E%3Ccircle cx='6.8' cy='17.5' r='1.9' fill='white'/%3E%3Ccircle cx='17' cy='17.5' r='1.9' fill='white'/%3E%3C/svg%3E");
+  --i-messages: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-8.5L7 20.5V17H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 5z'/%3E%3C/svg%3E");
+  --i-controls: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M5 3.5v8M5 16v4.5M12 3.5V7M12 11.5v9M19 3.5v10M19 18v2.5'/%3E%3Ccircle cx='5' cy='13.7' r='2.2'/%3E%3Ccircle cx='12' cy='9.2' r='2.2'/%3E%3Ccircle cx='19' cy='15.7' r='2.2'/%3E%3C/svg%3E");
+  --i-call: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3.5h3.5l1.8 4.5-2.3 1.5a12 12 0 0 0 5.5 5.5l1.5-2.3 4.5 1.8V18a2.5 2.5 0 0 1-2.7 2.5A16 16 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z'/%3E%3C/svg%3E");
+}
+body { font-family: Inter, system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+#pgTitle, .brand, h3, .drawer .hd, .shd, #gate h1 { letter-spacing: -.02em; }
+.num, .count, .n, .sq, .loaded, .odays { font-variant-numeric: tabular-nums; }
+button, .btn, a.callto { transition: background .15s, border-color .15s, box-shadow .15s, transform .08s; } .btn:active, .callto:active, .tick:active, .choice button:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation-duration: .01ms !important; } }
+:focus-visible { outline-offset: 2px; }
+
+/* buttons and boxes */
+.btn { border-radius: 10px; } .btn.primary { box-shadow: 0 1px 2px rgba(13,47,41,.25); } .btn.primary:hover:not(:disabled) { filter: none; background: #0a5c4c; }
+.btn.ord { background: var(--ord-bg); border-color: transparent; } .btn.ord:hover:not(:disabled) { background: #cdecd8; } .btn.none { background: var(--none-bg); border-color: transparent; } .btn.none:hover:not(:disabled) { background: #e1e7e4; }
+.btn.sendnow { background: var(--accent); border-color: var(--accent); color: #fff; } .btn.sendnow:hover:not(:disabled) { background: #0a5c4c; }
+.search, select, input.t, textarea.t, .tt select, .tt input[type=time], .tt input.msg { border-radius: 10px; }
+input:not([type=checkbox]):focus-visible, select:focus-visible, textarea:focus-visible { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(12,110,91,.16); }
+input[type=checkbox] { accent-color: var(--accent); }
+.tabs, .odays { border-radius: 12px; background: #e6ebe8; } .tabs button, .odays button { border-radius: 9px; } .tabs button[aria-pressed="true"], .odays button[aria-pressed="true"] { box-shadow: 0 1px 3px rgba(13,47,41,.16); } .odays button small { color: var(--muted); }
+.days button, .seg button, .choice button { border-radius: 10px; } .days button[aria-pressed="false"], .seg button[aria-pressed="false"] { color: var(--muted); }
+.card, .ovan, .tablewrap, .splist, .issue, details.fold, .rsitem { border-color: var(--line-soft); border-radius: var(--radius); } .card, .ovan, .tablewrap { box-shadow: var(--lift); } .card { padding: 18px 20px; } .card h3 { font-size: 16px; } .card p.help { line-height: 1.5; }
+.pill { padding: 3px 10px; } .tag, .ptag, .misstag, .gaptag, .duptag, .runtag { border-radius: 6px; } .count { font-weight: 600; }
+.orow .tick, .wsr .tick { border-radius: 9px; border-color: #c5cfca; } .mk { border-radius: 8px; padding: 3px 8px; } .ovan .vh { background: var(--surface); } .ovan .vh .bar { height: 5px; }
+.callto { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-color: transparent; }
+.callto::before { content: ''; flex: none; width: 1.1em; height: 1.1em; background: currentColor; -webkit-mask: var(--i-call) center / contain no-repeat; mask: var(--i-call) center / contain no-repeat; } .callto.textto::before { -webkit-mask-image: var(--i-messages); mask-image: var(--i-messages); } .callto.textto, #omCall .textto { border-color: transparent; } #omCall .textto { display: inline-flex; }
+.phonewarn { border-bottom: 0; } .toast { border-radius: 12px; background: var(--deep); padding: 12px 18px; font-weight: 600; } .toast.bad { background: var(--wait); }
+.pop, .msgpop { border: 0; border-radius: 16px; box-shadow: var(--float); } .drawer { box-shadow: var(--float); } .drawer .hd { font-size: 18px; } .scrim { background: rgba(13,47,41,.42); }
+.omenu .ic { filter: grayscale(1); opacity: .75; } .omenu button { border-radius: 10px; }
+.empty { font-size: 15px; } button.x, .splist .top button:not(.btn) { border: 0; background: none; color: var(--muted); font-size: 20px; }
+
+/* sign-in */
+#gate { background: radial-gradient(120% 70% at 50% 0, #14594b, #0d2f29 75%); } #gate h1 { font-size: 28px; } #gate img { box-shadow: 0 10px 30px rgba(0,0,0,.35); } #gate input { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.22); border-radius: 14px; } #gate input::placeholder { color: #a9c8c0; } #gate input:focus-visible { border-color: #7fe0c5; box-shadow: 0 0 0 3px rgba(127,224,197,.25); } #gate button { border-radius: 14px; background: #7fe0c5; }
+
+/* tab icons */
+body > nav button::before { content: '' !important; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=clients] { --i: var(--i-clients); } body > nav [data-tab=orders] { --i: var(--i-orders); } body > nav [data-tab=messages] { --i: var(--i-messages); } body > nav [data-tab=controls] { --i: var(--i-controls); }
+
+/* ---- phone ---- */
+@media (max-width: 820px), (max-height: 500px) and (pointer: coarse) {
+  header { background: var(--bg); border-bottom: 0; padding-left: 16px; } #pgTitle { font-size: 21px; } #refresh { color: var(--muted); }
+  #textsBtn span { padding: 7px 12px; } .phonewarn { margin: 2px 10px 4px; border-radius: 12px; } #nowBar.show, #offbar { margin: 2px 10px 4px; border-radius: 12px; border-bottom: 0; }
+  #hdBtns .dot { border-color: var(--bg); }
+  .toolbar { border: 0; background: none; } .tablewrap { box-shadow: none; border: 0; }
+  #todayTable tbody tr, #clientTable tbody tr { border-color: transparent; border-radius: 16px; box-shadow: var(--lift); padding: 12px 12px; margin: 8px 10px; } .linkname { font-size: 17px; letter-spacing: -.01em; text-decoration: none; }
+  #todayTable td:nth-child(3) { display: contents; } #todayTable td:nth-child(3) > .name { grid-column: 2; grid-row: 1; } #todayTable td:nth-child(3) > :not(.name) { grid-column: 2 / -1; justify-self: start; } #todayTable td:nth-child(3) > .ctt { grid-row: 2; } #todayTable td:nth-child(4) { grid-row: auto; }
+  #todayTable td.actions .btn { min-height: 46px; border-radius: 12px; font-size: 15px; }
+  .ovan { box-shadow: none; border-radius: 0; border-color: var(--line-soft); } .orow { padding-top: 7px; padding-bottom: 7px; } .orow .nl > b, .wsr .nm b { font-size: 15.5px; letter-spacing: -.01em; } .orow .tick, .wsr .tick { border-radius: 11px; }
+  .ctlnav { border-bottom: 0; background: none; } .ctlnav button { border-radius: 10px; } .ctlpane { padding-top: 6px; }
+  .sheet.show { animation: rise .22s cubic-bezier(.2,.8,.2,1); border-radius: 24px 24px 0 0; box-shadow: var(--float); padding-top: 18px; } .sheet.show::before { content: ''; position: absolute; top: 8px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 4px; background: #cfd8d3; } .sheet .btn { border-radius: 14px; }
+  .pop.show, .msgpop.show { animation: rise .2s cubic-bezier(.2,.8,.2,1); border-radius: 22px; }
+  @keyframes rise { from { transform: translateY(28px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .drawer .ft .btn { min-height: 46px; border-radius: 12px; } .drawer .ft .btn.primary { flex: 1; }
+  body > nav { background: var(--surface); border-top: 0; box-shadow: 0 -1px 0 var(--line-soft), 0 -6px 20px rgba(13,47,41,.05); padding-top: 5px; }
+  body > nav button { border-top: 0; padding: 0 2px 6px; font-size: 11.5px; color: var(--muted); } body > nav button::before { width: 23px; height: 23px; margin: 5px auto 5px; }
+  body > nav button::after { content: ''; position: absolute; z-index: -1; top: 1px; left: 50%; width: 54px; height: 31px; margin-left: -27px; border-radius: 16px; } body > nav button { z-index: 0; } body > nav button[aria-selected="true"]::after { background: var(--accent-soft); }
+  body > nav .count { top: 0; box-shadow: 0 0 0 2px var(--surface); }
+}
+@media (max-height: 500px) and (pointer: coarse) { body > nav button::before { width: 17px; height: 17px; margin: 0 5px 0 0; vertical-align: -4px; display: inline-block; } body > nav button::after { display: none; } #pgTitle { font-size: 17px; } }
+
+/* ---- computer: the tabs become a sidebar ---- */
+@media screen and (min-width: 821px) and (min-height: 501px), screen and (min-width: 821px) and (pointer: fine) {
+  body { display: grid; grid-template-columns: 192px minmax(0,1fr); grid-template-rows: auto auto auto auto minmax(0,1fr); }
+  body > * { grid-column: 2; } body > header { grid-row: 1; } body > #offbar { grid-row: 2; } body > #blockWarn { grid-row: 3; } body > #phoneWarn { grid-row: 4; } body > main { grid-row: 5; }
+  body > nav { grid-column: 1; grid-row: 1 / -1; flex-direction: column; gap: 4px; padding: 76px 12px 16px; background: var(--deep); border: 0; position: relative; }
+  body > nav::before { content: 'Order Chaser'; position: absolute; top: 22px; left: 24px; color: #fff; font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
+  body > nav button { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border: 0; border-radius: 10px; color: #a9c4bc; font-size: 14px; text-align: left; } body > nav button::before { flex: none; width: 20px; height: 20px; } body > nav button:hover { background: rgba(255,255,255,.06); color: #fff; }
+  body > nav button[aria-selected="true"] { background: rgba(127,224,197,.16); color: #fff; } body > nav .count { margin-left: auto; } body > nav .count:not(.hot):not(#cntOrders) { background: rgba(255,255,255,.12); color: #cfe2dc; }
+  header { background: var(--bg); border-bottom: 0; padding: 14px 20px 6px; } .brand { font-size: 0; } .brand small { font-size: 14px; font-weight: 600; color: var(--ink); letter-spacing: 0; } .autobox { background: var(--surface); }
+  .phonewarn, #offbar { margin: 6px 20px 0; border-radius: 12px; border-bottom: 0; } .toolbar, .otb { padding-left: 20px; padding-right: 20px; } .tablewrap { margin: 0 20px 20px; } .ocols { padding: 14px 20px 20px; gap: 14px; } .bulk { margin-left: 20px; margin-right: 20px; }
+  .orow .oline, .orow .addr { white-space: normal; } .ovan .vh { top: -14px; padding: 12px 14px; } th { background: var(--surface); padding: 12px 12px; } td { padding: 10px 12px; } .toolbar, .otb .tabs { font-size: 13px; }
+  .ctlnav { padding-left: 20px; width: 184px; } .ctlnav button[aria-selected="true"] { color: var(--accent); }
 }
 </style>
 </head>
@@ -1035,6 +1121,7 @@ body { height: 100dvh; overscroll-behavior: none; -webkit-tap-highlight-color: t
   var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   var STATUSES = ['Waiting', 'Replied - check', 'Ordered', 'No order'];
   var SCHEDULES = ['Set days', 'Every X days', 'Daily', 'Specials only', 'Paused'];
+  window.__panel = { clients: function () { return S ? S.clients : []; }, route: routeByRef, fmt: fmtMobile };   // for the Call buttons
   var S = null;                         // last state from the sheet
   var ui = { tStatus: 'Waiting', tDate: '', tSearch: '', tContact: '', cSearch: '', cSched: '', cSort: '', cContact: '', cSpecial: '' };
   var tSel = {}, cSel = {};              // selections, keyed
@@ -3910,11 +3997,64 @@ body { height: 100dvh; overscroll-behavior: none; -webkit-tap-highlight-color: t
     $('moreBtn').lastChild.hidden = !look.some(function (id) { return shown($(id)) && parseInt($(id).querySelector('.count').textContent, 10) > 0; });
   }
 
+  /* ---------- calling (tel: links: the phone or computer in your hand makes the call) and texting (opens Messages) ---------- */
+  function dial(m) { m = String(m || '').replace(/[^\d+]/g, ''); return /^\+?\d{6,}$/.test(m) ? m : ''; }
+  function callLink(m, name, text) {
+    var a = D.createElement('a'); a.className = 'callto'; a.href = 'tel:' + dial(m); a.textContent = text || window.__panel.fmt(m); a.setAttribute('aria-label', 'Call ' + name); return a;
+  }
+  function contact(m, name, text) {              // Call, and Text for numbers that can get one
+    var s = D.createElement('span'); s.className = 'ctt'; s.appendChild(callLink(m, name, text));
+    if (/^(0?4|\+|614)/.test(dial(m))) {
+      var b = D.createElement('button'); b.type = 'button'; b.className = 'callto textto'; b.textContent = 'Text'; b.setAttribute('aria-label', 'Text ' + name);
+      b.onclick = function (e) { e.stopPropagation(); openText(dial(m)); }; s.appendChild(b);
+    }
+    return s;
+  }
+  var from = null;                               // where a Text button was pressed: Back in that conversation returns there
+  function openText(m) {
+    var was = { tab: tab(), week: $('weekDrawer').classList.contains('show') };   // the week view keeps choices not saved yet
+    ['weekDrawer', 'scrim', 'oMenu'].forEach(function (id) { $(id).classList.remove('show'); });
+    D.querySelector('body > nav [data-tab=messages]').click(); from = was;
+    var w = msgWin(); if (w && w.openFor) w.openFor(m); else { window.__messages.first = m; loadMessages(); }
+  }
+  window.__messages.back = function () {
+    var f = from; from = null; if (!f) return;
+    D.querySelector('body > nav [data-tab=' + f.tab + ']').click();
+    if (f.week) { $('scrim').classList.add('show'); $('weekDrawer').classList.add('show'); }
+  };
+  window.__messages.stay = function () { from = null; };
+  function callButtons() {                       // Today and Clients: the number under the name becomes the button
+    D.querySelectorAll('#todayTable [data-week], #clientTable [data-week]').forEach(function (b) {
+      var cell = b.closest('td'), k = b.dataset.week, i = k.indexOf('|'), m = k.slice(0, i), old = cell.querySelector('.name + .sub, .name + a.phone');
+      if (old && dial(m)) old.replaceWith(contact(m, k.slice(i + 1)));
+    });
+  }
+  function menuCalls(ref) {                      // Order list ⋯ menu: every number the client list has for this customer
+    var r = window.__panel.route(ref), box = $('omCall'), seen = {}; box.textContent = ''; if (!r) return;
+    var add = function (m, name) { var d = dial(m); if (!d || seen[d]) return; seen[d] = 1; box.appendChild(contact(m, name, 'Call ' + window.__panel.fmt(m))); };
+    window.__panel.clients().forEach(function (c) { if ((r.shop && c.name.trim().toLowerCase() === r.shop) || (r.id && String(c.id) === String(r.id))) add(c.mobile, c.name); });
+    add(r.phone, r.name);
+    if (!box.firstChild) box.innerHTML = '<div class="sub">No phone number for this customer</div>';
+  }
+  window.__messages.canCall = function (m) { return !!dial(m); };
+  window.__messages.call = function (m) { var a = callLink(m, ''); a.hidden = true; D.body.appendChild(a); a.click(); a.remove(); };
+  function calls() {
+    $('omDay').insertAdjacentHTML('beforebegin', '<div id="omCall"></div>');
+    D.addEventListener('click', function (e) { var b = e.target.closest('[data-omenu]'); if (b) menuCalls(b.dataset.omenu); }, true);
+    D.addEventListener('click', function (e) { if (e.target.closest('a[href^="tel:"]')) { leaving = true; setTimeout(function () { leaving = false; }, 1500); } }, true);   // dialling isn't leaving the page
+    var o = new MutationObserver(function () {
+      var x = $('wkSub'); if (x.querySelector('.callto') || !x.textContent) return;
+      var p = x.textContent.split(' · '); if (!dial(p[0])) return;
+      x.textContent = p.length > 1 ? p.slice(1).join(' · ') : ''; x.insertBefore(contact(p[0], 'this client'), x.firstChild);
+    }); o.observe($('wkSub'), { childList: true });
+    var t = new MutationObserver(callButtons); t.observe($('todayTable'), { childList: true }); t.observe($('clientTable'), { childList: true });
+  }
+
   /* ---------- the panel itself ---------- */
   function start(state) {
     gate(''); running = true; if (state) window.__INIT = state;
     $('whoName').textContent = store('webName') || ''; $('whoBtn').innerHTML = '👤<span class="nm"></span>'; $('whoBtn').lastChild.textContent = ' ' + (store('webName') || '');
-    groups();
+    groups(); calls();
     var s = D.createElement('script'); s.textContent = $('main').textContent; D.body.appendChild(s);
     setTimeout(loadMessages, 1500);
     history.replaceState({ base: 1 }, ''); history.pushState({ app: 1 }, '');
@@ -3924,7 +4064,7 @@ body { height: 100dvh; overscroll-behavior: none; -webkit-tap-highlight-color: t
   D.addEventListener('touchstart', function () { if (running) wake(); }, { passive: true });
   window.addEventListener('online', function () { if (running) $('refresh').click(); });
   $('offRetry').onclick = function () { $('refresh').click(); };
-  D.querySelector('body > nav').addEventListener('click', function (e) { if (e.target.closest('[data-tab=messages]')) setTimeout(loadMessages, 0); });
+  D.querySelector('body > nav').addEventListener('click', function (e) { if (e.target.closest('[data-tab]')) from = null; if (e.target.closest('[data-tab=messages]')) setTimeout(loadMessages, 0); });
   $('whoBtn').onclick = function (e) { e.stopPropagation(); $('whoPop').classList.toggle('show'); };
   D.addEventListener('click', function (e) { if (!$('whoPop').contains(e.target)) $('whoPop').classList.remove('show'); });
   $('signOut').onclick = function () {

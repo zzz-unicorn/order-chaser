@@ -102,6 +102,7 @@ body.light ::-webkit-scrollbar-thumb{background:#cfd4dd}
 /* ---- added for the web app ---- */
 body{height:100dvh}
 #backBtn{display:none}
+#head .mu.call{margin-left:8px;background:#1f8a53!important;color:#fff!important}
 @media (max-width:820px){
   input,textarea{font-size:16px !important}
   #top{padding:8px 12px;gap:8px}#top b{flex:1}#phone{font-size:11px;margin:0;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -112,12 +113,24 @@ body{height:100dvh}
   body.open #left,body.open #top{display:none}body.open #right{display:flex}
   .c{padding:12px}.c .l{-webkit-line-clamp:3}
   #backBtn{display:block;position:absolute;left:8px;top:8px;z-index:4;padding:6px 14px;font-size:20px;line-height:1.2}
-  #right{position:relative}#head{padding:12px 12px 12px 66px;min-height:56px}#head span{display:block;margin:0}
+  #right{position:relative}#head{padding:12px 12px 12px 66px;min-height:56px}#head span{display:block;margin:0}#head .mu{padding:9px 12px}
   .m{max-width:84%;font-size:15px}.m img.pv{max-width:100%}
   #new{padding:12px 12px 12px 66px}#new input{width:100%;margin:6px 0}
   #compose{padding:8px;gap:6px}#txt{height:52px;min-width:0}#emoBtn,#picBtn{padding:9px 7px}#emo{max-width:calc(100vw - 28px)}
 }
-</style></head><body>
+/* same look as the rest of the app (theme.css) */
+:root{--accent:#2fae90;--accent-soft:#173a33;--out:#0c6e5b;--bg:#0c1513;--card:#121e1b;--field:#1b2a26;--line:#22332e}
+body.light{--bg:#f3f6f4;--ink:#13201c;--muted:#596661;--line:#e6ebe8;--accent:#0c6e5b;--accent-soft:#e0f1ec;--out:#0c6e5b;--field:#eaefec}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI Variable Text","Segoe UI",Roboto,Arial,sans-serif}
+#top{background:var(--bg);border-bottom:0}#top b,#head{letter-spacing:-.02em}#top b{font-size:21px}
+#thread{background:#0f1917}body.light #thread{background:#f7f9f8}.m.In{background:#1b2a26;border-color:#263a34}body.light .m.In{border-color:#e6ebe8}
+button{border-color:transparent}button.main:hover,body.light button.main:hover{background:#0a5c4c}#head .mu:hover{background:var(--accent-soft)}body.light #head .mu:hover{background:#d0e8e1}
+.c{border-radius:14px}.c .n{font-size:15px;letter-spacing:-.01em}.m{border-radius:20px}#search,#txt{border-radius:14px}#msg,body.light #msg{color:var(--accent)}body.light #new{background:#f7f9f8}
+#head .mu.call{background:#0c6e5b!important;display:inline-flex;align-items:center;gap:6px}
+#head .mu.call::before{content:'';width:1.1em;height:1.1em;background:currentColor;-webkit-mask:var(--i-call) center/contain no-repeat;mask:var(--i-call) center/contain no-repeat}
+@media (min-width:821px){#main{padding:4px 20px 20px;gap:14px}#top{padding:10px 20px}}
+@media (max-width:820px){#top{flex-wrap:wrap}#phone.late{order:9;flex:1 0 100%;max-width:none;white-space:normal;border-radius:12px;padding:7px 12px}#phone:not(.late){width:10px;height:10px;padding:0;font-size:0;background:#2e9d63!important}#left{background:var(--bg)}.c{background:var(--card);margin:0 4px 8px;box-shadow:0 1px 2px rgba(13,47,41,.05),0 4px 14px rgba(13,47,41,.05)}#search{background:var(--card)}#backBtn{border-radius:12px}}
+:root{--i-call:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3.5h3.5l1.8 4.5-2.3 1.5a12 12 0 0 0 5.5 5.5l1.5-2.3 4.5 1.8V18a2.5 2.5 0 0 1-2.7 2.5A16 16 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z'/%3E%3C/svg%3E")}</style></head><body>
 <div id="top"><b id="ttl">Messages</b>
   <button onclick="newMsg()">+ New message</button>
   <button id="themeBtn" onclick="toggleTheme()" title="Switch between light and dark">☀️ Light</button>
@@ -256,18 +269,32 @@ if(INIT&&INIT.list)apply(INIT); else refresh(); setInterval(refresh,8000);
 document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible')refresh(); });
 /* ---- added for the web app: one pane at a time on a phone, unread number on the tab ---- */
 (function () {
-  var b = document.createElement('button'); b.id = 'backBtn'; b.textContent = '‹'; b.setAttribute('aria-label', 'Back to conversations'); b.onclick = function () { closeThread(); };
+  var h = hide, b = document.createElement('button'); b.id = 'backBtn'; b.textContent = '‹'; b.setAttribute('aria-label', 'Back to conversations'); b.onclick = function () { closeThread(); };
   $('right').appendChild(b);
   function show(on) { document.body.classList.toggle('open', on); }
-  var o = openC; openC = function (m) { show(true); o(m); };
+  // what's typed but not sent stays with its own conversation, so it can't go to the next customer opened
+  var drafts = {};
+  function keep() { if (cur) drafts[cur] = { t: $('txt').value, p: PIC, h: $('pic').innerHTML }; }
+  function bring(m) { var x = drafts[m] || { t: '', p: null, h: '' }; $('txt').value = x.t; PIC = x.p; $('pic').innerHTML = x.h; $('pic').classList.toggle('show', !!x.p); count(); }
+  var o = openC; openC = function (m) { if (m !== cur) { if (cur) keep(); if (cur || drafts[m]) bring(m); } h('new'); show(true); o(m); };
+  document.addEventListener('click', function (e) { if (e.target.closest('.c, #top')) parent.__messages.stay(); }, true);
+  window.openFor = function (m) {                       // a Text button on another screen
+    var k = function (x) { return String(x).replace(/\D/g, '').slice(-9); }, c = L.list.filter(function (x) { return k(x.mobile) === k(m); })[0];
+    openC(c ? c.mobile : m.replace(/^\+?61(?=4\d{8}$)/, '0').replace(/^4(?=\d{8}$)/, '04'));
+  };
   var n = newMsg; newMsg = function () { show(true); n(); };
   var u = markUnread; markUnread = function () { u(); show(false); };
   var d = drawList; drawList = function () { d(); parent.__messages.unread(LASTTOT); };
-  var h = hide; hide = function (i) { h(i); if (i === 'new' && !cur) show(false); };
+  var r = render; render = function (t, quiet) {
+    r(t, quiet); if (!parent.__messages.canCall(t.mobile)) return;
+    var c = document.createElement('button'); c.className = 'mu call'; c.textContent = 'Call'; c.onclick = function () { parent.__messages.call(t.mobile); }; $('head').insertBefore(c, $('head').firstChild);
+  };
+  hide = function (i) { h(i); if (i === 'new' && !cur) show(false); };
   window.closeThread = function () {
     if (!document.body.classList.contains('open')) return false;
-    show(false); h('new'); cur = null; $('head').textContent = 'Pick a conversation'; $('thread').innerHTML = ''; drawList(); return true;
+    keep(); $('txt').value = ''; dropPic(); count(); show(false); h('new'); cur = null; $('head').textContent = 'Pick a conversation'; $('thread').innerHTML = ''; drawList(); parent.__messages.back(); return true;
   };
   drawList();
+  if (parent.__messages.first) { openFor(parent.__messages.first); parent.__messages.first = null; }
 })();
 </script></body></html>
