@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html><head><!-- Made from Code.gs and PhoneLink.gs by build-web-app.js: change it there, not here. -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Messages</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0f1218;--card:#181c24;--ink:#e7eaf0;--muted:#8b93a5;--line:#262c38;--accent:#4c8dff;--accent-soft:#1f2b42;--out:#3a76f0;--field:#222833;--radius:14px;color-scheme:dark}
+body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);height:100vh;display:flex;flex-direction:column;background:var(--bg);-webkit-font-smoothing:antialiased}
+#top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+#top b{font-size:17px;font-weight:700;letter-spacing:-.2px}
+#ttl .badge{font-size:12px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.35)}100%{transform:scale(1)}}
+#ttl .badge.new{animation:pop .5s 2}
+#phone{margin-left:auto;font-size:12px;padding:4px 10px;border-radius:20px;background:#163323;color:#5fd38d;font-weight:600}
+#phone.late{background:#3a1c1c;color:#ff8a80}
+#main{flex:1;display:flex;min-height:0;gap:12px;padding:12px}
+#left{width:350px;background:var(--card);border-radius:var(--radius);box-shadow:0 1px 3px rgba(0,0,0,.4);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#tabs{display:flex;gap:6px;padding:10px 10px 0}
+#tabs div{flex:1;text-align:center;padding:7px 0;cursor:pointer;color:var(--muted);font-size:13px;font-weight:600;border-radius:10px}
+#tabs div:hover{background:var(--bg)}
+#tabs div.on{color:var(--accent);background:var(--accent-soft)}
+#search{margin:10px;padding:9px 12px;border:1px solid transparent;border-radius:10px;font:inherit;background:var(--field);color:var(--ink);outline:none}
+#search:focus{border-color:var(--accent)}
+#list{flex:1;overflow-y:auto;padding:0 6px 8px}
+.c{padding:10px 12px;margin:2px 0;border-radius:12px;cursor:pointer;transition:background .12s}
+.c:hover{background:var(--bg)}.c.sel{background:var(--accent-soft)}
+.c .n{display:flex;align-items:center;gap:6px;font-weight:600}
+.c .n>div{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.c .n .when{margin-left:4px}
+.c .n span{font-weight:400;color:var(--muted);font-size:12px;flex:none}
+.c .n span.badge{line-height:16px;color:#fff;font-size:11px;font-weight:700;margin-left:0}
+.c .l{color:var(--muted);font-size:13px;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;line-height:1.4;margin-top:3px;word-break:break-word}
+.c.unread .n>div{color:var(--ink)}
+.c.unread .l{color:var(--ink);font-weight:600}
+.c.unread .n>div{font-weight:700}
+.badge{display:inline-block;min-width:20px;padding:1px 6px;border-radius:10px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;text-align:center;margin-left:6px}
+.wait{background:#f5a524}
+.tag{font-size:11px;color:var(--muted);font-weight:400;margin-left:4px}
+#right{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--card);border-radius:var(--radius);box-shadow:0 1px 3px rgba(0,0,0,.4);overflow:hidden}
+#head{padding:14px 18px;border-bottom:1px solid var(--line);font-weight:700;font-size:15px;min-height:52px}
+#head span{font-weight:400;color:var(--muted);margin-left:8px;font-size:13px}
+#head .mu{float:right;font-weight:600;font-size:12px;border:0;background:var(--accent-soft);border-radius:20px;padding:5px 12px;cursor:pointer;color:var(--accent)}
+#head .mu:hover{background:#28385a}
+#thread{flex:1;overflow-y:auto;padding:18px 20px;background:#141820}
+.m{width:fit-content;max-width:68%;padding:9px 13px;border-radius:18px;margin:4px 0;white-space:pre-wrap;word-wrap:break-word;box-shadow:0 1px 1px rgba(0,0,0,.3)}
+.m.In{background:#262c38;color:var(--ink);border:1px solid #2f3645;border-bottom-left-radius:6px}
+.m.Out{background:var(--out);color:#fff;margin-left:auto;border-bottom-right-radius:6px}
+.m.Out .w{color:rgba(255,255,255,.8)}
+.m.Failed{background:#3a1c1c;color:#ffb4ab;margin-left:auto}
+.m .w{font-size:11px;color:var(--muted);margin-top:4px}
+#compose{display:flex;gap:10px;padding:12px 14px;border-top:1px solid var(--line);align-items:flex-end}
+#txt{flex:1;resize:none;height:56px;padding:10px 14px;border:1px solid transparent;border-radius:14px;font:inherit;background:var(--field);color:var(--ink);outline:none}
+#txt:focus{border-color:var(--accent)}
+button{font:inherit;font-weight:600;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);cursor:pointer;transition:background .12s}
+button:hover{background:#2a313d}
+button.main{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.main:hover{background:#245ed6}
+button:disabled{opacity:.5}
+#compose{position:relative}
+#emoBtn{padding:6px 10px;font-size:18px;line-height:1;align-self:flex-end}
+#emo{display:none;position:absolute;bottom:72px;left:14px;width:318px;max-height:240px;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.5);padding:8px;z-index:5;grid-template-columns:repeat(8,1fr);gap:2px}
+#emo.show{display:grid}
+#picBtn{padding:6px 10px;font-size:18px;line-height:1;align-self:flex-end}
+#pic{display:none;align-items:center;gap:10px;padding:10px 14px 0}
+#pic.show{display:flex}
+.m img.pv{display:block;max-width:340px;max-height:340px;border-radius:12px;margin:2px 0 4px;cursor:zoom-in}
+#big{position:fixed;inset:0;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+#big img{max-width:92%;max-height:92%;min-width:min(720px,92%);object-fit:contain;border-radius:12px}
+#pic img{height:56px;border-radius:10px}
+#pic span{color:var(--muted);font-size:12px}
+#pic button{padding:3px 10px;font-size:12px}
+#emo span{font-size:22px;text-align:center;cursor:pointer;border-radius:8px;padding:4px 0}
+#emo span:hover{background:var(--accent-soft)}
+#cnt{font-size:11px;color:var(--muted);align-self:flex-end}
+#msg{padding:8px 16px;background:var(--accent-soft);color:#a9c6ff;display:none;font-size:13px}
+#msg.err{background:#3a1c1c;color:#ff8a80}
+#new{display:none;padding:12px 18px;border-bottom:1px solid var(--line);background:#1d222c}
+#new input{padding:8px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;width:260px;outline:none;background:var(--field);color:var(--ink)}
+#new input:focus{border-color:var(--accent)}
+.empty{color:var(--muted);padding:40px;text-align:center}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:#343b49;border-radius:8px}::-webkit-scrollbar-track{background:transparent}
+#themeBtn{padding:6px 12px;font-size:13px;border-radius:20px}
+body.light{--bg:#f3f5f9;--card:#fff;--ink:#1b1f27;--muted:#6b7385;--line:#e6e9ef;--accent:#2f6fed;--accent-soft:#e8f0fe;--out:#2f6fed;--field:#eef1f6;color-scheme:light}
+body.light #phone{background:#e3f5ea;color:#146c3d}
+body.light #phone.late{background:#fdecea;color:#b3261e}
+body.light #left,body.light #right{box-shadow:0 1px 3px rgba(16,24,40,.08)}
+body.light #head .mu:hover{background:#d6e4fd}
+body.light #thread{background:#f7f8fb}
+body.light .m{box-shadow:0 1px 1px rgba(16,24,40,.06)}
+body.light .m.In{background:#fff;border-color:#e3e6ec}
+body.light .m.Failed{background:#fdecea;color:#b3261e}
+body.light button:hover{background:#e2e6ee}
+body.light button.main:hover{background:#2559c7}
+body.light #msg{color:#1a4fb8}
+body.light #msg.err{background:#fdecea;color:#b3261e}
+body.light #new{background:#f7f8fb}
+body.light #emo{box-shadow:0 8px 24px rgba(16,24,40,.15)}
+body.light ::-webkit-scrollbar-thumb{background:#cfd4dd}
+/* ---- added for the web app ---- */
+body{height:100dvh}
+#backBtn{display:none}
+@media (max-width:820px){
+  input,textarea{font-size:16px !important}
+  #top{padding:8px 12px;gap:8px}#top b{flex:1}#phone{font-size:11px;margin:0;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #top button{white-space:nowrap}#ttl .badge{display:none}
+  #themeBtn{font-size:0;padding:8px 10px}#themeBtn::first-letter{font-size:16px}
+  #main{padding:0;gap:0}#left,#right{border-radius:0;box-shadow:none}
+  #left{width:100%}#right{display:none}
+  body.open #left,body.open #top{display:none}body.open #right{display:flex}
+  .c{padding:12px}.c .l{-webkit-line-clamp:3}
+  #backBtn{display:block;position:absolute;left:8px;top:8px;z-index:4;padding:6px 14px;font-size:20px;line-height:1.2}
+  #right{position:relative}#head{padding:12px 12px 12px 66px;min-height:56px}#head span{display:block;margin:0}
+  .m{max-width:84%;font-size:15px}.m img.pv{max-width:100%}
+  #new{padding:12px 12px 12px 66px}#new input{width:100%;margin:6px 0}
+  #compose{padding:8px;gap:6px}#txt{height:52px;min-width:0}#emoBtn,#picBtn{padding:9px 7px}#emo{max-width:calc(100vw - 28px)}
+}
+</style></head><body>
+<div id="top"><b id="ttl">Messages</b>
+  <button onclick="newMsg()">+ New message</button>
+  <button id="themeBtn" onclick="toggleTheme()" title="Switch between light and dark">☀️ Light</button>
+  <span id="phone">Phone: …</span></div>
+<div id="msg"></div>
+<div id="main">
+  <div id="left">
+    <div id="tabs"><div data-t="all" class="on">All</div><div data-t="unread">Unread</div></div>
+    <input id="search" placeholder="Search name, number or text" oninput="drawList()">
+    <div id="list"><div class="empty">Loading…</div></div>
+  </div>
+  <div id="right">
+    <div id="new">To: <input id="to" list="clients" placeholder="Client name or mobile number" onkeydown="if(event.key==='Enter')pickTo()">
+      <datalist id="clients"></datalist> <button onclick="pickTo()">Open</button> <button onclick="hide('new')">Cancel</button></div>
+    <div id="head">Pick a conversation</div>
+    <div id="thread"></div>
+    <div id="pic"></div><div id="compose"><button id="emoBtn" onclick="toggleEmo(event)" title="Emoji">😊</button><button id="picBtn" onclick="$('picIn').click()" title="Attach a picture (sent as a picture message)">📎</button><input type="file" id="picIn" accept="image/*" style="display:none" onchange="pickPic(this)"><div id="emo"></div><textarea id="txt" placeholder="Type a text… (Ctrl+Enter sends)" oninput="count()" onkeydown="if(event.key==='Enter'&&(event.ctrlKey||event.metaKey))send()"></textarea>
+      <div style="display:flex;flex-direction:column;gap:4px"><button class="main" id="sendBtn" onclick="send()">Send</button><span id="cnt"></span></div></div>
+  </div>
+</div>
+<script>
+if(parent===window||!parent.__messages)location.replace('./'); var google=parent.__messages.google; var INIT=null; var LOCAL={}, LASTTOT=0, TITLE0='';
+var L={ver:'',list:[],threads:{}}, tab='all', cur=null, clients=[], busy=false;
+function $(i){return document.getElementById(i);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function hide(i){$(i).style.display='none';}
+function say(t,err){var m=$('msg');if(!t){m.style.display='none';return;}m.textContent=t;m.className=err?'err':'';m.style.display='block';if(!err)setTimeout(function(){if(m.textContent===t)m.style.display='none';},6000);}
+function run(ok){return google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){busy=false;say('Problem: '+(e&&e.message||e),true);});}
+document.querySelectorAll('#tabs div').forEach(function(d){d.onclick=function(){tab=d.getAttribute('data-t');document.querySelectorAll('#tabs div').forEach(function(x){x.className=x===d?'on':'';});drawList();};});
+function phone(p){var e=$('phone');if(!p)return;e.className=p.late?'late':'';
+  e.textContent=(p.push?'⚡ ':'')+'Phone: '+(p.never?'not connected yet – see Messages > Phone app setup code':p.late?'not seen since '+p.seen:'online')+(p.battery!=null&&p.battery!==''?' · '+p.battery+'%'+(p.charging?' ⚡':''):'')+(p.err?' · '+p.err:'');
+  e.title='Last check-in: '+p.seen+(p.ver?' · app '+p.ver:'');}
+var inFlight=false, fails=0;
+function apply(r){ phone(r.phone); if(r.same)return; L=r; if(!L.threads)L.threads={}; drawList();
+  if(cur){ var t=L.threads[cur]; if(t&&t.full)render(t,true); else loadThread(cur,true); } }
+function refresh(){ if(busy||inFlight||document.visibilityState==='hidden')return; inFlight=true;
+  google.script.run.withSuccessHandler(function(r){ inFlight=false; if(fails>=3)say(''); fails=0; apply(r); })
+    .withFailureHandler(function(e){ inFlight=false; fails++; if(fails>=3) say('Google isn\'t answering right now – still retrying… ('+(e&&e.message||e)+')',true); })
+    .plUiList(L.ver); }
+function drawList(){
+  var q=$('search').value.toLowerCase().trim(), h='';
+  var tot=0;
+  L.list.forEach(function(c){ if(c.unread)tot++; });
+  document.querySelector('#tabs [data-t=unread]').innerHTML='Unread'+(tot?'<span class="badge">'+tot+'</span>':'');
+  // unread count in the top bar (and the browser tab title when Messages is open in its own tab)
+  $('ttl').innerHTML='Messages'+(tot?'<span class="badge'+(tot>LASTTOT?' new':'')+'">'+tot+'</span>':'');
+  if(!TITLE0)TITLE0=document.title||'Messages'; document.title=(tot?'('+tot+') ':'')+TITLE0;
+  LASTTOT=tot;
+  var shown=0;
+  L.list.forEach(function(c){
+    if(tab==='unread'&&!c.unread)return;
+    if(!q && ++shown>300)return;
+    if(q && (c.name+' '+(c.contact||'')+' '+c.mobile+' '+c.last).toLowerCase().indexOf(q)===-1)return;
+    h+='<div class="c'+(c.unread?' unread':'')+(cur===c.mobile?' sel':'')+'" onclick="openC(\''+c.mobile+'\')"><div class="n"><div>'+esc(label(c))+'</div>'
+      +(c.unread?'<span class="badge">'+c.unread+'</span>':'')+(c.waiting?'<span class="badge wait" title="waiting to send">'+c.waiting+'</span>':'')
++'<span class="when">'+esc(c.when)+'</span></div>'
+      +'<div class="l">'+(c.dir==='Out'?'You: ':'')+esc(c.last)+'</div></div>';
+  });
+  $('list').innerHTML=h||'<div class="empty">No conversations</div>';
+}
+function label(c){ return c.name ? c.name+(c.contact&&c.name.toLowerCase().indexOf(c.contact.toLowerCase())===-1?' · '+c.contact:'') : (c.contact||c.mobile); }
+function openC(m){cur=m;
+  var t=L.threads&&L.threads[m];
+  if(t){ render(t,false); google.script.run.plUiMarkRead(m); if(!t.full)loadThread(m,true); }
+  else{ drawList();$('head').textContent='Loading…';$('thread').innerHTML='';loadThread(m,false); } }
+function loadThread(m,quiet){ run(function(t){ if(cur!==m)return; t.full=true; L.threads[m]=t; render(t,quiet); }).plUiThread(m); }
+function render(t,quiet){ var m=t.mobile;
+  $('head').innerHTML='<button class="mu" onclick="markUnread()" title="Show this conversation as unread again">Mark unread</button>'+esc(label(t))+'<span>'+esc(t.mobile)+''+'</span>';
+  var h='',stuck=false;
+  var all=t.msgs.slice(); (LOCAL[m]||[]).forEach(function(x){ if(!t.msgs.some(function(y){return y.dir==='Out'&&y.text===x.text&&y.at>=x.at-120000;})) all.push(x); });
+  LOCAL[m]=(LOCAL[m]||[]).filter(function(x){return all.indexOf(x)!==-1;});
+  all.forEach(function(x){ var st=x.status?(x.status==='local'||x.status==='pending'?'⏳ Queued to send':x.status==='sending'?'📤 Sending…':x.status==='unknown'?'❓ Unknown – check the phone':x.status==='sent'?'✓ Sent':'⚠ '+x.status.replace(/^failed:?\s*/,'Not sent: ')):'';
+    if(x.status&&(/^failed/.test(x.status)||x.status==='sending'||x.status==='unknown'))stuck=true;
+    var body=esc(x.text);
+    if(x.thumb&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(x.thumb)){ var rest=x.text.replace(/^📷 Picture( \(1 of \d+\))?\n?/,''); body='<img class="pv" src="'+x.thumb+'" onclick="bigPic(this.src)">'+(rest?'<div>'+esc(rest)+'</div>':''); }
+    h+='<div class="m '+esc(x.dir)+'">'+body+'<div class="w">'+esc(x.when)+(st?' · '+esc(st):'')+'</div></div>'; });
+  if(stuck)h+='<div style="text-align:right"><button onclick="fix(\'retry\')">Try again</button> <button onclick="fix(\'cancel\')">Cancel unsent</button></div>';
+  var th=$('thread'),atEnd=th.scrollHeight-th.scrollTop-th.clientHeight<60;
+  th.innerHTML=h||'<div class="empty">No texts yet</div>'; if(!quiet||atEnd)th.scrollTop=th.scrollHeight;
+  L.list.forEach(function(c){if(c.mobile===m)c.unread=0;}); drawList(); }
+function markUnread(){ var m=cur; if(!m)return;
+  google.script.run.plUiMarkUnread(m);
+  L.list.forEach(function(c){if(c.mobile===m&&!c.unread)c.unread=1;});
+  cur=null; $('head').textContent='Pick a conversation'; $('thread').innerHTML=''; drawList(); }
+var EMO='😊 😀 😁 😂 🙂 😉 😍 🥰 😘 😎 🤔 😅 😬 🙏 👍 👌 👏 🙌 💪 👋 ✌️ 🤝 ❤️ 💙 💚 🔥 ⭐ ✨ 🎉 🎄 🎅 🎁 ✅ ✔️ ❌ ⚠️ ❗ ❓ 📦 🚚 🥚 🍞 🥐 🧁 🍰 ☕ 📅 ⏰ 📞 📍 💲 🧾 😢 😔'.split(' ');
+function toggleEmo(e){ e.stopPropagation(); var p=$('emo'); if(!p.innerHTML) p.innerHTML=EMO.map(function(x){return '<span onclick="addEmo(this.textContent)">'+x+'</span>';}).join(''); p.classList.toggle('show'); }
+function addEmo(x){ var t=$('txt'), a=t.selectionStart||t.value.length, b=t.selectionEnd||t.value.length; t.value=t.value.slice(0,a)+x+t.value.slice(b); t.focus(); t.selectionStart=t.selectionEnd=a+x.length; count(); }
+document.addEventListener('click',function(e){ var p=$('emo'); if(p&&p.classList.contains('show')&&!p.contains(e.target))p.classList.remove('show'); });
+function count(){var v=$('txt').value,n=v.length,u=/[^\x00-\x7F£¥èéùìòÇØøÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉÄÖÑÜ§¿äöñüà€]/.test(v),one=u?70:160,many=u?67:153;$('cnt').textContent=n?n+' chars · '+(n<=one?1:Math.ceil(n/many))+' SMS'+(u?' ·😊':''):'';}
+function applyTheme(t){ document.body.classList.toggle('light',t==='light'); $('themeBtn').textContent=t==='light'?'🌙 Dark':'☀️ Light'; }
+function toggleTheme(){ var t=document.body.classList.contains('light')?'dark':'light'; applyTheme(t); try{localStorage.setItem('plTheme',t);}catch(e){} google.script.run.plUiSetTheme(t); }
+(function(){ var t=null; try{t=localStorage.getItem('plTheme');}catch(e){}
+  if(t)applyTheme(t); else google.script.run.withSuccessHandler(function(v){ if(v)applyTheme(v); }).plUiGetTheme(); })();
+var PIC=null;
+function pickPic(inp){ var f=inp.files&&inp.files[0]; inp.value=''; if(!f)return;
+  if(!/^image\//.test(f.type)){say('Only pictures can be sent (JPG, PNG and so on).',true);return;}
+  say('Getting the picture ready…');
+  var rd=new FileReader(); rd.onload=function(){ var im=new Image(); im.onload=function(){
+      var max=1280, q=.82, w=im.width, h=im.height, out='';
+      for(var k=0;k<8;k++){ var sc=Math.min(1,max/Math.max(w,h)), c=document.createElement('canvas'); c.width=Math.round(w*sc); c.height=Math.round(h*sc);
+        var g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height);
+        out=c.toDataURL('image/jpeg',q); if(out.length*.75<=280000)break; if(q>.55)q-=.1; else max=Math.round(max*.8); }
+      if(out.length*.75>280000){say('That picture is too big to send, even shrunk.',true);return;}
+      var tmax=720, tq=.7, tu='';
+      for(var j=0;j<8;j++){ var ts=Math.min(1,tmax/Math.max(w,h)), tc=document.createElement('canvas'); tc.width=Math.round(w*ts); tc.height=Math.round(h*ts);
+        var tg=tc.getContext('2d'); tg.fillStyle='#fff'; tg.fillRect(0,0,tc.width,tc.height); tg.drawImage(im,0,0,tc.width,tc.height);
+        tu=tc.toDataURL('image/jpeg',tq); if(tu.length<=110000)break; if(tq>.5)tq-=.1; else tmax=Math.round(tmax*.8); }
+      PIC={data:out,kb:Math.round(out.length*.75/1024),thumb:tu.length<=225000?tu:''};
+      $('pic').innerHTML='<img src="'+out+'"><span>Picture message · '+PIC.kb+' KB</span><button onclick="dropPic()">Remove</button>'; $('pic').classList.add('show'); say('');
+    }; im.onerror=function(){say('Could not read that picture.',true);}; im.src=rd.result; };
+  rd.readAsDataURL(f); }
+function bigPic(src){ var d=document.createElement('div'); d.id='big'; d.innerHTML='<img src="'+src+'">'; d.onclick=function(){d.remove();}; document.body.appendChild(d); }
+function dropPic(){ PIC=null; $('pic').innerHTML=''; $('pic').classList.remove('show'); }
+function send(){
+  var t=$('txt').value.trim(); if(!t&&!PIC){say('Type a text first.',true);return;}
+  if($('new').style.display==='block'&&$('to').value.trim()){ var m=toNumber(); if(!m)return; hide('new'); cur=m; $('head').textContent=$('to').value; }
+  if(!cur){say('Type a number in To (+ New message) or pick a conversation first.',true);return;}
+  var to=cur, pic=PIC, bubble={at:Date.now(),dir:'Out',text:pic?'📷 Picture'+(t?'\n'+t:''):t,status:'local',when:'just now'};
+  if(pic)bubble.thumb=pic.thumb;
+  (LOCAL[to]=LOCAL[to]||[]).push(bubble);
+  $('txt').value=''; count(); dropPic();
+  var th=L.threads[to]||{mobile:to,name:'',contact:'',msgs:[],full:true}; L.threads[to]=th; render(th,false);
+  var gs=google.script.run.withSuccessHandler(function(){ L.ver=''; refresh(); })
+    .withFailureHandler(function(e){ bubble.status='failed: '+(e&&e.message||e)+' – not queued, copy and send again'; if(cur===to)render(L.threads[to],true); });
+  if(pic) gs.plUiSendPic(to,t,pic.data,pic.thumb); else gs.plUiSend(to,t); }
+function fix(a){ run(function(n){say(n+' text(s) '+(a==='retry'?'will be tried again.':'cancelled.'));L.ver='';refresh();}).plUiOutboxFix(cur,a); }
+function newMsg(){ $('new').style.display='block'; $('to').value=''; $('to').focus();
+  if(!clients.length) run(function(c){clients=c;$('clients').innerHTML=c.map(function(x){return '<option value="'+esc(x.name+' – '+x.mobile)+'">';}).join('');}).plUiClients(); }
+function toNumber(){ var v=$('to').value, m=(v.match(/[+\d][\d\s]{6,}\d/)||[''])[0].replace(/\s/g,'');
+  if(!m){ var f=clients.filter(function(x){return x.name.toLowerCase()===v.toLowerCase().trim();}); if(f.length)m=f[0].mobile; }
+  if(!m)say('Type a mobile number or pick a client from the list.',true);
+  return m; }
+function pickTo(){ var v=$('to').value, m=toNumber(); if(!m)return;
+  hide('new'); cur=m; $('head').textContent=v; $('thread').innerHTML=''; loadThread(m,false); $('txt').focus(); }
+if(INIT&&INIT.list)apply(INIT); else refresh(); setInterval(refresh,8000);
+document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible')refresh(); });
+/* ---- added for the web app: one pane at a time on a phone, unread number on the tab ---- */
+(function () {
+  var b = document.createElement('button'); b.id = 'backBtn'; b.textContent = '‹'; b.setAttribute('aria-label', 'Back to conversations'); b.onclick = function () { closeThread(); };
+  $('right').appendChild(b);
+  function show(on) { document.body.classList.toggle('open', on); }
+  var o = openC; openC = function (m) { show(true); o(m); };
+  var n = newMsg; newMsg = function () { show(true); n(); };
+  var u = markUnread; markUnread = function () { u(); show(false); };
+  var d = drawList; drawList = function () { d(); parent.__messages.unread(LASTTOT); };
+  var h = hide; hide = function (i) { h(i); if (i === 'new' && !cur) show(false); };
+  window.closeThread = function () {
+    if (!document.body.classList.contains('open')) return false;
+    show(false); h('new'); cur = null; $('head').textContent = 'Pick a conversation'; $('thread').innerHTML = ''; drawList(); return true;
+  };
+  drawList();
+})();
+</script></body></html>
