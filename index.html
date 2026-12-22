@@ -487,16 +487,40 @@ body { height: 100dvh; overscroll-behavior: none; -webkit-tap-highlight-color: t
 #gate .gerr { min-height: 22px; margin: 12px 0 0; color: #ffc9c2; font-weight: 600; }
 #whoPop { right: 12px; top: 54px; width: 240px; } #whoPop button { width: 100%; margin-top: 8px; }
 
-@media (max-width: 820px) {
+/* only used on a phone (below); on a computer the groups lay out as if they weren't there */
+.sheet { display: contents; } .sheet > .shd, #pgTitle, #hdBtns, #nowBar, #veil, .signrow { display: none; }
+
+@media (max-width: 820px), (max-height: 500px) and (pointer: coarse) {
   body { font-size: 14px; }
   input, select, textarea { font-size: 16px !important; }   /* smaller text makes iPhones zoom in on every tap */
-  header { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 8px; padding: calc(8px + env(safe-area-inset-top)) 12px 8px; }
-  .brand { grid-column: 1 / 4; min-width: 0; } .brand small { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-  header > .spacer, .phoneok { display: none !important; }
-  #whoBtn { order: 1; justify-self: end; } #whoBtn .nm { display: none; } .autobox { order: 5; padding: 5px 10px; gap: 7px; font-size: 13px; } .btn.sendnow { order: 6; margin: 0; } #refresh { order: 7; grid-column: 3 / -1; justify-self: end; min-height: 36px; padding: 4px 0; } .loaded { min-width: 0; } .qbadge { order: 8; margin: 0; grid-column: 1 / -1; justify-self: start; }
+  /* top bar: one line. Everything that isn't needed all the time is in a sheet that comes up from the bottom */
+  header { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 0 8px; padding: calc(4px + env(safe-area-inset-top)) 8px 4px 14px; }
+  header > .brand, header > .spacer, header > #popOut, header > #whoBtn, .phoneok { display: none !important; }
+  #pgTitle { display: block; grid-column: 1; grid-row: 1; font-size: 17px; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #refresh { grid-column: 1; grid-row: 2; justify-self: start; padding: 1px 12px 3px 0; line-height: 1.2; } .loaded { min-width: 0; }
+  #hdBtns { display: flex; align-items: center; gap: 4px; grid-column: 2; grid-row: 1 / span 2; }
+  #hdBtns button { position: relative; border: 0; background: none; min-width: 44px; height: 44px; padding: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  #hdBtns svg { width: 23px; height: 23px; } #hdBtns button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+  #hdBtns .dot { position: absolute; top: 7px; right: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--wait); border: 1.5px solid #fff; }
+  #textsBtn span { font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px; background: var(--ord-bg); color: var(--ord); white-space: nowrap; } #textsBtn.off span { background: var(--wait-bg); color: var(--wait); }
+  #nowBar.show { display: flex; align-items: center; gap: 8px; padding: 0 6px 0 14px; background: var(--accent-soft); color: var(--accent); font-weight: 600; min-height: 38px; } #nowBar span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #nowBar button { border: 0; background: none; font-weight: 700; padding: 10px; text-decoration: underline; }
+
+  .sheet { display: none; }
+  .sheet.show { display: flex; flex-direction: column; align-items: stretch; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; max-height: 80dvh; overflow: auto; padding: 4px 16px calc(16px + env(safe-area-inset-bottom)); background: var(--surface); border-radius: 18px 18px 0 0; }
+  .sheet > .shd { display: flex; align-items: center; justify-content: space-between; font-size: 17px; font-weight: 700; } .sheet > .shd button { border: 0; background: none; font-size: 15px; font-weight: 700; color: var(--accent); padding: 12px 0 12px 20px; }
+  .sheet .btn, .sheet select, .sheet .qbadge { width: 100%; min-height: 48px; margin: 0; font-size: 16px; } .sheet .btn { display: flex; align-items: center; justify-content: space-between; } .sheet .qbadge { display: flex; align-items: center; justify-content: space-between; padding: 4px 14px; }
+  .sheet > label.row { justify-content: space-between; flex-direction: row-reverse; min-height: 44px; font-size: 16px; flex-wrap: nowrap; }
+  .sheet .autobox { border: 0; padding: 6px 0; font-size: 16px; justify-content: space-between; flex-direction: row-reverse; } .sheet .sub { font-size: 14px; }
+  .sheet .switch { width: 48px; height: 28px; } .sheet .switch span::after { width: 24px; height: 24px; } .sheet .switch input:checked + span::after { transform: translateX(20px); }
+  .sheet .signrow { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; } .sheet .signrow span { flex: 1; } .sheet .signrow .btn { width: auto; }
+  body:has(.sheet.show, .pop.show, .msgpop.show) #veil { display: block; position: fixed; inset: 0; z-index: 59; background: rgba(31,35,40,.4); }   /* a tap beside a menu only closes it */
+
   body:has(#tab-messages.active) > header, body:has(#tab-messages.active) > .phonewarn { display: none; }   /* the whole screen for the conversation */
   body:has(#tab-messages.active) > main { padding-top: env(safe-area-inset-top); }
-  .phonewarn { padding: 9px 12px; flex-wrap: wrap; } .phonewarn > div:not(.spacer) { flex: 1; min-width: 200px; } .phonewarn > .spacer { display: none; }
+  /* warnings: one line, tap for the rest */
+  .phonewarn { padding: 7px 14px; gap: 8px; font-size: 13px; cursor: pointer; } .phonewarn > span { font-size: 15px !important; } .phonewarn > .spacer { display: none; } .phonewarn > div:not(.spacer) { flex: 1; min-width: 0; }
+  .phonewarn::after { content: '▾'; } .phonewarn:not(.open) .sub, .phonewarn:not(.open) .btn { display: none; } .phonewarn:not(.open) > div > b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .phonewarn.open { flex-wrap: wrap; } .phonewarn.open::after { content: ''; display: none; }
 
   /* tabs move to the bottom, where a thumb reaches them */
   body > nav { order: 9; padding: 0 4px env(safe-area-inset-bottom); gap: 0; border-top: 1px solid var(--line); border-bottom: 0; }
@@ -507,10 +531,10 @@ body { height: 100dvh; overscroll-behavior: none; -webkit-tap-highlight-color: t
   body > nav .count { position: absolute; top: 3px; left: 54%; margin: 0; }
   #cntClients { display: none; }
 
-  .toolbar, .otb { padding: 8px 12px 0; } .toolbar { padding-bottom: 8px; }
-  .search, #oSearch { width: 100% !important; flex: 1 1 100%; padding: 9px 12px; }
-  .toolbar select { flex: 1; min-width: 0; } .toolbar .search { order: -1; }
-  .tabs, .odays { max-width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; } .tabs button, .odays button { flex: none; padding: 8px 11px; }
+  .toolbar, .otb { padding: 5px 10px 0; gap: 6px; } .toolbar { padding-bottom: 5px; } .otb + .otb { padding-bottom: 5px; }
+  .search, #oSearch { width: 100% !important; flex: 1 1 100%; padding: 8px 12px; } #tShowing, #cShowing { display: none; }
+  body:not(.find) #tSearch, body:not(.find) #oSearch { display: none; } #cSearch { flex: 1 1 0; min-width: 0; } #addClient { flex: none; }
+  .tabs, .odays { max-width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; } .tabs button, .odays button { flex: 1 0 auto; padding: 8px 10px; white-space: nowrap; } .odays button { padding: 3px 10px; font-size: 13px; } .odays button small { font-size: 11px; }
   .otb .spacer { display: none; } .btn { padding: 9px 13px; } .btn.small { padding: 8px 11px; font-size: 13px; }
   .bulk { margin: 0 12px 8px; flex-wrap: wrap; } .bulk .spacer { display: none; }
 
@@ -518,8 +542,8 @@ body { height: 100dvh; overscroll-behavior: none; -webkit-tap-highlight-color: t
   .tablewrap { margin: 0; border-width: 1px 0 0; border-radius: 0; background: var(--bg); }
   #todayTable table, #clientTable table, #todayTable tbody, #clientTable tbody { display: block; }
   #todayTable thead, #clientTable thead { display: block; } #todayTable thead tr, #clientTable thead tr { display: flex; } #todayTable thead th, #clientTable thead th { display: none; }
-  #todayTable thead th.cb, #clientTable thead th.cb { display: block; position: static; width: auto; border: 0; padding: 8px 14px 0; } #todayTable thead th.cb::after, #clientTable thead th.cb::after { content: ' Select all shown'; text-transform: none; letter-spacing: 0; font-size: 13px; }
-  #todayTable tbody tr, #clientTable tbody tr { display: grid; grid-template-columns: 32px minmax(0,1fr) auto; column-gap: 6px; margin: 8px 10px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  #todayTable thead th.cb, #clientTable thead th.cb { display: block; position: static; width: auto; border: 0; padding: 6px 14px 0; } #todayTable thead th.cb::after, #clientTable thead th.cb::after { content: ' Select all shown'; text-transform: none; letter-spacing: 0; font-size: 13px; }
+  #todayTable tbody tr, #clientTable tbody tr { display: grid; grid-template-columns: 32px minmax(0,1fr) auto; column-gap: 6px; margin: 6px 8px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
   #todayTable td, #clientTable td { display: block; padding: 0; border: 0; background: none !important; }
   #todayTable td:empty, #clientTable td:empty { display: none; }
   #todayTable tr.sel, #clientTable tr.sel { background: var(--accent-soft); border-color: var(--accent); }
@@ -531,15 +555,18 @@ body { height: 100dvh; overscroll-behavior: none; -webkit-tap-highlight-color: t
   .reply { max-width: none; -webkit-line-clamp: 5; background: var(--bg); border-radius: 8px; padding: 7px 10px; font-size: 15px; }
   #todayTable td.actions, #clientTable td.actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; text-align: left; white-space: normal; }
   #todayTable td.actions .btn { flex: 1 1 28%; margin: 0; padding: 11px 6px; font-size: 14px; text-align: center; }
-  #clientTable td.actions .btn { flex: 1; margin: 0; padding: 10px 6px; }
+  #todayTable td.actions { margin-top: 8px; }
+  #clientTable tbody tr { grid-template-columns: 32px minmax(0,1fr) auto; row-gap: 2px; } #clientTable td.actions { grid-column: 3; grid-row: 1; margin: 0; flex-wrap: nowrap; gap: 6px; align-items: flex-start; } #clientTable td.actions .btn { margin: 0; padding: 9px 11px; }
+  #clientTable td:nth-child(3), #clientTable td:nth-child(5) { grid-column: 2 / -1; max-width: none !important; } #clientTable td:nth-child(4) { display: none; }
 
   /* Order list */
-  .ocols { padding: 10px; grid-template-columns: minmax(0, 1fr); } .ovan .vh { top: -10px; flex-wrap: wrap; }
-  .orow { grid-template-columns: 38px 30px minmax(0,1fr) auto 38px; min-height: 52px; } .orow .tick, .wsr .tick { width: 34px; height: 34px; font-size: 19px; } .wsr { grid-template-columns: 38px 30px minmax(0,1fr) auto; }
+  .ocols { padding: 0 0 12px; gap: 8px; grid-template-columns: minmax(0, 1fr); } .ovan { border-width: 1px 0; border-radius: 0; } .ovan .vh { top: 0; padding: 7px 12px; } .ovan .vh b, .ovan .vh .sub, .ovan .vh .pc { white-space: nowrap; } .ocols > .sub, .ocols > .card, .ocols > .wssum, .gapday { margin: 8px 10px 0; } .ocols > .wssum { padding: 0; }
+  .orow { grid-template-columns: 38px 24px minmax(0,1fr) auto 38px; min-height: 52px; padding: 4px 4px 4px 10px; } .orow .tick, .wsr .tick { width: 34px; height: 34px; font-size: 19px; } .wsr { grid-template-columns: 38px 30px minmax(0,1fr) auto; }
+  .orow .nl { row-gap: 0; } body.find #oBody:has([data-ref]) .ovan:not(:has([data-ref])) { display: none; }   /* searching: only the runs with a match */
   .orow .more { min-height: 44px; font-size: 22px; } .orow .nl { flex-wrap: wrap; } .orow .nl > b, .orow .addr, .orow .oline { white-space: normal; }
 
   /* Controls */
-  .ctlwrap { flex-direction: column; } .ctlnav { width: auto; flex-direction: row; overflow-x: auto; padding: 8px 10px; flex: none; scrollbar-width: none; } .ctlnav button { flex: none; padding: 9px 13px; } .ctlnav small { display: none; }
+  .ctlwrap { flex-direction: column; } .ctlnav { width: auto; flex-direction: row; overflow-x: auto; padding: 5px 6px; flex: none; scrollbar-width: none; border-bottom: 1px solid var(--line); } .ctlnav button { flex: 1 0 auto; padding: 10px 7px; font-size: 13px; text-align: center; } .ctlnav button[aria-selected="true"] { background: var(--accent-soft); color: var(--accent); box-shadow: none; } .ctlnav small { display: none; }
   .ctlpane { padding: 4px 10px 16px; } .twocol, .pair, .splist .grid2 { grid-template-columns: minmax(0,1fr); gap: 6px; } .week { grid-template-columns: 90px 1fr; } .rsinfo { grid-template-columns: repeat(2, 1fr); }
   .tt, .tt tbody { display: block; } .tt thead { display: none; } .tt tr { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); } .tt td { display: block; padding: 0; border: 0 !important; }
   .tt td:nth-child(3), .tt td.rcell { grid-column: 1 / -1; } .tt td:nth-child(5) { grid-column: 3; grid-row: 1; } .tt .days { display: flex; } .tt .days button { flex: 1; width: auto; padding: 9px 0; } .tt .rsum { max-width: 100%; padding: 8px 14px; } .tt .x { font-size: 26px; padding: 2px 10px; }
@@ -549,11 +576,15 @@ body { height: 100dvh; overscroll-behavior: none; -webkit-tap-highlight-color: t
   .drawer, .drawer.wide, #drawer { width: 100%; padding-top: env(safe-area-inset-top); } .drawer .ft { padding-bottom: calc(12px + env(safe-area-inset-bottom)); flex-wrap: wrap; } .drawer .hd { font-size: 17px; }
   .drawer input.t, .drawer select.t { padding: 10px; }
   .choice button { padding: 11px 4px; font-size: 13px; }
-  .pop, .msgpop { left: 8px !important; right: 8px !important; top: auto !important; bottom: calc(8px + env(safe-area-inset-bottom)) !important; width: auto !important; max-height: 82dvh; overflow: auto; border-radius: 16px; box-shadow: 0 0 0 100vmax rgba(31,35,40,.35); z-index: 61; }
+  .pop, .msgpop { left: 8px !important; right: 8px !important; top: auto !important; bottom: calc(8px + env(safe-area-inset-bottom)) !important; width: auto !important; max-height: 82dvh; overflow: auto; border-radius: 16px; z-index: 61; }
   .omenu button, #oMenu > button { min-height: 46px; font-size: 15px; } #oMenu .omseg button { min-height: 44px; }
   .toast { bottom: calc(76px + env(safe-area-inset-bottom)); width: max-content; max-width: 92%; z-index: 70; }
 }
-@media (max-width: 380px) { .autobox span b { display: none; } }
+@media (max-height: 500px) and (pointer: coarse) {   /* phone on its side */
+  header { padding-top: 0; padding-bottom: 0; } #hdBtns button { height: 38px; }
+  body > nav button { min-height: 36px; padding: 4px 2px; } body > nav button::before { display: inline; font-size: 14px; margin-right: 5px; } body > nav .count { position: static; margin-left: 5px; }
+  .phonewarn { padding-top: 3px; padding-bottom: 3px; }
+}
 </style>
 </head>
 <body>
@@ -3813,10 +3844,77 @@ body { height: 100dvh; overscroll-behavior: none; -webkit-tap-highlight-color: t
     if (store('webTok')) start(null); else askPin();
   }
 
+  /* ---------- phone layout: one-line top bar, the rest in sheets (shell.css). On a computer none of this shows ---------- */
+  var ICON = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' + d + '</svg>'; };
+  var SHEETS = { today: 'shToday', clients: 'shClients', orders: 'shOrders' };
+  function tab() { return D.querySelector('body > nav [aria-selected=true]').dataset.tab; }
+  function closeSheets() { D.querySelectorAll('.sheet.show').forEach(function (x) { x.classList.remove('show'); }); }
+  function find(on) {
+    if (!on) ['tSearch', 'oSearch'].forEach(function (id) { if ($(id).value) { $(id).value = ''; $(id).dispatchEvent(new Event('input')); } });
+    D.body.classList.toggle('find', on); $('findBtn').setAttribute('aria-pressed', on);
+  }
+  function groups() {
+    function wrap(id, title, first, last) {     // puts neighbours first..last in one group; the panel finds them by id, so nothing else changes
+      var g = D.createElement('div'), n = first, x; g.className = 'sheet'; g.id = id; first.parentNode.insertBefore(g, first);
+      g.innerHTML = '<div class="shd"><span></span><button type="button">Done</button></div>'; g.querySelector('span').textContent = title;
+      do { x = n.nextSibling; g.appendChild(n); if (n === last) break; n = x; } while (n);
+      g.querySelector('.shd button').onclick = closeSheets;
+      g.addEventListener('click', function (e) { if (e.target.closest('.btn')) closeSheets(); });
+      return g;
+    }
+    var h = wrap('shTexts', 'Texts', D.querySelector('header .autobox'), $('phoneOk'));
+    h.insertAdjacentHTML('beforeend', '<div class="sub signrow" id="shFor"></div><div class="signrow"><span>Signed in as <b></b></span><button class="btn" type="button">Sign out</button></div>');
+    h.querySelector('.signrow b').textContent = store('webName') || ''; h.querySelector('.signrow .btn').onclick = function () { $('signOut').click(); };
+    wrap('shToday', 'Today: show', $('tContact'), $('tDate')); wrap('shClients', 'Clients', $('filterBtn'), $('dupBtn')); wrap('shOrders', 'Order list', $('oWeek').closest('label.row'), $('oPrint'));
+    D.querySelector('header').insertAdjacentHTML('beforeend', '<div id="pgTitle"></div><div id="hdBtns"><button type="button" id="textsBtn"><span></span></button>' +
+      '<button type="button" id="findBtn" aria-label="Search" aria-pressed="false">' + ICON('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>') + '</button>' +
+      '<button type="button" id="moreBtn" aria-label="Filters and more">' + ICON('<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>') + '<i class="dot" hidden></i></button></div>');
+    D.querySelector('main').insertAdjacentHTML('beforebegin', '<div id="nowBar"><span></span><button type="button">Show all</button></div>');
+    D.body.insertAdjacentHTML('beforeend', '<div id="veil"></div>');
+    $('veil').onclick = closeSheets;
+    $('textsBtn').onclick = function () { $('shFor').textContent = $('nextDelivery').textContent; h.classList.add('show'); };
+    $('moreBtn').onclick = function () { $(SHEETS[tab()]).classList.add('show'); };
+    $('findBtn').onclick = function () { var on = !D.body.classList.contains('find'); find(on); if (on) $(tab() === 'orders' ? 'oSearch' : 'tSearch').focus(); };
+    $('oWeek').addEventListener('change', function () { if (this.checked) { closeSheets(); find(true); if (!$('oSearch').value) $('oSearch').focus(); } });
+    D.querySelectorAll('.phonewarn').forEach(function (w) { w.addEventListener('click', function (e) { if (!e.target.closest('button')) w.classList.toggle('open'); }); });
+    $('nowBar').lastChild.onclick = function () {
+      var set = function (x, k, v) { if (x[k] !== v) { x[k] = v; x.dispatchEvent(new Event('change')); } };
+      if (tab() === 'today') ['tContact', 'tDate'].forEach(function (id) { set($(id), 'value', ''); });
+      if (tab() === 'orders') { $('shOrders').querySelectorAll('[aria-pressed=true]').forEach(function (b) { b.click(); }); set($('oWeek'), 'checked', false); set($('oHideOO'), 'checked', false); }
+      sync();
+    };
+    /* the bar and buttons follow whatever the panel has just drawn */
+    var due = 0, later = function () { if (!due) due = setTimeout(function () { due = 0; sync(); }, 0); }, seen = new MutationObserver(later);
+    ['oBody', 'todayTable', 'clientTable', 'hdrAutoTxt', 'qText'].forEach(function (id) { seen.observe($(id), { childList: true, subtree: id === 'qText' || id === 'hdrAutoTxt' }); });
+    D.addEventListener('click', later); D.addEventListener('change', later);
+    sync();
+  }
+  var lastDay = '';
+  function sync() {
+    var t = tab(), on = [], b = D.querySelector('body > nav [data-tab=' + t + ']'), shown = function (x) { return x.style.display !== 'none'; };
+    var pane = D.querySelector('.ctlpane.active').dataset.pane;      // the panel clears this when you change tabs
+    D.querySelectorAll('#ctlNav button').forEach(function (x) { x.setAttribute('aria-selected', x.dataset.pane === pane); });
+    $('pgTitle').textContent = b.firstChild.textContent;
+    $('findBtn').hidden = t !== 'today' && t !== 'orders'; $('moreBtn').hidden = !SHEETS[t];
+    var auto = $('hdrAutoTxt').textContent, q = shown($('qBadge')) ? parseInt($('qText').textContent, 10) || 0 : 0;
+    $('textsBtn').classList.toggle('off', auto === 'OFF'); $('textsBtn').firstChild.textContent = 'Texts ' + (auto === 'OFF' ? 'off' : 'on') + (q ? ' · ' + q + ' queued' : '');
+    if (t === 'today') ['tContact', 'tDate'].forEach(function (id) { var s = $(id); if (s.value) on.push(s.options[s.selectedIndex].textContent); });
+    if (t === 'orders') {
+      $('shOrders').querySelectorAll('[aria-pressed=true]').forEach(function (x) { on.push(x.firstChild.textContent); });
+      if ($('oWeek').checked) on.push('Whole week'); if ($('oHideOO').checked) on.push('Order only hidden');
+      var day = $('oDays').querySelector('[aria-pressed=true]'), k = day ? day.dataset.od : '';
+      if (k && k !== lastDay && $('oDays').clientWidth) { lastDay = k; $('oDays').scrollLeft = day.offsetLeft - $('oDays').offsetLeft - ($('oDays').clientWidth - day.offsetWidth) / 2; }
+    }
+    $('nowBar').classList.toggle('show', on.length > 0); $('nowBar').firstChild.textContent = on.join(' · ');
+    var look = t === 'orders' ? ['oMissBtn', 'oGapBtn', 'oDupBtn'] : t === 'clients' ? ['rsBtn', 'dupBtn'] : [];
+    $('moreBtn').lastChild.hidden = !look.some(function (id) { return shown($(id)) && parseInt($(id).querySelector('.count').textContent, 10) > 0; });
+  }
+
   /* ---------- the panel itself ---------- */
   function start(state) {
     gate(''); running = true; if (state) window.__INIT = state;
     $('whoName').textContent = store('webName') || ''; $('whoBtn').innerHTML = '👤<span class="nm"></span>'; $('whoBtn').lastChild.textContent = ' ' + (store('webName') || '');
+    groups();
     var s = D.createElement('script'); s.textContent = $('main').textContent; D.body.appendChild(s);
     setTimeout(loadMessages, 1500);
     history.replaceState({ base: 1 }, ''); history.pushState({ app: 1 }, '');
@@ -3839,7 +3937,8 @@ body { height: 100dvh; overscroll-behavior: none; -webkit-tap-highlight-color: t
     if (!running || (e.state && e.state.app)) return;
     var stay = true, shown = ['fCancel:drawer', 'rtCancel:routeDrawer', 'wkCancel:weekDrawer', 'dupClose:dupDrawer', 'rsClose:rsDrawer'].filter(function (x) { return $(x.split(':')[1]).classList.contains('show'); })[0];
     var pop = D.querySelector('.pop.show, .msgpop.show');
-    if (pop) { if (pop.id === 'dayPick') D.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); pop.classList.remove('show'); }
+    if (D.querySelector('.sheet.show')) closeSheets();
+    else if (pop) { if (pop.id === 'dayPick') D.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); pop.classList.remove('show'); }
     else if (shown) $(shown.split(':')[0]).click();
     else if (msgOpen() && msgWin().closeThread && msgWin().closeThread()) { /* back to the conversation list */ }
     else if (!$('tab-today').classList.contains('active')) D.querySelector('body > nav [data-tab=today]').click();
