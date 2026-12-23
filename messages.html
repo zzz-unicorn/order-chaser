@@ -118,6 +118,14 @@ body{height:100dvh}
   #new{padding:12px 12px 12px 66px}#new input{width:100%;margin:6px 0}
   #compose{padding:8px;gap:6px}#txt{height:52px;min-width:0}#emoBtn,#picBtn{padding:9px 7px}#emo{max-width:calc(100vw - 28px)}
 }
+/* Mark as ordered */
+#ordbar,#ordbox{display:none}#ordbar.show{display:flex;align-items:center;gap:10px;padding:6px 14px 8px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}#ordbar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ordbar .ordbtn{flex:none;background:var(--accent-soft);color:var(--accent);border-radius:20px;padding:7px 14px;font-size:13px}
+#ordbox.show{display:block;padding:6px 18px 10px;border-bottom:1px solid var(--line);max-height:45%;overflow-y:auto}.ordshop{color:var(--muted);font-size:14px}.ordshop>b{display:block;color:var(--ink);margin-top:6px}
+.ordday{display:flex;align-items:center;gap:12px;padding:6px 0}.ordday b{min-width:82px;color:var(--ink)}.ordday span{flex:1}.ordday .on{color:var(--accent);font-weight:700}.ordday button{min-width:92px}
+.ordday i{font-style:normal;font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--accent);border-radius:8px;padding:2px 7px}
+.ordnote{padding:0 0 8px;border-bottom:1px solid var(--line);margin-bottom:4px}.ordnote:last-child{border:0;margin:0}.ordnote .keep{font-size:13px;padding-bottom:4px}.ordnote .line{display:flex;align-items:center;gap:8px}.ordnote .line span{flex:0 1 auto;min-width:0;font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}.ordnote .line .has{color:var(--ink);font-size:14px}
+.ordnote button{flex:none;padding:7px 12px;font-size:13px}.ordnote .line button:not(.main){background:var(--accent-soft);color:var(--accent)}.ordnote textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:6px;resize:vertical}
 /* same look as the rest of the app (theme.css) */
 :root{--accent:#2fae90;--accent-soft:#173a33;--out:#0c6e5b;--bg:#0c1513;--card:#121e1b;--field:#1b2a26;--line:#22332e}
 body.light{--bg:#f3f6f4;--ink:#13201c;--muted:#596661;--line:#e6ebe8;--accent:#0c6e5b;--accent-soft:#e0f1ec;--out:#0c6e5b;--field:#eaefec}
@@ -276,24 +284,126 @@ document.addEventListener('visibilitychange',function(){ if(document.visibilityS
   var drafts = {};
   function keep() { if (cur) drafts[cur] = { t: $('txt').value, p: PIC, h: $('pic').innerHTML }; }
   function bring(m) { var x = drafts[m] || { t: '', p: null, h: '' }; $('txt').value = x.t; PIC = x.p; $('pic').innerHTML = x.h; $('pic').classList.toggle('show', !!x.p); count(); }
-  var o = openC; openC = function (m) { if (m !== cur) { if (cur) keep(); if (cur || drafts[m]) bring(m); } h('new'); show(true); o(m); };
+  var o = openC; openC = function (m) { if (m !== cur) { bar.classList.remove('show'); box.classList.remove('show'); } if (m !== cur) { if (cur) keep(); if (cur || drafts[m]) bring(m); } h('new'); show(true); o(m); };
   document.addEventListener('click', function (e) { if (e.target.closest('.c, #top')) parent.__messages.stay(); }, true);
   window.openFor = function (m) {                       // a Text button on another screen
     var k = function (x) { return String(x).replace(/\D/g, '').slice(-9); }, c = L.list.filter(function (x) { return k(x.mobile) === k(m); })[0];
     openC(c ? c.mobile : m.replace(/^\+?61(?=4\d{8}$)/, '0').replace(/^4(?=\d{8}$)/, '04'));
   };
   var n = newMsg; newMsg = function () { show(true); n(); };
-  var u = markUnread; markUnread = function () { u(); show(false); };
+  var u = markUnread; markUnread = function () { u(); whoFor = null; bar.classList.remove('show'); box.classList.remove('show'); show(false); };
   var d = drawList; drawList = function () { d(); parent.__messages.unread(LASTTOT); };
+  /* ---- Order / note: mark a phone order, or add a note to a day (W and WT customers too). Marking saves the same way as the week view, then puts a confirmation in the text box ---- */
+  var bar = document.createElement('div'), box = document.createElement('div'), LONG = { Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
+  bar.id = 'ordbar'; box.id = 'ordbox'; $('thread').parentNode.insertBefore(bar, $('thread')); $('thread').parentNode.insertBefore(box, $('thread'));
+  var whoFor = null, made = {}, draft = '';
+  function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; }
+  function shops(m) {                            // the customers with this mobile, one per name
+    var k = String(m).replace(/\D/g, '').slice(-9), names = {};
+    return k.length < 9 ? [] : parent.__panel.clients().filter(function (c) { return String(c.mobile).replace(/\D/g, '').slice(-9) === k && !names[c.name] && (names[c.name] = 1); });
+  }
+  function spotsOf(m, list) { return parent.__panel.spots(m, list.map(function (c) { return c.name; })); }
+  function same(a, b) { return String(a).trim().toLowerCase() === String(b).trim().toLowerCase(); }
+  function weekly(x) { return !x.away && (x.mark === 'W' || x.mark === 'M'); }          // comes every time without being asked, so there's nothing to mark
+  function drawBar(m) {
+    var list = shops(m), spots = spotsOf(m, list); bar.classList.toggle('show', list.length > 0 || spots.length > 0);
+    if (whoFor !== m) { whoFor = m; made = {}; draft = ''; box.classList.remove('show'); }
+    if (!list.length && !spots.length) { box.classList.remove('show'); return; }
+    var days = [], add = function (s) { if (days.indexOf(s) === -1) days.push(s); };
+    var std = {}; spots.forEach(function (x) { if (weekly(x)) { std[x.date] = 1; add(x.date.slice(0, 5) + ' ' + x.kind); } });
+    list.forEach(function (c) { parent.__panel.today(c.name).forEach(function (t) { if (!std[t.date]) add(t.date.slice(0, 5) + ' ' + (t.status === 'Replied - check' ? 'Replied' : t.status)); }); });
+    bar.textContent = ''; bar.appendChild(el('span', '', days.join(' · ') || 'Not on today’s list'));
+    var b = el('button', 'ordbtn', box.classList.contains('show') ? 'Close' : 'Order / note'); b.onclick = function () { if (box.classList.contains('show')) { box.classList.remove('show'); drawBar(m); } else openBox(m, list); }; bar.appendChild(b);
+  }
+  function openBox(m, list) {
+    box.textContent = ''; box.classList.add('show'); drawBar(m);
+    var spots = spotsOf(m, list), mine = function (c) { return spots.filter(function (x) { return list.length < 2 || same(x.name, c.name); }); };
+    var others = list.length ? spots.filter(function (x) { return list.length > 1 && !list.some(function (c) { return same(x.name, c.name); }); }) : spots;
+    list.forEach(function (c) {
+      var part = el('div', 'ordshop', 'Getting their delivery days…'); box.appendChild(part);
+      google.script.run.withSuccessHandler(function (w) { fill(part, m, w, mine(c), list.length > 1 ? c.name : ''); })
+        .withFailureHandler(function (e) { fill(part, m, { name: c.name, days: [] }, mine(c), c.name, 'Couldn’t get their order status: ' + (e && e.message || e)); }).uiGetClientWeek({ row: c.row, name: c.name, mobile: c.mobile });
+    });
+    if (others.length) { var part = el('div', 'ordshop'); box.appendChild(part); fill(part, m, { name: '', days: [] }, others, list.length ? 'Also on the Order list' : ''); }
+  }
+  function fill(part, m, w, spots, title, bad) {      // the days they're asked about + the days they're on the Order list, each with its note
+    var by = {}, sortKey = function (d) { return d.slice(6) + d.slice(3, 5) + d.slice(0, 2); };
+    w.days.forEach(function (d) { by[d.date] = { d: d, spots: [] }; });
+    spots.forEach(function (x) { (by[x.date] = by[x.date] || { spots: [] }).spots.push(x); });
+    part.textContent = ''; if (title) part.appendChild(el('b', '', title)); if (bad) part.appendChild(el('div', 'ordnone', bad));
+    var dates = Object.keys(by).sort(function (a, b) { return sortKey(a) < sortKey(b) ? -1 : 1; });
+    if (!dates.length && !bad) part.appendChild(el('div', 'ordnone', 'No delivery days in the next 7 days. For another day, use the Order list: ⋯ > Book ahead.'));
+    dates.forEach(function (k) {
+      var x = by[k]; part.appendChild(dayRow(m, w, x.d, x.spots));
+      x.spots.forEach(function (sp) { part.appendChild(noteRow(sp, x.spots.length > 1)); });
+    });
+  }
+  function noteRow(sp, many) {                   // this day's note for one stop: shown on the Order list and in the driver app
+    var row = el('div', 'ordnote'), where = many ? sp.vehicle + (sp.addr ? ', ' + sp.addr : '') + ': ' : '';
+    function draw() {
+      row.textContent = '';
+      if (sp.keep) row.appendChild(el('div', 'keep', where + 'Every week: ' + sp.keep));
+      var line = el('div', 'line'); row.appendChild(line);
+      if (sp.note || where) line.appendChild(el('span', sp.note ? 'has' : '', where + (sp.note ? '📝 ' + sp.note : '')));
+      var b = el('button', '', sp.note ? 'Edit note' : '+ Add note'); b.onclick = edit; line.appendChild(b);
+    }
+    function edit() {
+      row.textContent = ''; if (where) row.appendChild(el('div', 'keep', where));
+      var t = el('textarea'); t.maxLength = 500; t.rows = 2; t.value = sp.note; t.placeholder = 'Such as: 2 extra trays'; row.appendChild(t);
+      var line = el('div', 'line'), no = el('button', '', 'Cancel'), ok = el('button', 'main', 'Save note'); line.appendChild(el('span', '', 'For ' + sp.label + ' only. Drivers see it too.')); line.appendChild(no); line.appendChild(ok); row.appendChild(line);
+      no.onclick = draw; t.focus(); row.scrollIntoView({ block: 'nearest' });
+      ok.onclick = function () {
+        var v = t.value.trim(); if (v === sp.note) { draw(); return; }
+        ok.disabled = no.disabled = t.disabled = true; ok.textContent = 'Saving…';
+        parent.__panel.note(sp.ref, sp.date, v).then(function () { sp.note = v; draw(); say(v ? 'Note saved for ' + sp.label : 'Note removed'); },
+          function (e) { ok.disabled = no.disabled = t.disabled = false; ok.textContent = 'Save note'; say('Note not saved: ' + (e && e.message || e), true); });
+      };
+    }
+    draw(); return row;
+  }
+  function dayRow(m, w, d, spots) {
+    var row = el('div', 'ordday'), before = d && d.status === 'No order' ? 'No order' : 'Waiting', kinds = spots.map(function (x) { return x.kind; }).filter(function (k, i, a) { return k && a.indexOf(k) === i; });
+    var std = spots.length > 0 && spots.every(weekly), x0 = spots[0];
+    function status() {
+      if (std) return spots[0].kind === 'M' ? 'Monthly order' : 'Weekly order';
+      if (d) return d.status === 'Ordered' ? '✓ Ordered' : d.status === 'Replied - check' ? 'Replied' : d.status || 'Not asked yet';
+      return x0.away ? 'Away' : x0.off ? 'Monthly, not due' : x0.mark === 'P' ? '✓ Ordered' : x0.mark === 'NO' || x0.mark === 'S' ? 'No order' : x0.mark === 'WT' ? 'Weekly order' : 'On the Order list';
+    }
+    function draw() {
+      row.textContent = ''; var on = !!d && d.status === 'Ordered', st = status();
+      row.appendChild(el('b', '', d ? d.label : x0.label)); if (kinds.length) row.appendChild(el('i', '', kinds.join(' ')));
+      row.appendChild(el('span', /^✓|ly order$/.test(st) ? 'on' : '', st)); if (std || !d) return;
+      var b = el('button', on ? '' : 'main', on ? 'Undo' : 'Ordered'); row.appendChild(b);
+      b.onclick = function () { save(on ? before : 'Ordered', b); };
+    }
+    function save(status, b) {
+      b.disabled = true; b.textContent = 'Saving…';
+      google.script.run.withSuccessHandler(function () {
+        d.status = status; draw(); parent.__panel.ordered(w.name, d.date, status);
+        if (cur !== m) return;
+        if (status === 'Ordered') made[w.name + '|' + d.date] = d.label; else delete made[w.name + '|' + d.date];
+        confirmText(w.name); drawBar(m);
+      }).withFailureHandler(function (e) { draw(); say('Not marked: ' + (e && e.message || e), true); }).uiSetClientWeek({ name: w.name, mobile: w.mobile }, [{ date: d.date, status: status }]);
+    }
+    draw(); return row;
+  }
+  function confirmText(name) {                   // only fills an empty box or replaces our own words, never what someone typed. Not sent by itself
+    var t = $('txt'); if (t.value.trim() && t.value !== draft) return;
+    var days = Object.keys(made).map(function (k) { return LONG[made[k].slice(0, 3)] + made[k].slice(3); }).filter(function (x, i, a) { return a.indexOf(x) === i; });
+    draft = days.length ? 'Hi ' + name + ', confirming your order for ' + (days.length > 1 ? days.slice(0, -1).join(', ') + ' and ' : '') + days[days.length - 1] + '. Thank you!' : '';
+    t.value = draft; count();
+  }
   var r = render; render = function (t, quiet) {
-    r(t, quiet); if (!parent.__messages.canCall(t.mobile)) return;
+    r(t, quiet); drawBar(t.mobile); if (!parent.__messages.canCall(t.mobile)) return;
     var c = document.createElement('button'); c.className = 'mu call'; c.textContent = 'Call'; c.onclick = function () { parent.__messages.call(t.mobile); }; $('head').insertBefore(c, $('head').firstChild);
   };
   hide = function (i) { h(i); if (i === 'new' && !cur) show(false); };
   window.closeThread = function () {
     if (!document.body.classList.contains('open')) return false;
-    keep(); $('txt').value = ''; dropPic(); count(); show(false); h('new'); cur = null; $('head').textContent = 'Pick a conversation'; $('thread').innerHTML = ''; drawList(); parent.__messages.back(); return true;
+    keep(); $('txt').value = ''; dropPic(); count(); show(false); h('new'); cur = null; whoFor = null; bar.classList.remove('show'); box.classList.remove('show'); $('head').textContent = 'Pick a conversation'; $('thread').innerHTML = ''; drawList(); parent.__messages.back(); return true;
   };
+  var told = 0; ['mousemove', 'keydown', 'click', 'touchstart'].forEach(function (ev) { document.addEventListener(ev, function () {     // working in here counts as using the panel
+    if (Date.now() - told > 20000) { told = Date.now(); parent.document.dispatchEvent(new Event('mousemove')); } }, { passive: true }); });
   drawList();
   if (parent.__messages.first) { openFor(parent.__messages.first); parent.__messages.first = null; }
 })();
