@@ -48,7 +48,6 @@
   .autobox { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; }
   .autobox b { font-weight: 600; }
   .loaded { color: var(--faint); font-size: 12px; min-width: 92px; }
-  .autoref { display: flex; align-items: center; gap: 8px; color: var(--muted); }
 
   /* tabs */
   nav { display: flex; gap: 4px; padding: 0 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
@@ -161,7 +160,6 @@
   input.t.short { width: 90px; }
   textarea.t { min-height: 54px; resize: vertical; }
   .preview { margin-top: 4px; padding: 6px 10px; border-radius: 6px; background: var(--bg); color: var(--muted); font-size: 12px; }
-  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
   .result { margin-top: 10px; font-size: 12px; }
   .result a { color: var(--accent); font-weight: 600; }
 
@@ -408,7 +406,6 @@
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chips button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
   .chips button[aria-pressed="true"] { background: #fdf0d5; border-color: #e8c77a; color: #8a5a00; font-weight: 600; }
-  .spcount { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--bg); border-radius: 8px; margin-top: 4px; }
   .tag.wa { background: #dcf5e3; color: #1a7f37; }
   .phone { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); text-decoration: none; }
   .phone:hover { color: var(--accent); text-decoration: underline; }
@@ -417,7 +414,6 @@
   .btn.wa:hover { background: #dcf5e3; }
   .btn.call { color: #2b4ea2; border-color: #b9c8ee; }
   .btn.call:hover { background: #e8eefc; }
-  .contactchips { display: flex; gap: 6px; flex-wrap: wrap; }
 
   /* duplicate check */
   .drawer.wide { width: 700px; }
@@ -904,9 +900,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
 
         <div class="card wide">
         <h3>Order list</h3>
-        <p class="help">The runs for each day and vehicle live in the <b>Order list</b> tab. To start, bring them in from your runsheet once – SEQ, customer number, name, Order only and W are copied; the runsheet itself isn't changed. After that, add, move and remove customers in the Order list tab. Importing again replaces the whole Order list.</p>
-        <label class="f" for="rsLink">Runsheet link <span>open the runsheet and copy the address bar</span></label>
-        <div class="row" style="margin:0"><input class="t" id="rsLink" placeholder="https://docs.google.com/spreadsheets/d/…" style="flex:1"><button class="btn primary" id="rsSave">Import from runsheet</button></div>
+        <p class="help">The runs for each day and vehicle live in the <b>Order list</b> tab. Add, move and remove customers there.</p>
         <div id="rsStatus"></div>
       </div>
 
@@ -924,7 +918,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     <div class="fsec first">Customer</div>
     <label class="f" for="fName">Name</label>
     <div class="row" style="margin:0;gap:8px"><input class="t" id="fName" autocomplete="off" style="flex:1"><button type="button" class="btn small" id="fNameChange" title="The customer name is locked so it isn't changed by accident">🔒 Change…</button></div>
-    <label class="f" for="fId">Customer number <span>from the runsheet / Aden</span></label>
+    <label class="f" for="fId">Customer number <span>from Aden</span></label>
     <div class="row" style="margin:0;gap:8px"><input class="t" id="fId" style="width:180px" inputmode="numeric"><button type="button" class="btn small" id="fIdChange" title="The customer number is locked so it isn't changed by accident">🔒 Change…</button></div>
     <label class="f" for="fNotes">Notes</label>
     <input class="t" id="fNotes" autocomplete="off" placeholder="e.g. contact person">
@@ -1121,7 +1115,6 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
 (function () {
   'use strict';
   var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  var STATUSES = ['Waiting', 'Replied - check', 'Ordered', 'No order'];
   var SCHEDULES = ['Set days', 'Every X days', 'Daily', 'Specials only', 'Paused'];
   window.__panel = { clients: function () { return S ? S.clients : []; }, route: routeByRef, fmt: fmtMobile,   // for the Call and Text buttons, and Mark as ordered in Messages
     today: function (name) { return S ? S.today.filter(function (t) { return !t.type && t.name === name; }) : []; },
@@ -1932,7 +1925,6 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     var row = document.querySelector('#ttBody [data-i="' + i + '"]'), cell = row && row.closest('tr') && row.closest('tr').querySelector('.rcell');
     if (cell) cell.innerHTML = ttRunsCell(tt[i], i); else renderTT();
   }
-  function hasRun(list, v) { var lv = String(v).toLowerCase(); return list.some(function (x) { return String(x).toLowerCase() === lv; }); }
   function ttRunsCell(r, i) {
     var days = SEND_ORDER.filter(function (dn) { return r.days.indexOf(dn) !== -1; });
     var anyOff = days.some(function (dn) { return runsOn([dn]).some(function (v) { return r.off[dn + '|' + v]; }); });
@@ -2122,7 +2114,6 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
 
   /* ---------- client editor ---------- */
   var fSpecialPicked = [];
-  var DAYFULL = { Sun: 'Sun', Mon: 'Mon', Tue: 'Tue', Wed: 'Wed', Thu: 'Thu', Fri: 'Fri', Sat: 'Sat' };
   function renderFSpecial() {
     fFolds();
     var lists = S.specialLists || [];
@@ -2537,7 +2528,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     $('cntOrders').title = gt ? gt + ' on the Order list won\'t get the order text – see “Won\'t be texted” on each day' : '';
     if (!rows.length) {
       $('oDays').innerHTML = ''; $('oVeh').innerHTML = ''; $('oShowing').textContent = '';
-      $('oBody').innerHTML = '<div class="card" style="grid-column:1/-1"><h3>No order list yet</h3><p class="help">Bring your runs in from the runsheet once: Controls → Tools → Order list → paste the runsheet link → Import. Or add customers one by one with “+ Add customer”.</p></div>';
+      $('oBody').innerHTML = '<div class="card" style="grid-column:1/-1"><h3>No order list yet</h3><p class="help">Add customers with “+ Add customer”.</p></div>';
       return;
     }
     var ds = weekDates();
@@ -2644,7 +2635,6 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   function addrLine(r) {
     var a = String(r.address || '').trim(); if (!r.suburb || !a) return a;
     var sub = r.suburb.toLowerCase().replace(/[^a-z]+/g, '');
-    var m = a.match(/^(.*?)[\s,]+([a-z][a-z\s'.-]*?)(?:[\s,]+nsw)?(?:[\s,]+2\d{3})?\s*$/i);
     // try removing 1-3 trailing words that spell the suburb
     var words = a.replace(/[\s,]+nsw\b|[\s,]+2\d{3}\b/gi, '').split(/[\s,]+/);
     for (var n = 1; n <= 3 && n < words.length; n++) {
@@ -3096,11 +3086,9 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   };
   /* Controls > Tools > Order list */
   function renderRunsheet() {
-    var R = S.routes || { rows: [] }, rows = routeRows();
-    if (document.activeElement !== $('rsLink') && !$('rsLink').dataset.dirty) $('rsLink').value = R.link || '';
+    var rows = routeRows();
     $('rsBtn').style.display = rows.length ? '' : 'none';
-    if (!rows.length) { $('rsStatus').innerHTML = ''; $('rsSave').textContent = 'Import from runsheet'; return; }
-    $('rsSave').textContent = 'Import again (replaces the list)';
+    if (!rows.length) { $('rsStatus').innerHTML = ''; return; }
     var vehicles = []; rows.forEach(function (r) { if (vehicles.indexOf(r.vehicle) === -1) vehicles.push(r.vehicle); });
     var issues = runsheetIssues();
     $('rsStatus').innerHTML = '<div class="rsinfo">' + ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map(function (d) {
@@ -3108,7 +3096,6 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
       }).join('') + '</div><div class="sub">' + rows.length + ' customer spots · ' + rows.filter(function (r) { return r.w; }).length + ' W · ' + rows.filter(function (r) { return r.oo; }).length + ' order only · ' +
       rows.filter(function (r) { return !r.shop; }).length + ' not linked to a client · ' + rows.filter(function (r) { return !r.suburb; }).length + ' without a suburb</div>' +
       '<div class="row" style="margin-top:10px"><button class="btn small" id="rsOpenCheck">Order list check (' + issues.total + ')</button>' +
-      '<button class="btn small" id="rsFill" title="Only fills blank addresses and notes – your ticks, W, SEQ and edits stay as they are">Add addresses, suburbs &amp; notes from runsheet</button>' +
       '<button class="btn small" id="rsAddrCopy" title="Adds each Order list address to that client\'s Delivery addresses – nothing is removed">Copy addresses to clients</button></div>';
     $('rsCount').textContent = issues.total;
   }
@@ -3166,21 +3153,10 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   function closeRsCheck() { $('rsDrawer').classList.remove('show'); if (!$('drawer').classList.contains('show') && !$('weekDrawer').classList.contains('show') && !$('dupDrawer').classList.contains('show')) $('scrim').classList.remove('show'); }
   $('rsBtn').onclick = openRsCheck;
   $('rsClose').onclick = closeRsCheck;
-  $('rsLink').oninput = function () { this.dataset.dirty = '1'; };
-  $('rsSave').onclick = function () {
-    var b = this;
-    if (routeRows().length && !b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Replace the whole Order list?'; setTimeout(function () { if (b.isConnected) { b.dataset.armed = ''; renderRunsheet(); } }, 5000); return; }
-    b.dataset.armed = '';
-    act('uiImportRunsheet', $('rsLink').value).then(function () { $('rsLink').dataset.dirty = ''; });
-  };
   $('rsStatus').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.id === 'rsOpenCheck') openRsCheck();
     if (b.id === 'rsAddrCopy') act('uiCopyRouteAddresses');
-    if (b.id === 'rsFill') {
-      if (!$('rsLink').value.trim()) { toast('Paste the runsheet link above first', true); return; }
-      act('uiFillRouteDetails', $('rsLink').value);
-    }
   });
   $('rsBody').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
