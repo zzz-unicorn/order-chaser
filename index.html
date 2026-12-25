@@ -1140,7 +1140,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   var SCHEDULES = ['Set days', 'Every X days', 'Daily', 'Specials only', 'Paused'];
   window.__panel = { clients: function () { return S ? S.clients : []; }, route: routeByRef, fmt: fmtMobile,   // for the Call and Text buttons, and Mark as ordered in Messages
     today: function (name) { return S ? S.today.filter(function (t) { return !t.type && t.name === name; }) : []; },
-    card: function (key) { openWeek(key); }, key: panelKey,
+    week: function (c) { return localWeek(c); }, card: function (key) { openWeek(key); }, key: panelKey,
     mark: function (name, date, status, undone) {   // Ordered / No order from Messages, same as the buttons on Today
       var t = S.today.filter(function (x) { return !x.type && x.name === name && x.date === date; })[0]; if (!t) return false;
       markToday([{ row: t.row, name: t.name, mobile: t.mobile, date: t.date, type: '' }], status, undone); return true;
@@ -3363,6 +3363,50 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   /* ---------- This week (one client) ---------- */
   var wk = null, wkChoice = {};
   function choiceFor(status) { return status === 'Ordered' ? 'Ordered' : status === 'No order' ? 'No order' : status === 'Replied - check' ? '' : 'Waiting'; }
+  /* The next 7 days for one client from the lists already here: same rules as isDue_ and uiGetClientWeek on the sheet side
+     (tests/instant.test.js compares them). The sheet's own answer still follows and wins if it's different. */
+  function closedList() {
+    var one = function (v) { v = String(v || '').trim(); var i = v.match(/^(\d{4})-(\d{2})-(\d{2})$/); return i ? new Date(+i[1], +i[2] - 1, +i[3]) : dmy(v); };
+    return String(S.settings.closed || '').split(/[;,\n]+/).map(function (x) {
+      x = x.trim(); if (!x) return null;
+      if (/^[A-Z][a-z]{2} [A-Z][a-z]{2} \d/.test(x)) { var d = new Date(x); return isNaN(d) ? null : { from: null, until: new Date(d.getFullYear(), d.getMonth(), d.getDate()), one: true }; }
+      var p = x.split(/\s*(?:to|until|–|—|\s-\s)\s*/i), f = one(p[0]), u = one(p.length > 1 ? p[1] : p[0]);
+      return u ? { from: f && f <= u ? f : null, until: u } : null;
+    }).filter(Boolean);
+  }
+  function isDueOn(c, D, chased, closed) {
+    var s = String(c.schedule || '').trim().toLowerCase(), wd = D.getDay();
+    var within = function (list) { return list.some(function (p) { return D <= p.until && (p.one ? D >= p.until : !p.from || D >= p.from); }); };
+    if (s === 'paused' || !s || s === 'specials only') return false;
+    if (within((c.pauses || []).map(function (p) { return { from: dmy(p.from), until: dmy(p.until) }; })) || within(closed)) return false;
+    if (s === 'daily') return wd >= 1 && wd <= 5;
+    var own = String(c.days || '').toLowerCase().split(/[\s,\/]+/).map(function (d) { return ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'].indexOf(d.slice(0, 3)); }), listed = String(c.days || '').trim() !== '';
+    own = own.filter(function (d) { return d !== -1; });
+    if (s === 'set days') return own.indexOf(wd) !== -1;
+    if (s !== 'every x days') return false;
+    var ok = listed ? own : [0, 1, 2, 3, 4, 5, 6], both = ok.filter(function (d) { return chased[d]; });
+    if (chased.any && both.length) ok = both;
+    if (ok.indexOf(wd) === -1) return false;
+    var every = Number(c.every), last = dmy(c.last); if (!every || !last) return true;
+    var since = dayNum(D) - dayNum(last); if (since >= every) return true;
+    if (since < every - Math.max(0, Math.floor(S.settings.early || 0))) return false;
+    var before = every - since, after = 7, k;
+    for (k = 1; k < before; k++) if (ok.indexOf((wd + k) % 7) !== -1) return false;
+    for (k = 0; k < 7; k++) if (ok.indexOf((wd + before + k) % 7) !== -1) { after = k; break; }
+    return before < after;
+  }
+  function localWeek(c) {
+    var shop = c.name.trim().toLowerCase(), now = new Date(), closed = closedList(), chased = {}, days = [];
+    (S.timetable || []).forEach(function (t) { String(t.days || '').split(',').forEach(function (d) { var i = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(d); if (i !== -1) chased[i] = chased.any = true; }); });
+    for (var i = 1; i <= 7; i++) {
+      var D = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i), date = fmtDmy(D);
+      var t = S.today.filter(function (x) { return !x.type && x.date === date && x.name.trim().toLowerCase() === shop; }).sort(function (a, b) { return a.row - b.row; })[0];
+      if (!t && !isDueOn(c, D, chased, closed)) continue;
+      var set = t ? '' : aheadFor(shop, date) || '';
+      days.push({ date: date, label: dayName(date) + ' ' + date.slice(0, 5), onList: !!t, status: t ? t.status : set, setAhead: !!set, reply: t ? String(t.reply || '') : '', texts: t ? Number(t.texts) || 0 : 0 });
+    }
+    return { name: c.name.trim(), mobile: c.mobile, schedule: c.schedule, days: days };
+  }
   function openWeek(key) {
     var i = key.indexOf('|'), item = { mobile: key.slice(0, i), name: key.slice(i + 1) };
     var c = S.clients.filter(function (x) { return x.mobile === item.mobile && x.name === item.name; })[0] ||
@@ -3372,14 +3416,16 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     $('wkTitle').textContent = c.name;
     renderCard(c);
     $('wkSub').textContent = fmtMobile(c.mobile);
-    $('wkDays').innerHTML = '<div class="loading">Loading…</div>';
+    var here = wk = localWeek(c), picked = wkPicked = {};
+    here.days.forEach(function (d) { wkChoice[d.date] = choiceFor(d.status); });
+    $('wkSub').textContent = fmtMobile(c.mobile) + ' · ' + c.schedule; renderWeek();
     $('scrim').classList.add('show'); $('weekDrawer').classList.add('show');
-    call('uiGetClientWeek', { row: c.row, name: c.name, mobile: c.mobile }).then(function (res) {
+    callQuiet('uiGetClientWeek', { row: c.row, name: c.name, mobile: c.mobile }).then(function (res) {
+      if (wk !== here || JSON.stringify(res.days) === JSON.stringify(here.days)) return;     // closed, another card, or nothing new
       wk = res;
-      res.days.forEach(function (d) { wkChoice[d.date] = choiceFor(d.status); });
-      $('wkSub').textContent = fmtMobile(res.mobile) + ' · ' + res.schedule;
+      res.days.forEach(function (d) { if (!picked[d.date]) wkChoice[d.date] = choiceFor(d.status); });   // a choice already made stays
       renderWeek();
-    }).catch(function (e) { $('wkDays').innerHTML = '<div class="empty">' + esc(errText(e)) + '</div>'; });
+    }).catch(function () {});              // no answer: what's on screen is as new as the lists behind it
   }
   /* The rest of the customer card: what else there is to do with them, and where they are on the Order list */
   function renderCard(c) {
@@ -3393,7 +3439,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
         '<span class="sub" style="display:block">' + esc(fullAddr(x.r)) + '</span>' + (x.r.notes ? '<span class="sub" style="display:block">📌 ' + esc(x.r.notes) + '</span>' : '') + (note ? '<span class="sub" style="display:block">📝 ' + esc(note) + '</span>' : '') + '</span><span class="sub">Show ›</span></button>';
     }).join('') : '<div class="sub">Not on any run.</div>');
   }
-  var wkCard = null;
+  var wkCard = null, wkPicked = {};
   function weekChanges() { return wk ? wk.days.filter(function (d) { return wkChoice[d.date] && wkChoice[d.date] !== choiceFor(d.status); }) : []; }
   function leaveWeek() {                       // a link in the card: not while there are choices that aren't saved
     if (!$('weekDrawer').classList.contains('show')) return true;
@@ -3475,11 +3521,11 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   });
   $('wkDays').addEventListener('click', function (e) {
     var b = e.target.closest('.choice button'); if (!b || !wk) return;
-    wkChoice[b.parentNode.dataset.date] = b.dataset.v; renderWeek();
+    wkChoice[b.parentNode.dataset.date] = b.dataset.v; wkPicked[b.parentNode.dataset.date] = 1; renderWeek();
   });
   $('wkRestNone').onclick = function () {
     if (!wk) return;
-    wk.days.forEach(function (d) { if (wkChoice[d.date] !== 'Ordered') wkChoice[d.date] = 'No order'; });
+    wk.days.forEach(function (d) { if (wkChoice[d.date] !== 'Ordered') { wkChoice[d.date] = 'No order'; wkPicked[d.date] = 1; } });
     renderWeek();
   };
   $('wkCancel').onclick = closeWeek;
@@ -4107,7 +4153,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   function loadMessages() { if (!$('msgFrame').getAttribute('src')) $('msgFrame').src = 'messages.html'; else if (msgWin().refresh) msgWin().refresh(); }
 
   /* ---------- sign-in ---------- */
-  function forget() { store('webTok', null); store('webName', null); store(KEEP, null); }
+  function forget() { store('webTok', null); store('webName', null); store(KEEP, null); store('orderChaserMsgs_v1', null); }
   function gate(which) { $('gate').hidden = !which; $('gLink').hidden = which !== 'link'; $('gPin').hidden = which !== 'pin'; }
   function askPin() {
     gate('pin'); $('pinIn').focus(); post({ web: 'ping', key: app.key }).catch(function (e) { if (e.message === 'LINK_OLD') oldLink(); });
@@ -4264,7 +4310,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     $('whoName').textContent = store('webName') || ''; $('whoBtn').innerHTML = '👤<span class="nm"></span>'; $('whoBtn').lastChild.textContent = ' ' + (store('webName') || '');
     groups(); calls();
     var s = D.createElement('script'); s.textContent = $('main').textContent; D.body.appendChild(s);
-    setTimeout(loadMessages, 1500);
+    setTimeout(loadMessages, 300);
     history.replaceState({ base: 1 }, ''); history.pushState({ app: 1 }, '');
   }
   function wake() { D.dispatchEvent(new Event('mousemove')); }          // tells the panel someone is here (it stops refreshing after 30 quiet minutes)

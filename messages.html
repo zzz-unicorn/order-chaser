@@ -118,6 +118,7 @@ body{height:100dvh}
   #new{padding:12px 12px 12px 66px}#new input{width:100%;margin:6px 0}
   #compose{padding:8px;gap:6px}#txt{height:52px;min-width:0}#emoBtn,#picBtn{padding:9px 7px}#emo{max-width:calc(100vw - 28px)}
 }
+#thread .getting{text-align:center;color:var(--muted);font-size:12px;padding:6px}
 /* Mark as ordered */
 #ordbar,#ordbox{display:none}#ordbar.show{display:flex;align-items:center;gap:10px;padding:6px 14px 8px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}#ordbar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #ordbar .ordbtn{flex:none;background:var(--accent-soft);color:var(--accent);border-radius:20px;padding:7px 14px;font-size:13px}
@@ -342,9 +343,10 @@ document.addEventListener('visibilitychange',function(){ if(document.visibilityS
     var spots = spotsOf(m, list), mine = function (c) { return spots.filter(function (x) { return list.length < 2 || same(x.name, c.name); }); };
     var others = list.length ? spots.filter(function (x) { return list.length > 1 && !list.some(function (c) { return same(x.name, c.name); }); }) : spots;
     list.forEach(function (c) {
-      var part = el('div', 'ordshop', 'Getting their delivery days…'); box.appendChild(part);
-      google.script.run.withSuccessHandler(function (w) { fill(part, m, w, mine(c), list.length > 1 ? c.name : ''); })
-        .withFailureHandler(function (e) { fill(part, m, { name: c.name, days: [] }, mine(c), c.name, 'Couldn’t get their order status: ' + (e && e.message || e)); }).uiGetClientWeek({ row: c.row, name: c.name, mobile: c.mobile });
+      var part = el('div', 'ordshop'), w0 = parent.__panel.week(c), was = JSON.stringify(w0.days); box.appendChild(part); fill(part, m, w0, mine(c), list.length > 1 ? c.name : '');
+      // the sheet's answer replaces it only if it's different and nobody has started on it
+      google.script.run.withSuccessHandler(function (w) { var now = JSON.stringify(w.days); if (now !== was && JSON.stringify(w0.days) === was && part.isConnected && !part.querySelector('textarea, button:disabled')) fill(part, m, w, mine(c), list.length > 1 ? c.name : ''); })
+        .withFailureHandler(function () {}).uiGetClientWeek({ row: c.row, name: c.name, mobile: c.mobile });
     });
     if (others.length) { var part = el('div', 'ordshop'); box.appendChild(part); fill(part, m, { name: '', days: [] }, others, list.length ? 'Also on the Order list' : ''); }
   }
@@ -399,6 +401,8 @@ document.addEventListener('visibilitychange',function(){ if(document.visibilityS
       b.onclick = function () { save(on ? before : 'Ordered', b); };
     }
     function save(status, b) {
+      var prev = d.status, show = function (st) { d.status = st; draw(); if (cur !== m) return; if (st === 'Ordered') made[w.name + '|' + d.date] = d.label; else delete made[w.name + '|' + d.date]; confirmText(w.name); drawBar(m); };
+      if (d.onList && parent.__panel.mark(w.name, d.date, status, function () { show(prev); })) { show(status); return; }      // on today's list: marked at once, saved behind the scenes
       b.disabled = true; b.textContent = 'Saving…';
       google.script.run.withSuccessHandler(function () {
         d.status = status; draw(); parent.__panel.ordered(w.name, d.date, status);
@@ -415,6 +419,23 @@ document.addEventListener('visibilitychange',function(){ if(document.visibilityS
     draft = days.length ? 'Hi ' + name + ', confirming your order for ' + (days.length > 1 ? days.slice(0, -1).join(', ') + ' and ' : '') + days[days.length - 1] + '. Thank you!' : '';
     t.value = draft; count();
   }
+  /* ---- no waiting: conversations already seen stay ready, and a copy is kept for the next opening ---- */
+  var KEPT = 'orderChaserMsgs_v1', ap = apply;
+  apply = function (x) {
+    var old = L; if (!x.same && old.list.length) { var at = {}, was = {}; old.list.forEach(function (c) { was[c.mobile] = c; }); x.list.forEach(function (c) { at[c.mobile] = c; }); x.threads = x.threads || {};
+      Object.keys(old.threads || {}).forEach(function (k) { var a = was[k], b = at[k]; if (x.threads[k] || !b) return; var t = old.threads[k]; t.full = !!(t.full && k !== cur && a && a.at === b.at && a.last === b.last && !a.waiting && !b.waiting); x.threads[k] = t; }); }
+    ap(x); if (!x.same) try { localStorage.setItem(KEPT, JSON.stringify({ at: Date.now(), list: L.list, threads: small(L) })); } catch (e) {}
+  };
+  function small(l) { var o = {}; l.list.slice(0, 80).forEach(function (c) { var t = l.threads[c.mobile]; if (t) o[c.mobile] = { mobile: t.mobile, name: t.name, contact: t.contact, full: false, msgs: t.msgs.slice(-12).map(function (y) { return { at: y.at, dir: y.dir, text: y.text, status: y.status, when: y.when }; }) }; }); return o; }
+  function peek(m) {                             // not here yet: the newest text and the name, while the rest comes
+    var c = L.list.filter(function (x) { return x.mobile === m; })[0], s = shops(m)[0];
+    if (!c && !L.list.length) return null;
+    return { mobile: m, name: c ? c.name : s ? s.name : '', contact: c ? c.contact : '', full: false, msgs: c && c.last ? [{ at: c.at, dir: c.dir, text: c.last, when: c.when }] : [], peek: !!c };
+  }
+  var oc = openC; openC = function (m) {
+    var p = L.threads && !L.threads[m] && peek(m); if (p) L.threads[m] = p; oc(m);
+    if (p && p.peek && cur === m) { var n = el('div', 'getting', 'Getting the earlier texts…'); $('thread').insertBefore(n, $('thread').firstChild); }
+  };
   var r = render; render = function (t, quiet) {
     r(t, quiet); drawBar(t.mobile); if (!parent.__messages.canCall(t.mobile)) return;
     var c = document.createElement('button'); c.className = 'mu call'; c.textContent = 'Call'; c.onclick = function () { parent.__messages.call(t.mobile); }; $('head').insertBefore(c, $('head').firstChild);
@@ -426,6 +447,10 @@ document.addEventListener('visibilitychange',function(){ if(document.visibilityS
   };
   var told = 0; ['mousemove', 'keydown', 'click', 'touchstart'].forEach(function (ev) { document.addEventListener(ev, function () {     // working in here counts as using the panel
     if (Date.now() - told > 20000) { told = Date.now(); parent.document.dispatchEvent(new Event('mousemove')); } }, { passive: true }); });
+  try {                                          // what was here last time, until the new list arrives
+    var k = !L.list.length && JSON.parse(localStorage.getItem(KEPT) || 'null');
+    if (k && Date.now() - k.at < 3 * 864e5) { var day0 = new Date().setHours(0, 0, 0, 0); k.list.forEach(function (c) { if (c.at && c.at < day0) c.when = new Date(c.at).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }); }); L = { ver: '', list: k.list, threads: k.threads }; }
+  } catch (e) {}
   drawList();
   if (parent.__messages.first) { openFor(parent.__messages.first); parent.__messages.first = null; }
 })();
