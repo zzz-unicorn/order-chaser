@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Order Chaser</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-whS4Zc0IyG/ZDmDSg+hkK4GHtvgBymlsSLAcn6FY0RI=' 'sha256-5s6AQTsvxrPqaiHrQdg0fxU52djdS2mhTNUFsRrCfpY='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-F2g0K38pxMw1Iv/25SCeYW9+DUM5rowG0iI7G1QJ8GE=' 'sha256-GOSyhXY5PNChoPr2KWdsEyoDH26s4p0/c0QYqDV8ClA='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d2f29">
@@ -425,6 +425,19 @@
   .xfit[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); } .xfit small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
   .xfit .xv, .xfit .xc { font-weight: 700; } .xfit .xc { text-align: right; white-space: nowrap; } .xoth button { font: inherit; font-size: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--accent); padding: 1px 8px; cursor: pointer; }
   #xHave .note { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  /* route map */
+  #mpDrawer { width: min(1500px, 97vw); } #mpDrawer .bd { display: flex; flex-direction: column; gap: 10px; padding: 10px 18px 14px; overflow: hidden; }
+  .mptop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; } #mpDays { max-width: 100%; } #mpSum { font-size: 13px; } #mpSum b { font-size: 15px; } #mpMsg { font-size: 12.5px; color: var(--muted); } #mpMsg:empty { display: none; } #mpMsg .bad { color: var(--wait); }
+  .mpmain { flex: 1; min-height: 0; display: flex; gap: 14px; } #mpList { width: 290px; overflow: auto; flex: none; }
+  #mpMap { flex: 1; min-width: 0; position: relative; overflow: hidden; border-radius: 12px; background: #e8eaed; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; } #mpMap.drag { cursor: grabbing; }
+  #mpPics, #mpLines, #mpPins { position: absolute; inset: 0; } #mpPics img { position: absolute; display: block; max-width: none; pointer-events: none; } #mpLines { width: 100%; height: 100%; pointer-events: none; }
+  .mpin { position: absolute; transform: translate(-50%, -50%); min-width: 26px; height: 26px; padding: 0 6px; border: 2px solid #fff; border-radius: 14px; background: #1c2321; color: #fff; font: 700 12px/20px inherit; font-family: inherit; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.45); cursor: pointer; }
+  .mpin.wait { background: #fff; color: #1c2321; border-color: #1c2321; border-style: dashed; } .mpin.dep { border-radius: 6px; } .mpin.on { z-index: 5; outline: 3px solid #ffb300; } .mpin i { font-style: normal; font-weight: 600; opacity: .85; margin-left: 3px; }
+  .mpzoom { position: absolute; right: 10px; top: 10px; z-index: 6; display: flex; flex-direction: column; gap: 6px; } .mpzoom button { min-width: 38px; height: 38px; border: 0; border-radius: 8px; background: #fff; color: #1c2321; font: 600 18px/1 inherit; font-family: inherit; box-shadow: 0 1px 4px rgba(0,0,0,.35); cursor: pointer; } .mpzoom button:last-child { font-size: 12px; }
+  #mpPop { position: absolute; z-index: 7; left: 10px; bottom: 34px; width: 300px; max-width: calc(100% - 20px); max-height: 60%; overflow: auto; background: var(--surface); color: var(--ink); border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.3); padding: 4px 12px; cursor: auto; } #mpPop[hidden] { display: none; }
+  .mprow { display: flex; gap: 10px; align-items: baseline; width: 100%; padding: 7px 4px; border: 0; border-top: 1px solid var(--line-soft); background: none; color: var(--ink); font: inherit; font-size: 13px; text-align: left; cursor: pointer; } .mprow:first-child, .mpvh + .mprow { border-top: 0; } .mprow > b { min-width: 28px; text-align: right; } .mprow span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .mprow small { display: block; color: var(--muted); } .mprow em { font-style: normal; font-size: 12px; color: var(--muted); white-space: nowrap; } .mprow.on { background: var(--accent-soft); }
+  .mpvh { font-weight: 700; padding: 10px 4px 4px; } .mpdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+  @media (max-width: 820px) { #mpDrawer { width: 100%; } #mpDrawer .bd { padding: 8px 10px 10px; gap: 7px; } #mpList { display: none; } .mptop { gap: 7px 10px; } #mpDays { flex-wrap: nowrap; overflow-x: auto; } #mpDrawer .hd { padding: 9px 14px; } }
   .rcs { display: flex; flex-wrap: wrap; gap: 10px; } .rcc { flex: 1; min-width: 150px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; } .rcc b { display: block; font-size: 20px; } .rcc span, .rcc small { color: var(--muted); font-size: 12px; }
   .rct { display: flex; gap: 12px; justify-content: space-between; align-items: center; border-top: 1px solid var(--line-soft); padding: 8px 0; font-size: 13px; } .rct > b { white-space: nowrap; color: var(--accent); }
   .rco { margin: 0; padding-left: 28px; font-size: 13px; line-height: 1.7; } .rco .mv { background: var(--accent-soft); }
@@ -898,6 +911,13 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   :root[data-soft] body > nav::before { color: var(--ink); } :root[data-soft] body > nav button, :root[data-soft] body > nav button:hover { color: var(--ink); } :root[data-soft] body > nav button:hover { background: rgba(255,255,255,.35); } :root[data-soft] body > nav button[aria-selected="true"] { background: rgba(255,255,255,.72); color: var(--ink); } :root[data-soft] body > nav .count:not(.hot):not(#cntOrders) { background: rgba(255,255,255,.6); color: var(--ink); }
   :root[data-soft][data-theme=dark] body > nav button:hover { background: rgba(255,255,255,.08); } :root[data-soft][data-theme=dark] body > nav button[aria-selected="true"] { background: var(--fill); color: var(--on); } :root[data-soft][data-theme=dark] body > nav .count:not(.hot):not(#cntOrders) { background: rgba(255,255,255,.14); } :root[data-soft][data-theme=dark] body > nav button[aria-selected="true"] .count:not(.hot):not(#cntOrders) { background: rgba(0,0,0,.14); color: var(--on); }
 }
+  /* Check against a screenshot (compare.js) */
+  .cmdrop { border: 2px dashed var(--line); border-radius: 12px; padding: 26px 16px; margin: 14px 0; text-align: center; } .cmdrop .btn { margin-top: 12px; }
+  .cmdays { margin: 14px 0 10px; flex-wrap: wrap; } .cmsum { display: flex; align-items: center; gap: 22px; margin: 6px 0 4px; } .cmsum b { display: block; font-size: 26px; line-height: 1.1; } .cmsum span { color: var(--muted); font-size: 12.5px; } .cmsum select { margin-left: auto; width: auto; min-width: 0; }
+  .cmh { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0 8px; } .cmh h3 { margin: 0; }
+  .cmrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .cmrow > div { min-width: 0; overflow-wrap: anywhere; } .cmrow .acacts { flex: none; max-width: 50%; justify-content: flex-end; margin-top: 0; }
+  .cmwhy { margin-top: 3px; color: var(--wait); } .cmrow { flex-wrap: wrap; } .cmrow > div:first-child { flex: 1 1 0; } .cmpic { flex: 1 0 100%; overflow-x: auto; margin-top: 7px; } .cmpic img { display: block; border-radius: 4px; }
+  .cmok { text-align: center; padding: 26px 12px; color: var(--ord); font-size: 16px; } .cmlate { margin: 16px 0; } .cmlate summary { cursor: pointer; }
 </style>
 </head>
 <body>
@@ -1013,7 +1033,9 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       <button class="btn countbtn" id="oDupBtn" aria-pressed="false" title="Customers listed more than once on this day, not counting order only spots">Duplicates<span class="count" id="oDupCount">0</span></button>
       <div class="spacer"></div>
       <span class="sub" id="oShowing"></span>
+      <button class="btn" id="oMap" title="The run on a map, stop by stop, for any day this week or the last few days">Map</button>
       <button class="btn" id="oCheck" title="Is there a shorter way round? Advice only, nothing on the list changes">Route check</button>
+      <button class="btn" id="cmBtn" title="Compare this day with a screenshot of the other system">Check screenshot</button>
       <button class="btn" id="oExtra" title="A delivery on a day that isn't their usual one: shows where it fits best">+ Extra delivery</button>
       <button class="btn" id="oAddRun" title="Add another vehicle on a day">+ Add run</button>
       <button class="btn" id="oAdd">+ Add customer</button>
@@ -1239,6 +1261,12 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   <div class="ft"><button class="btn primary" id="rtSave">Save</button><button class="btn" id="rtCancel">Cancel</button><div class="spacer"></div><button class="btn" id="rtDelete" style="display:none">Remove</button></div>
 </aside>
 
+<aside class="drawer wide" id="cmDrawer" aria-label="Check against a screenshot">
+  <div class="hd">Check against the other system<div class="sub" id="cmSub" style="font-weight:400"></div></div>
+  <div class="bd" id="cmBody" aria-live="polite"></div>
+  <div class="ft"><button class="btn" id="cmClose">Close</button><div class="spacer"></div><button class="btn" id="cmMore">Add next part</button><button class="btn" id="cmNew">New screenshot</button><input type="file" id="cmFile" accept="image/*" multiple hidden></div>
+</aside>
+
 <aside class="drawer" id="xDrawer" aria-label="Extra delivery">
   <div class="hd"><span id="xTitle">Extra delivery</span><div class="sub" id="xSub" style="font-weight:400"></div></div>
   <div class="bd">
@@ -1269,6 +1297,20 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   <div class="ft"><button class="btn primary" id="xSave">Add</button><button class="btn" id="xCancel">Cancel</button><div class="spacer"></div><button class="btn" id="xBack" style="display:none">Put back</button><button class="btn" id="xRemove" style="display:none">Remove</button></div>
 </aside>
 
+<aside class="drawer wide" id="mpDrawer" aria-label="Route map">
+  <div class="hd">Route map<div class="sub" style="font-weight:400">Only for looking: nothing on the Order list changes</div></div>
+  <div class="bd">
+    <div class="odays" id="mpDays" role="group" aria-label="Day"></div>
+    <div class="mptop"><div class="tabs" id="mpVans" role="group" aria-label="Run"></div>
+      <label class="row" style="margin:0;gap:6px"><label class="switch"><input type="checkbox" id="mpTicked"><span></span></label><span>Ticked only</span></label><div id="mpSum" aria-live="polite"></div></div>
+    <div id="mpMsg"></div>
+    <div class="mpmain"><div id="mpMap"><div id="mpPics"></div><svg id="mpLines" aria-hidden="true"></svg><div id="mpPins"></div>
+      <div class="mpzoom"><button type="button" data-mz="1" aria-label="Zoom in">+</button><button type="button" data-mz="-1" aria-label="Zoom out">−</button><button type="button" data-mz="0">Fit</button></div><div id="mpPop" hidden></div></div>
+      <div id="mpList"></div></div>
+  </div>
+  <div class="ft"><button class="btn" id="mpClose">Close</button><div class="spacer"></div><button class="btn" id="mpCheck">Route check</button></div>
+</aside>
+
 <aside class="drawer wide" id="rcDrawer" aria-label="Route check">
   <div class="hd">Route check<div class="sub" id="rcSub" style="font-weight:400"></div></div>
   <div class="bd">
@@ -1284,6 +1326,12 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   <div class="hd">Order list check<div class="sub" id="rsSub" style="font-weight:400"></div></div>
   <div class="bd" id="rsBody"></div>
   <div class="ft"><button class="btn" id="rsClose">Close</button></div>
+</aside>
+
+<aside class="drawer" id="fdDrawer" aria-label="From drivers">
+  <div class="hd">From drivers<div class="sub" style="font-weight:400">What drivers wrote in the delivery app</div></div>
+  <div class="bd"><div class="tabs" id="fdTabs" role="group" aria-label="Show" style="margin:12px 0"></div><div id="fdList"></div></div>
+  <div class="ft"><button class="btn" id="fdClose">Close</button><div class="spacer"></div><button class="btn" id="fdAll" title="Clears the list. Nothing else changes">Mark all done</button></div>
 </aside>
 
 <aside class="drawer" id="weekDrawer" aria-label="This week">
@@ -1884,7 +1932,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     S = state;
     if (liveOnly) {   // nothing but the clock / phone / queue changed: no need to redraw the lists (keeps scroll and selection)
       $('loaded').textContent = 'Updated ' + S.loadedAt;
-      renderHeader();
+      renderHeader(); renderTodo();
       return;
     }
     if (!fromKept) keepCopy();
@@ -1963,13 +2011,74 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     var n = function (f) { return S.today.filter(f).length; }, by = function (c) { return function (t) { return t.contact === c && t.status === 'Waiting' && !t.paused; }; };
     var list = [['replied', n(function (t) { return t.status === 'Replied - check'; }), 'reply to check', 'replies to check'], ['call', n(by('Call')), 'to call', 'to call'],
       ['wa', n(by('WhatsApp')), 'WhatsApp to send', 'WhatsApps to send'], ['gaps', routeRows().length ? gapTotal() : 0, 'won\'t be texted', 'won\'t be texted']].filter(function (x) { return x[1]; });
+    var fdn = fdAsk().length; if (fdn) list.unshift(['drivers', fdn, 'from drivers', 'from drivers']);
     $('todo').innerHTML = '<button type="button" class="tofind" data-todo="find">🔍 Find customer</button>' + (list.length ? '<span>To do</span>' : '') + list.map(function (x) {
       return '<button type="button" data-todo="' + x[0] + '"><b>' + x[1] + '</b> ' + x[x[1] === 1 ? 2 : 3] + '</button>';
-    }).join('');
+    }).join('') + (!fdn && (S.drivers || []).length ? '<button type="button" data-todo="drivers">From drivers</button>' : '');
+    if ($('fdDrawer').classList.contains('show')) renderFd();
   }
+  /* ---------- From drivers: comments from the delivery app, the ones to act on first ---------- */
+  var fd = { view: 'ask', form: '', err: '', from: [], busy: false };
+  function fdAsk() { return (S && S.drivers || []).filter(function (x) { return x.ask; }); }
+  function fdClient(x) { return S.clients.filter(function (c) { return x.id ? c.id === x.id : normN(c.name) === normN(x.name); })[0] || S.clients.filter(function (c) { return normN(c.name) === normN(x.name); })[0]; }
+  function fdFrom(x) {                         // the addresses the new one could replace; the stop the driver was at comes first
+    var out = [], put = function (a) { a = { address: String(a.address || '').trim(), suburb: String(a.suburb || '').trim() }; if (!out.some(function (o) { return normN(o.address) + '|' + normN(o.suburb) === normN(a.address) + '|' + normN(a.suburb); })) out.push(a); };
+    var r = x.ref && routeByRef(x.ref); if (r) put(r);
+    addrFor(x.id, x.name, '').forEach(put);
+    return out.length ? out : [{ address: '', suburb: '' }];
+  }
+  function fdLine(a) { var l = addrLine(a); return [l, a.suburb].filter(Boolean).join(', ') || 'No address yet'; }
+  function fdCard(x) {
+    var tag = { 'Address change': 'special', 'Not delivered': 'away' }[x.type] || 'call', c = fdClient(x), h = '';
+    if (fd.form === x.uid) {
+      var i = x.text.search(/\d/), ln = i === -1 ? '' : x.text.slice(i).split('\n')[0].trim(), cm = ln.match(/^(.+?),\s*([A-Za-z][A-Za-z' -]+)$/), sp = acSplit(ln) || (cm ? [cm[1], cm[2]] : null), a = sp ? sp[0] : ln;
+      h = '<div class="acnote">' + (fd.from.length > 1 ? '<label for="fdOld">Replaces</label> <select class="t" id="fdOld">' + fd.from.map(function (o, j) { return '<option value="' + j + '">' + esc(fdLine(o)) + '</option>'; }).join('') + '</select>' : 'Now: ' + esc(fdLine(fd.from[0]))) + '</div>' +
+        '<div class="actype"><input class="t" id="fdA" aria-label="New street address" placeholder="New street address" value="' + esc(a.slice(0, 120)) + '"><input class="t" id="fdS" aria-label="Suburb" placeholder="Suburb" value="' + esc(sp ? sp[1] : fd.from[0].suburb) + '"></div>' +
+        '<div class="acerr" id="fdErr">' + esc(fd.err) + '</div><div class="acacts"><button type="button" class="btn small primary" data-fd="save">Save address</button><button type="button" class="btn small" data-fd="cancel">Cancel</button></div>';
+    } else h = '<div class="acacts">' + (x.ask && x.type === 'Address change' ? '<button type="button" class="btn small primary" data-fd="addr">Update address</button>' : '') +
+        (x.ask ? '<button type="button" class="btn small" data-fd="done">✓ Done</button>' : x.done ? '<span class="sub">Done</span><button type="button" class="btn small" data-fd="back">Put back</button>' : '') + '</div>';
+    return '<div class="accard" data-uid="' + esc(x.uid) + '"><div>' + (c ? '<button type="button" class="linkname" data-fd="card"><b>' + esc(x.name) + '</b></button>' : '<b>' + esc(x.name) + '</b>') + '<span class="tag ' + tag + '">' + esc(x.type) + '</span></div>' +
+      (x.text ? '<div style="margin-top:6px;white-space:pre-line;overflow-wrap:anywhere">' + esc(x.text) + '</div>' : '') +
+      '<div class="sub" style="margin-top:4px">' + esc([x.driver, x.vehicle, dayName(x.at.slice(0, 10)) + ' ' + x.at.slice(0, 5) + x.at.slice(10)].filter(Boolean).join(' · ')) + '</div>' + h + '</div>';
+  }
+  function renderFd(force) {
+    if (fd.form && !force) return;             // an address is being typed
+    var ask = fdAsk(), all = S.drivers || [];
+    $('fdTabs').innerHTML = [['ask', 'Needs attention', ask.length], ['all', 'All comments', all.length]].map(function (t) { return '<button type="button" data-fdv="' + t[0] + '" aria-pressed="' + (fd.view === t[0]) + '">' + t[1] + ' <span class="count">' + t[2] + '</span></button>'; }).join('');
+    $('fdList').innerHTML = (fd.view === 'ask' ? ask : all).map(fdCard).join('') || '<div class="empty">' + (fd.view === 'ask' ? 'Nothing needs your attention ✓' : 'No comments from drivers in the last 14 days') + '</div>';
+    $('fdAll').style.display = fd.view === 'ask' && ask.length > 1 ? '' : 'none';
+  }
+  function openFd() { fd.view = 'ask'; fd.form = ''; renderFd(true); $('scrim').classList.add('show'); $('fdDrawer').classList.add('show'); }
+  function closeFd() { fd.form = ''; $('fdDrawer').classList.remove('show'); if (!document.querySelector('.drawer.show')) $('scrim').classList.remove('show'); }
+  function fdMark(uids, undo) {                // on screen at once, saved behind it
+    var p = quick(function () { S.drivers = S.drivers.map(function (x) { return uids.indexOf(x.uid) === -1 ? x : Object.assign({}, x, { ask: !!undo, done: !undo }); }); }, 'uiDriverDone', uids, !!undo);
+    renderTodo(); if (!undo) toast(uids.length === 1 ? 'Marked done' : uids.length + ' marked done', false, 'Undo', function () { p.then(function () { fdMark(uids, true); }); });
+  }
+  function fdSave(x) {
+    if (fd.busy) return;
+    var to = { address: $('fdA').value.trim(), suburb: $('fdS').value.trim() }, sel = $('fdOld'), from = fd.from[sel ? +sel.value : 0], b = $('fdList').querySelector('[data-fd=save]');
+    if (!/\d/.test(to.address)) { $('fdErr').textContent = 'Type the street address, for example 12 Smith St.'; return; }
+    fd.busy = true; b.disabled = true; b.textContent = 'Saving…';
+    callRetry('uiDriverAddress', [x.uid, from, to], 0).then(function (st) {
+      fd.busy = false; fd.form = ''; localGen++; S.drivers = S.drivers.map(function (y) { return y.uid === x.uid ? Object.assign({}, y, { ask: false, done: true }) : y; }); renderTodo(); renderFd(true); load();
+      toast(st.result.message, false, 'Undo', function () { callRetry('uiShopUndo', [st.result.undo, []], 0).then(function () { return callRetry('uiDriverDone', [[x.uid], true, true], 0); }).then(function () { toast('Old address put back'); load(); }, function (e) { toast(errText(e), true); load(); }); });
+    }, function (e) { fd.busy = false; b.disabled = false; b.textContent = 'Save address'; if ($('fdErr')) $('fdErr').textContent = errText(e); });
+  }
+  $('fdClose').onclick = closeFd;
+  $('fdAll').onclick = function () { fdMark(fdAsk().map(function (x) { return x.uid; })); };
+  $('fdDrawer').addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.target.id === 'fdA' || e.target.id === 'fdS')) $('fdList').querySelector('[data-fd=save]').click(); });
+  $('fdDrawer').addEventListener('click', function (e) {
+    var v = e.target.closest('[data-fdv]'); if (v) { if (fd.busy) return; fd.view = v.dataset.fdv; fd.form = ''; renderFd(true); return; }
+    var b = e.target.closest('[data-fd]'), k = b && b.closest('[data-uid]'), x = k && (S.drivers || []).filter(function (y) { return y.uid === k.dataset.uid; })[0], a = b && b.dataset.fd; if (!x) return;
+    if (a === 'card') { var c = fdClient(x); if (c) { closeFd(); openWeek(cKey(c)); } }
+    else if (a === 'addr') { fd.form = x.uid; fd.err = ''; fd.from = fdFrom(x); renderFd(true); $('fdA').focus(); }
+    else if (a === 'cancel') { if (!fd.busy) { fd.form = ''; renderFd(true); } }
+    else if (a === 'save') fdSave(x);
+    else if (a === 'done' || a === 'back') { fd.form = ''; fdMark([x.uid], a === 'back'); }
+  });
   $('todo').addEventListener('click', function (e) {
     var b = e.target.closest('[data-todo]'), v = b && b.dataset.todo; if (!v) return;
-    if (v === 'find') openFind(); else if (v === 'gaps') goGaps(); else if (v === 'replied') goToday('Replied - check'); else goToday('Waiting', v === 'call' ? 'Call' : 'WhatsApp');
+    if (v === 'find') openFind(); else if (v === 'drivers') openFd(); else if (v === 'gaps') goGaps(); else if (v === 'replied') goToday('Replied - check'); else goToday('Waiting', v === 'call' ? 'Call' : 'WhatsApp');
   });
   document.addEventListener('click', function (e) {
     var g = e.target.closest('[data-go]'); if (!g) return;
@@ -3615,6 +3724,181 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     call('uiSaveDepot', a).then(function (res) { S.routes = Object.assign({}, S.routes, { depot: res.depot }); toast(a ? 'Start address saved' : 'Start address removed'); runCheck(); }).catch(function (e) { toast(errText(e), true); });
   };
 
+  /* ---------- Route map: every stop in its order on Google's map. Only for looking, like Route check. ---------- */
+  var MP_COL = ['#1a3fd6', '#c2202c', '#11763a', '#7a2fb5', '#a34b00', '#00697a', '#a8106e', '#4d5a00'], mp = { date: '', v: '', tok: 0, c: null, z: 11, pics: [], runs: [], keep: {}, ptok: 0, timer: 0, auto: true, on: '', fit: true };
+  function mpX(p) { var s = Math.sin(p[0] * Math.PI / 180); return [256 * (p[1] + 180) / 360, 256 * (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI))]; }   // place -> spot on the world map at zoom 0
+  function mpLL(x) { return [Math.atan(Math.sinh(Math.PI * (1 - 2 * x[1] / 256))) * 180 / Math.PI, x[0] / 256 * 360 - 180]; }
+  function mpPoly(t) {                     // Google's packed road line -> places
+    var out = [], i = 0, lat = 0, lng = 0, next = function () { var b, sh = 0, r = 0; do { b = t.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32); return r & 1 ? ~(r >> 1) : r >> 1; };
+    while (i < t.length) { lat += next(); lng += next(); out.push([lat / 1e5, lng / 1e5]); } return out;
+  }
+  function mpDays() {                      // the last 6 days with runs, then what the Order list shows
+    var have = {}, out = [], now = new Date(); now.setHours(12, 0, 0, 0); routeRows().forEach(function (r) { have[r.day] = 1; });
+    var shown = weekDates().map(function (d) { return d.date; }), add = function (d) { if (out.indexOf(d) === -1 && (have[dayName(d)] || extraRows().some(function (x) { return x.date === d; }))) out.push(d); };
+    for (var i = 6; i > 0; i--) { var d = new Date(now); d.setDate(now.getDate() - i); add(fmtDmy(d)); }
+    shown.forEach(function (d) { if (dmy(d) >= dmy(fmtDmy(now))) add(d); }); return out;
+  }
+  function mpPast(d) { return dmy(d) < dmy(fmtDmy(new Date())); }
+  function openMap() {
+    mp.date = ui.oDate || defaultODate(); mp.v = ui.oVeh; mp.auto = mp.fit = true; mp.on = ''; if (mpDays().indexOf(mp.date) === -1) mp.date = defaultODate();
+    $('scrim').classList.add('show'); $('mpDrawer').classList.add('show'); runMap();
+    var b = $('mpDays').querySelector('[aria-pressed=true]'); if (b) $('mpDays').scrollLeft = b.offsetLeft - $('mpDays').offsetLeft - 60;
+  }
+  function closeMap() { mp.tok++; mp.ptok++; clearTimeout(mp.timer); $('mpDrawer').classList.remove('show'); if (!document.querySelector('.drawer.show')) $('scrim').classList.remove('show'); }
+  function mpHm(m) { m = Math.round(m); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + ('0' + m % 60).slice(-2); }
+  function runMap() {
+    var tok = ++mp.tok, date = mp.date, vans = date ? vansOn(date) : [], live = function () { return tok === mp.tok; };
+    if (vans.indexOf(mp.v) === -1) mp.v = vans.length === 1 ? vans[0] : '';
+    if (mp.auto) $('mpTicked').checked = !!date && mpPast(date);       // a day that's over: where the vans went. Today and later: everyone who may still order
+    var ticked = $('mpTicked').checked, tm = todayStatusMap(), mm = marksMap(), depot = (S.routes && S.routes.depot) || '', today = fmtDmy(new Date());
+    $('mpDays').innerHTML = mpDays().map(function (d) { return '<button type="button" data-mpd="' + d + '" aria-pressed="' + (d === date) + '">' + dayName(d) + ' ' + d.slice(0, 5) + '<small>' + (d === today ? 'today' : mpPast(d) ? 'done' : 'coming up') + '</small></button>'; }).join('');
+    $('mpVans').innerHTML = (vans.length > 1 ? [''] : []).concat(vans).map(function (v) { return '<button type="button" data-mpv="' + esc(v) + '" aria-pressed="' + (v === mp.v) + '">' + (v && !mp.v ? '<span class="mpdot" style="background:' + MP_COL[vans.indexOf(v) % MP_COL.length] + '"></span>' : '') + esc(v || 'All runs') + '</button>'; }).join('');
+    mp.runs = vans.filter(function (v) { return !mp.v || v === mp.v; }).map(function (v) {
+      var go = goingOn(date, v, {}).map(function (r) { return { r: r, ok: ticks(effMark(r, date, tm, mm).m) }; });
+      return { v: v, col: MP_COL[mp.v ? 0 : vans.indexOf(v) % MP_COL.length], go: go.filter(function (s) { return s.ok || !ticked; }), L: [], lost: [], line: null, t: null };
+    });
+    $('mpPop').hidden = true; $('mpSum').textContent = ''; $('mpMsg').textContent = '';
+    var all = []; mp.runs.forEach(function (R) { all = all.concat(R.go); });
+    var none = function (t) { mp.runs.forEach(function (R) { R.L = []; }); $('mpList').innerHTML = ''; $('mpPins').innerHTML = $('mpLines').innerHTML = $('mpPics').innerHTML = ''; mp.pics = []; mp.c = null; mp.fit = true; $('mpMsg').textContent = t; };
+    if (!all.length) { none(!vans.length ? 'No runs on this day.' : ticked ? 'Nothing is ticked on this day. Turn off “Ticked only” to see everyone on the run.' : 'No stops on this run.'); return; }
+    needPoints([depot].concat(all.map(function (s) { return addrOf(s.r); })), function (left) {
+      if (!live()) return;
+      if (left) { $('mpMsg').textContent = 'Finding addresses on the map – ' + left + ' to go. This is slow the first time only.'; return; }
+      var dp = depotPt(), ask = [], who = [];
+      mp.runs.forEach(function (R) {
+        R.go.forEach(function (s) { s.p = ptOf(addrOf(s.r)); }); R.L = R.go.filter(function (s) { return s.p; }); R.lost = R.go.filter(function (s) { return !s.p; });
+        R.path = [dp].concat(R.L.map(function (s) { return s.p; }), [dp]).filter(Boolean).map(xy);
+        if (R.L.length && R.path.length > 1) { ask.push(R.path); who.push(R); }
+      });
+      if (!mp.runs.some(function (R) { return R.L.length; })) { none(ptErr || 'None of these stops has an address the map can find.'); return; }
+      if (mp.fit || !mp.c) mpFit(); mpText(false); mpDraw(); mpFetch();
+      if (ask.length) callQuiet('uiRunTimes', ask, true).then(function (res) {
+        if (!live()) return;
+        (res.routes || []).forEach(function (t, i) { if (!t) return; who[i].t = t; if (t.line) { who[i].line = []; t.line.forEach(function (x) { who[i].line = who[i].line.concat(mpPoly(x)); }); } });
+        mpText(true, res.error); mpDraw();
+      }).catch(function (e) { if (live()) mpText(true, errText(e)); });
+    });
+  }
+  function mpText(done, err) {
+    var n = 0, w = 0, min = 0, km = 0, all = true, lost = [], rough = [];
+    mp.runs.forEach(function (R) { n += R.L.length; w += R.L.filter(function (s) { return !s.ok; }).length; if (R.path.length > 1 && R.L.length) { if (R.t) { min += R.t.min; km += R.t.km; } else { all = false; km += pathKm(R.path); } } lost = lost.concat(R.lost); rough = rough.concat(R.L.filter(function (s) { return s.p[2] === 'area'; })); });
+    $('mpSum').innerHTML = '<b>' + n + ' stop' + (n === 1 ? '' : 's') + '</b>' + (w ? ' <span class="sub">(' + w + ' not ticked yet)</span>' : '') + (km ? ' · ' + (all ? '<b>' + mpHm(min) + '</b> driving · ' + km.toFixed(0) + ' km' : '~' + km.toFixed(0) + ' km' + (done ? '' : ' · getting the roads…')) : '');
+    var names = function (l) { return l.slice(0, 6).map(function (s) { return '#' + esc(s.r.seq) + ' ' + esc(s.r.name); }).join(', ') + (l.length > 6 ? ' and ' + (l.length - 6) + ' more' : ''); }, m = [];
+    if (lost.length) m.push('<span class="bad">Not on the map, no address found:</span> ' + names(lost));
+    if (rough.length) m.push('Only the suburb is known, so the pin is rough: ' + names(rough));
+    if (done && !all) m.push('<span class="bad">' + esc(err ? mapErr(err) : 'Google gave no roads for part of this, so the lines are straight.') + '</span>');
+    if (mp.noPic) m.push('<span class="bad">' + esc(mp.noPic) + '</span> ' + mpLinks());
+    $('mpMsg').innerHTML = m.join('<br>');
+    $('mpList').innerHTML = mp.runs.map(function (R) {
+      return (mp.v ? '' : '<div class="mpvh"><span class="mpdot" style="background:' + R.col + '"></span>' + esc(R.v) + '</div>') + R.L.map(function (s, i) { var a = i ? R.L[i - 1].p : depotPt(); return mpRow(s, a ? kmBetween(a, s.p).toFixed(1) + ' km' : ''); }).join('');
+    }).join('');
+  }
+  function mpRow(s, km) { return '<button type="button" class="mprow' + (mp.on === s.r.ref ? ' on' : '') + '" data-mps="' + esc(s.r.ref) + '"><b>' + esc(s.r.seq) + '</b><span>' + esc(s.r.name) + '<small>' + esc(s.r.suburb || fullAddr(s.r)) + (s.ok ? '' : ' · not ticked yet') + '</small></span><em title="From the stop before, roughly">' + km + '</em></button>'; }
+  /* No map picture: the same run in Google Maps itself, 11 places at a time (its limit) */
+  function mpLinks() {
+    return mp.runs.map(function (R) {
+      var out = [], p = R.path || []; for (var i = 0; i < p.length - 1; i += 10) { var q = p.slice(i, i + 11); out.push('<a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=' + q[0].join() + '&amp;destination=' + q[q.length - 1].join() + (q.length > 2 ? '&amp;waypoints=' + q.slice(1, -1).map(function (x) { return x.join(); }).join('%7C') : '') + '">part ' + (out.length + 1) + '</a>'); }
+      return out.length ? esc(R.v) + ' in Google Maps: ' + out.join(', ') : '';
+    }).filter(Boolean).join(' · ');
+  }
+  function mpSize() { return [$('mpMap').clientWidth || 600, $('mpMap').clientHeight || 400]; }
+  function mpFit() {
+    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, s = mpSize();
+    mp.runs.forEach(function (R) { (R.L.length ? R.path : []).forEach(function (p) { var q = mpX(p); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }); });
+    if (x1 < x0) return;
+    mp.c = [(x0 + x1) / 2, (y0 + y1) / 2]; mp.z = Math.max(4, Math.min(16, Math.log2(Math.min((s[0] - 90) / Math.max(x1 - x0, 1e-6), (s[1] - 90) / Math.max(y1 - y0, 1e-6))))); mp.fit = true;
+  }
+  function mpAt(p) { var q = mpX(p), k = Math.pow(2, mp.z), s = mpSize(); return [(q[0] - mp.c[0]) * k + s[0] / 2, (q[1] - mp.c[1]) * k + s[1] / 2]; }
+  function mpPicAt() {                     // slides and stretches the pieces already here until sharper ones arrive
+    var k = Math.pow(2, mp.z), s = mpSize();
+    $('mpPics').querySelectorAll('img').forEach(function (im, i) { var a = mp.pics[i]; if (!a) return; im.style.left = (a.x - mp.c[0]) * k + s[0] / 2 + 'px'; im.style.top = (a.y - mp.c[1]) * k + s[1] / 2 + 'px'; im.style.width = a.w * k + 'px'; im.style.height = a.h * k + 'px'; });
+  }
+  function mpDraw() {
+    if (!mp.c) return; mpPicAt();
+    var svg = '', groups = [], depot = depotPt(), size = mpSize();
+    mp.runs.forEach(function (R) {
+      if (!R.L.length) return;
+      var pts = (R.line && R.line.length ? R.line : R.path).map(mpAt), d = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L'), far = 45;
+      svg += '<path d="' + d + '" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="7" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="' + R.col + '" stroke-width="4" stroke-linejoin="round"/>';
+      for (var i = 1; i < pts.length; i++) {   // an arrow every 90 px or so along the way
+        var a = pts[i - 1], b = pts[i], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.sqrt(dx * dx + dy * dy), at = far;
+        for (; at <= len; at += 90) {
+          var ax = a[0] + dx * at / len, ay = a[1] + dy * at / len; if (ax < -9 || ay < -9 || ax > size[0] + 9 || ay > size[1] + 9) continue;
+          var tr = '" transform="translate(' + ax.toFixed(1) + ' ' + ay.toFixed(1) + ') rotate(' + (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(0) + ')"/>', ar = '<path d="M-5 -5L4 0L-5 5" fill="none" stroke="';
+          svg += ar + '#fff" stroke-width="5' + tr + ar + R.col + '" stroke-width="2.5' + tr;
+        }
+        far = at - len;
+      }
+      R.L.forEach(function (s) { var q = mpAt(s.p), g = groups.filter(function (x) { return x.R === R && Math.abs(x.q[0] - q[0]) < 20 && Math.abs(x.q[1] - q[1]) < 20; })[0]; if (g) g.l.push(s); else groups.push({ q: q, l: [s], R: R }); });
+    });
+    $('mpLines').innerHTML = svg; mp.groups = groups;
+    $('mpPins').innerHTML = (depot ? (function () { var q = mpAt(depot); return '<span class="mpin dep" style="left:' + q[0].toFixed(1) + 'px;top:' + q[1].toFixed(1) + 'px" title="Where the runs start and finish">Start</span>'; })() : '') + groups.map(function (g, i) {
+      var on = g.l.some(function (s) { return s.r.ref === mp.on; }), ok = g.l.some(function (s) { return s.ok; });
+      return '<button type="button" class="mpin' + (ok ? '' : ' wait') + (on ? ' on' : '') + '" data-mpg="' + i + '" style="left:' + g.q[0].toFixed(1) + 'px;top:' + g.q[1].toFixed(1) + 'px' + (ok && !mp.v ? ';background:' + g.R.col : '') + '" title="' + esc(g.l.map(function (s) { return '#' + s.r.seq + ' ' + s.r.name; }).join(', ')) + '">' + esc(g.l[0].r.seq) + (g.l.length > 1 ? '<i>+' + (g.l.length - 1) + '</i>' : '') + '</button>';
+    }).join('');
+  }
+  /* Google's map in whole pieces that cover the view: at most 640 px each, asked for once things stop moving */
+  function mpFetch() {
+    clearTimeout(mp.timer); var tok = ++mp.ptok; if (!mp.c) return;
+    mp.timer = setTimeout(function () {
+      if (tok !== mp.ptok) return;
+      var s = mpSize(), z = Math.min(20, (window.devicePixelRatio || 1) >= 1.75 && s[0] < 700 ? Math.ceil(mp.z) : Math.round(mp.z)), k = Math.pow(2, z - mp.z), W = s[0] * k, H = s[1] * k, nx = Math.ceil(W / 640), ny = Math.ceil(H / 640), one = Math.pow(2, z), views = [], at = [];
+      while (nx * ny > 9) { z--; one /= 2; W /= 2; H /= 2; nx = Math.ceil(W / 640); ny = Math.ceil(H / 640); }
+      var w = Math.ceil(W / nx), h = Math.ceil(H / ny);
+      for (var j = 0; j < ny; j++) for (var i = 0; i < nx; i++) {
+        var x = mp.c[0] + (i * w - nx * w / 2) / one, y = mp.c[1] + (j * h - ny * h / 2) / one, ll = mpLL([x + w / 2 / one, y + h / 2 / one]);
+        views.push([+ll[0].toFixed(6), +ll[1].toFixed(6), z, w, h]); at.push({ x: x, y: y, w: w / one, h: h / one });
+      }
+      var show = function (pics) { mp.pics = at.filter(function (a, i) { return pics[i]; }); $('mpPics').innerHTML = pics.filter(Boolean).map(function (u) { return '<img alt="" src="' + esc(u) + '">'; }).join(''); mpPicAt(); };
+      var key = JSON.stringify(views); if (mp.keep[key]) { show(mp.keep[key]); return; }
+      var fail = function (e) { if (tok !== mp.ptok) return; mp.noPic = /unknown request|not a function|not defined/i.test(e) ? mapErr(e) : 'Google didn’t send the map picture, so only the lines and stops show. Places and roads are from Google Maps.'; console.log('Route map: ' + e); mpText(true); };
+      callQuiet('uiMapPics', views).then(function (res) {
+        var pics = (res && res.pics) || []; if (!pics.some(Boolean)) { fail((res && res.error) || 'no picture'); return; }
+        if (pics.every(Boolean)) { if (Object.keys(mp.keep).length > 30) mp.keep = {}; mp.keep[key] = pics; }
+        if (tok !== mp.ptok) return; if (mp.noPic) { mp.noPic = ''; mpText(true); } show(pics);
+      }).catch(function (e) { fail(errText(e)); });
+    }, mp.pics.length ? 350 : 0);
+  }
+  function mpZoom(by, at) {                // keeps the place under the finger or pointer where it is
+    if (!mp.c) return; var s = mpSize(), z = Math.max(4, Math.min(19, mp.z + by)), a = at || [s[0] / 2, s[1] / 2], k0 = Math.pow(2, mp.z), k1 = Math.pow(2, z);
+    mp.c = [mp.c[0] + (a[0] - s[0] / 2) * (1 / k0 - 1 / k1), mp.c[1] + (a[1] - s[1] / 2) * (1 / k0 - 1 / k1)]; mp.z = z; mp.fit = false; mpDraw(); mpFetch();
+  }
+  function mpStop(ref) { var hit = null; mp.runs.forEach(function (R) { R.L.forEach(function (s) { if (s.r.ref === ref) hit = s; }); }); return hit; }
+  function mpShow(l) {
+    mp.on = l[0].r.ref; $('mpPop').hidden = false;
+    $('mpPop').innerHTML = l.map(function (s) {
+      return '<div style="padding:8px 0"><b>#' + esc(s.r.seq) + ' ' + esc(s.r.name) + '</b> <span class="sub">' + esc(s.r.vehicle) + (s.ok ? '' : ' · not ticked yet') + '</span><div class="sub">' + esc(addrOf(s.r)) + (s.p[2] === 'area' ? ' (only the suburb is known)' : '') + '</div>' +
+        (weekDates().some(function (d) { return d.date === mp.date; }) ? '<button type="button" class="btn small" data-mpgo="' + esc(s.r.ref) + '" style="margin-top:6px">Show on the Order list</button>' : '') + '</div>';
+    }).join(''); mpDraw(); $('mpList').querySelectorAll('.mprow').forEach(function (b) { b.classList.toggle('on', b.dataset.mps === mp.on); });
+  }
+  (function () {
+    var m = $('mpMap'), fingers = {}, moved = 0, gap = 0, spot = function (e) { var b = m.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+    var two = function () { var k = Object.keys(fingers); return k.length > 1 ? [fingers[k[0]], fingers[k[1]]] : null; }, dist = function (t) { return Math.sqrt(Math.pow(t[0][0] - t[1][0], 2) + Math.pow(t[0][1] - t[1][1], 2)); };
+    m.addEventListener('pointerdown', function (e) { if (e.target.closest('.mpzoom, #mpPop') || !mp.c) return; if (!Object.keys(fingers).length) moved = 0; fingers[e.pointerId] = spot(e); var t = two(); if (t) gap = dist(t); });
+    window.addEventListener('pointermove', function (e) {
+      var was = fingers[e.pointerId]; if (!was || !mp.c) return; var now = spot(e), t = two(), k = Math.pow(2, mp.z) * (t ? 2 : 1), dx = now[0] - was[0], dy = now[1] - was[1];
+      moved += Math.abs(dx) + Math.abs(dy); fingers[e.pointerId] = now; if (moved < 6 && !t) return;
+      m.classList.add('drag'); mp.c = [mp.c[0] - dx / k, mp.c[1] - dy / k]; mp.fit = false;
+      if (t) { t = two(); var g2 = dist(t); if (gap > 10 && g2 > 10) mpZoom(Math.log2(g2 / gap), [(t[0][0] + t[1][0]) / 2, (t[0][1] + t[1][1]) / 2]); gap = g2; } else { mpDraw(); mpFetch(); }
+    });
+    ['pointerup', 'pointercancel'].forEach(function (n) { window.addEventListener(n, function (e) { if (!fingers[e.pointerId]) return; delete fingers[e.pointerId]; if (!Object.keys(fingers).length) m.classList.remove('drag');
+      if (n === 'pointerup' && moved < 6 && !Object.keys(fingers).length) { var b = e.target.closest && e.target.closest('[data-mpg]'); if (b) mpShow(mp.groups[+b.dataset.mpg].l); else { $('mpPop').hidden = true; mp.on = ''; mpDraw(); } } }); });
+    m.addEventListener('wheel', function (e) { if (e.target.closest('#mpPop')) return; e.preventDefault(); mpZoom(-Math.max(-1, Math.min(1, e.deltaY / 240)), spot(e)); }, { passive: false });
+    m.addEventListener('click', function (e) {
+      var z = e.target.closest('[data-mz]'), g = e.target.closest('[data-mpgo]'), pin = e.detail === 0 && e.target.closest('[data-mpg]');
+      if (pin) mpShow(mp.groups[+pin.dataset.mpg].l);             // Enter on the keyboard
+      if (z) { if (z.dataset.mz === '0') { mpFit(); mpDraw(); mpFetch(); } else mpZoom(+z.dataset.mz); }
+      if (g) { var ref = g.dataset.mpgo, date = mp.date; closeMap(); goOrder(ref, date); }
+    });
+    window.addEventListener('resize', function () { if (!$('mpDrawer').classList.contains('show') || !mp.c) return; if (mp.fit) mpFit(); mpDraw(); mpFetch(); });
+  })();
+  $('oMap').onclick = openMap; $('mpClose').onclick = closeMap;
+  $('mpCheck').onclick = function () { var v = mp.v, d = mp.date; closeMap(); if (weekDates().some(function (x) { return x.date === d; })) { ui.oDate = d; renderOrders(); } openCheck(); if (v) { rc.v = v; runCheck(); } };
+  $('mpDays').onclick = function (e) { var b = e.target.closest('[data-mpd]'); if (b) { var left = this.scrollLeft; mp.date = b.dataset.mpd; mp.auto = mp.fit = true; runMap(); this.scrollLeft = left; } };
+  $('mpVans').onclick = function (e) { var b = e.target.closest('[data-mpv]'); if (b) { mp.v = b.dataset.mpv; mp.fit = true; runMap(); } };
+  $('mpTicked').onchange = function () { mp.auto = false; mp.fit = true; runMap(); };
+  $('mpList').onclick = function (e) { var b = e.target.closest('[data-mps]'), s = b && mpStop(b.dataset.mps); if (!s) return; mp.c = mpX(s.p); mp.z = Math.max(mp.z, 14); mp.fit = false; mpShow([s]); mpFetch(); };
+
   /* the address line without the suburb on the end, when the suburb is already shown separately */
   function addrLine(r) {
     var a = String(r.address || '').trim(); if (!r.suburb || !a) return a;
@@ -4624,7 +4908,9 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     else if ($('rsDrawer').classList.contains('show')) closeRsCheck();
     else if ($('xDrawer').classList.contains('show')) closeExtra();
     else if ($('acDrawer').classList.contains('show')) closeAc();
+    else if ($('fdDrawer').classList.contains('show')) closeFd();
     else if ($('rcDrawer').classList.contains('show')) closeCheck();
+    else if ($('mpDrawer').classList.contains('show')) closeMap();
     else closeDup();
   };
   $('fCancel').onclick = closeEditor;
@@ -4694,7 +4980,9 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       else if ($('rsDrawer').classList.contains('show')) closeRsCheck();
     else if ($('xDrawer').classList.contains('show')) closeExtra();
     else if ($('acDrawer').classList.contains('show')) closeAc();
+    else if ($('fdDrawer').classList.contains('show')) closeFd();
     else if ($('rcDrawer').classList.contains('show')) closeCheck();
+    else if ($('mpDrawer').classList.contains('show')) closeMap();
       $('daysPop').classList.remove('show'); $('filterPop').classList.remove('show'); $('pausePop').classList.remove('show'); $('oMenu').classList.remove('show'); $('oNote').classList.remove('show');
     }
   });
@@ -4839,7 +5127,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       !$('routeDrawer').classList.contains('show') && !$('xDrawer').classList.contains('show') && !$('rcDrawer').classList.contains('show') && !$('acDrawer').classList.contains('show') && !$('oMenu').classList.contains('show') && !$('pausePop').classList.contains('show') && !$('oNote').classList.contains('show');
   }
   /* Only what changed since the last load (often nothing but the clock); everything every 10 minutes */
-  var LIVE_KEYS = ['partial', 'versions', 'loadedAt', 'phone', 'queued'];
+  var LIVE_KEYS = ['partial', 'versions', 'loadedAt', 'phone', 'queued', 'drivers'];
   var lastFull = Date.now();
   function changedState() {
     if (!S || !S.versions || Date.now() - lastFull > 10 * 60000) {
@@ -4857,12 +5145,13 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   function autoRefresh() {
     if (!canRefresh()) return;
     if (Date.now() - lastActivity > IDLE_MS) { idle = true; $('loaded').textContent = 'Paused (idle)'; return; }
-    var before = replyKeys(S), g = localGen;
+    var before = replyKeys(S), g = localGen, had = {}; (S && S.drivers || []).forEach(function (x) { had[x.uid] = 1; });
     changedState().then(function (st) {
       if (!canRefresh() || g !== localGen) return; // something changed while we were loading - keep what's on screen
       var after = replyKeys(st), fresh = Object.keys(after).filter(function (k) { return !before[k]; }).length;
       apply(st);
       if (fresh) toast(fresh + ' new repl' + (fresh === 1 ? 'y' : 'ies') + ' to check', false, 'Show', function () { goToday('Replied - check'); });
+      else { var nw = fdAsk().filter(function (x) { return !had[x.uid]; }); if (nw.length) toast('From a driver: ' + nw[0].type + ', ' + nw[0].name + (nw.length > 1 ? ' and ' + (nw.length - 1) + ' more' : ''), false, 'Show', openFd); }
     }).catch(function () { /* quiet: try again next minute */ });
   }
   setInterval(autoRefresh, REFRESH_MS);
@@ -4874,6 +5163,252 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) autoRefresh(); });
   $('autoRef').onchange = function () { if (this.checked) autoRefresh(); };
+
+  /* ---------- Check against a screenshot of the other system (web app only) ----------
+     The picture is read on this device by read-tool.js and never sent anywhere. Nothing changes until Tick is pressed. */
+  var cm = { rows: [], bad: [], date: '', van: '', busy: '', err: '', more: false, tok: 0 }, cmWorker = null;
+  function cmReader() {                          // started once, when the screen is first opened
+    if (cmWorker) return cmWorker;
+    var at = function (f) { return new URL(f, location.href.split('#')[0]).href; };
+    cmWorker = new Promise(function (ok, no) {
+      if (window.Tesseract) return ok();
+      var s = document.createElement('script'); s.src = 'read-tool.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+    }).then(function () {
+      return window.Tesseract.createWorker('eng', 1, { workerPath: at('read-worker.js'), corePath: at('read-core.js'), langPath: at('.').replace(/\/$/, ''), workerBlobURL: false, cacheMethod: 'none', gzip: true, errorHandler: function () {} });
+    }).then(function (w) { return w.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' }).then(function () { return w; }); });
+    cmWorker.catch(function () { cmWorker = null; });
+    return cmWorker;
+  }
+  function cmDraw(bmp, scale) {                  // bigger, grey, and light-on-dark lines (a selected row) turned round
+    var c = document.createElement('canvas'); c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+    var x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+    x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(bmp, 0, 0, c.width, c.height);
+    var im = x.getImageData(0, 0, c.width, c.height), d = im.data, w = c.width * 4;
+    for (var y = 0; y < c.height; y++) {
+      var o = y * w, dark = 0, i, v;
+      for (i = o; i < o + w; i += 4) { v = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8; d[i] = v; if (v < 128) dark++; }
+      var flip = dark > c.width * 0.6;
+      for (i = o; i < o + w; i += 4) { v = flip ? 255 - d[i] : d[i]; d[i] = d[i + 1] = d[i + 2] = v; }
+    }
+    x.putImageData(im, 0, 0);
+    return c;
+  }
+  function cmNum(t) {                            // letters that are really digits
+    var n = t.replace(/[OoQ]/g, '0').replace(/[Il|!]/g, '1').replace(/S/g, '5').replace(/B/g, '8').replace(/[.,]/g, '');
+    return /^\d+$/.test(n) && (t.match(/\d/g) || []).length * 2 >= t.length ? n : '';
+  }
+  /* One line of the list: number, customer number, name, delivery date (the last date on the line), run, suburb */
+  function cmLine(text) {
+    var t = text.replace(/\s+/g, ' ').trim(), re = /(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})/g, m, ds = [];
+    while ((m = re.exec(t))) ds.push({ at: m.index, end: re.lastIndex, d: ('0' + m[1]).slice(-2) + '/' + ('0' + m[2]).slice(-2) + '/' + m[3] });
+    var looks = ds.length > 0 || /\b\d{5,7}\b.*[A-Za-z]{3}/.test(t);
+    if (!looks) return null;
+    var out = { text: t, ok: false }; if (!ds.length) return out;
+    var last = ds[ds.length - 1], dt = dmy(last.d);
+    if (!dt || dt.getDate() !== +last.d.slice(0, 2) || Math.abs(dt - Date.now()) > 400 * 864e5) return out;
+    var w = t.slice(0, ds[0].at).trim().split(' '), i = 0, n, nums = [];
+    for (; i < w.length; i++) {                  // everything before the name: row number, ref, letters, customer number
+      n = cmNum(w[i]);
+      if (n) { nums.push(n); if (n.length >= 3 && nums.filter(function (x) { return x.length >= 3; }).length === 2) { i++; break; } }
+      else if (nums.some(function (x) { return x.length >= 5; }) ? w[i].length > 2 : w[i].length > 3) break;
+    }
+    var big = nums.filter(function (x) { return x.length >= 3; });
+    if (big.length < 2) return out;
+    var name = w.slice(i); while (name.length > 1 && !/[A-Za-z0-9]{2}/.test(name[name.length - 1])) name.pop();
+    if (name.length > 1 && /^[A-Z]{2,3}$/.test(name[name.length - 1])) name.pop();                       // operator's initials
+    while (name.length > 1 && !/[A-Za-z0-9]/.test(name[name.length - 1])) name.pop();
+    var tail = t.slice(last.end).trim().replace(/^[^A-Za-z0-9]+/, '').replace(/^[A-Z] (?=\S)/, '').split(' '), vans = [], run = '', k;
+    routeRows().forEach(function (r) { if (vans.indexOf(r.vehicle) === -1) vans.push(r.vehicle); });
+    for (k = Math.min(3, tail.length); k > 0 && !run; k--) { var head = tail.slice(0, k).join(' '); if (vans.some(function (v) { return normN(v) === normN(head); })) { run = head; tail = tail.slice(k); } }
+    if (!run) run = tail.shift() || '';
+    return { ok: true, text: t, ref: big[0], id: big[1], name: name.join(' '), date: last.d, run: run, suburb: tail.join(' ').replace(/[^A-Za-z' -]+.*$/, '').trim() };
+  }
+  function cmLike(a, b) {                        // same name, allowing for cut-off ends and a misread letter
+    a = normN(a); b = normN(b); var n = Math.min(a.length, b.length); if (n < 4) return a === b ? 1 : 0;
+    if (a === b) return 1; a = a.slice(0, Math.max(n, 4)); b = b.slice(0, Math.max(n, 4)); if (a === b) return n >= 8 ? 0.95 : 0.6;
+    var g = {}, hit = 0, i; for (i = 0; i < n - 1; i++) g[a.substr(i, 2)] = (g[a.substr(i, 2)] || 0) + 1;
+    for (i = 0; i < n - 1; i++) if (g[b.substr(i, 2)] > 0) { g[b.substr(i, 2)]--; hit++; }
+    return n >= 8 ? hit / (n - 1) * 0.94 : 0;
+  }
+  /* Which customer is it? The number decides, unless it isn't one of ours or the name clearly belongs to someone else */
+  function cmWho(o) {
+    var names = {}, list = [];
+    var add = function (id, name) { list.push({ id: id, name: name }); if (id) (names[id] = names[id] || []).push(name); };
+    S.clients.forEach(function (c) { add(String(c.id || '').trim(), c.name); }); routeRows().concat(extraRows()).forEach(function (r) { add(String(r.id || '').trim(), r.name); });
+    var mine = function (id) { return names[id] && Math.max.apply(null, names[id].map(function (n) { return cmLike(n, o.name); })); };
+    var own = mine(o.id); if (own >= 0.72) return { id: o.id, name: names[o.id][0] };
+    var cut = o.id.slice(1); if (own === undefined && mine(cut) >= 0.72) return { id: cut, name: names[cut][0] };          // the Auto column ran into the number
+    var best = null, top = 0; list.forEach(function (x) { var s = cmLike(x.name, o.name); if (s > top) { top = s; best = x; } });
+    if (best && top >= (own === undefined ? 0.8 : 0.9)) return { id: best.id, name: best.name, byName: best.id !== o.id };
+    return own === undefined ? { id: o.id, name: o.name, unknown: true } : { id: o.id, name: names[o.id][0] };
+  }
+  function cmParse(lines) {
+    var got = lines.map(function (l) { var r = cmLine(l.text); if (r) { r.y0 = l.bbox.y0; r.y1 = l.bbox.y1; } return r; }).filter(Boolean).sort(function (a, b) { return a.y0 - b.y0; });
+    var ok = got.filter(function (r) { return r.ok; }), gaps = ok.slice(1).map(function (r, i) { return r.y0 - ok[i].y0; }).sort(function (a, b) { return a - b; }), step = gaps[Math.floor(gaps.length / 2)] || 0;
+    ok.slice(1).forEach(function (r, i) {        // a hole between two lines: something there wasn't read
+      var a = ok[i], n = step ? Math.round((r.y0 - a.y0) / step) - 1 : 0, seen = got.filter(function (g) { return !g.ok && g.y0 > a.y0 && g.y0 < r.y0; }).length;
+      for (var k = 1; k <= n - seen && k < 40; k++) got.push({ ok: false, text: '', y0: a.y0 + k * step, y1: a.y1 + k * step });
+    });
+    return got;
+  }
+  function cmCrop(bmp, r, s) {
+    var y = Math.max(0, r.y0 / s - 3), h = Math.min(bmp.height - y, (r.y1 - r.y0) / s + 6); if (h < 4) return '';
+    var c = document.createElement('canvas'); c.width = bmp.width; c.height = Math.round(h); c.getContext('2d').drawImage(bmp, 0, y, bmp.width, h, 0, 0, c.width, c.height);
+    return c.toDataURL('image/png');
+  }
+  function cmReadOne(file) {
+    var bmp, s;
+    var pass = function (w, scale) { return w.recognize(cmDraw(bmp, scale), {}, { blocks: true, text: false }).then(function (r) {
+      var lines = []; (r.data.blocks || []).forEach(function (b) { b.paragraphs.forEach(function (p) { p.lines.forEach(function (l) { lines.push(l); }); }); });
+      return cmParse(lines); }); };
+    return createImageBitmap(file).then(function (b) { bmp = b; s = Math.max(1, Math.min(3, 4500 / b.width)); return cmReader(); }).then(function (w) {
+      return pass(w, s).then(function (a) {
+        var unsure = function (r) { return !r.ok || cmWho(r).unknown || cmWho(r).byName; };
+        if (a.some(function (r) { return r.ok; }) && !a.some(unsure)) return a;
+        var s2 = s * 1.3;                        // anything doubtful: read again at another size, and keep the better answer
+        return pass(w, s2).then(function (b2) {
+          b2.forEach(function (r) { r.y0 = r.y0 * s / s2; r.y1 = r.y1 * s / s2; });
+          if (!a.some(function (r) { return r.ok; })) return b2;
+          return a.map(function (r) { if (!unsure(r)) return r; var mid = (r.y0 + r.y1) / 2, o = b2.filter(function (x) { return x.ok && x.y0 < mid && x.y1 > mid; })[0]; return o && (!r.ok || !unsure(o)) ? o : r; });
+        });
+      });
+    }).then(function (rows) { rows.forEach(function (r) { if (!r.ok || cmWho(r).unknown || cmWho(r).byName) r.pic = cmCrop(bmp, r, s); }); return rows; });
+  }
+  function cmRead(files) {
+    files = Array.prototype.filter.call(files || [], function (f) { return /^image\//.test(f.type); });
+    if (!files.length) { toast('That isn\'t a picture', true); return; }
+    var tok = ++cm.tok, keep = cm.more ? { rows: cm.rows, bad: cm.bad } : { rows: [], bad: [] }, all = [];
+    cm.busy = 'Reading the screenshot…'; cm.err = ''; renderCm();
+    files.reduce(function (p, f) { return p.then(function () { return cmReadOne(f); }).then(function (r) { all = all.concat(r); }); }, Promise.resolve()).then(function () {
+      if (tok !== cm.tok) return;
+      cm.busy = ''; var ok = all.filter(function (r) { return r.ok; });
+      if (!ok.length) { cm.err = 'No orders found in that picture. It needs to show the Ref No, Cust/Supp, Name and Deliv Date columns, and be a screenshot rather than a photo of the screen.'; renderCm(); return; }
+      var refs = {}; cm.rows = keep.rows.concat(ok).filter(function (r) { if (refs[r.ref]) return false; return refs[r.ref] = true; });       // the same order in two screenshots counts once
+      cm.bad = keep.bad.concat(all.filter(function (r) { return !r.ok; })); cm.more = false;
+      var ds = cmDates(); if (!ds.some(function (d) { return d.date === cm.date; })) cm.date = '';
+      if (!cm.date) { var on = ds.filter(function (d) { return d.date === ui.oDate && d.n; })[0] || ds.filter(function (d) { return !d.past && d.n; })[0] || ds[0]; cm.date = on ? on.date : ''; }
+      renderCm();
+    }).catch(function () { if (tok !== cm.tok) return; cm.busy = ''; cm.err = 'The screenshot couldn\'t be read. Check the internet and try again. If it keeps happening, the four “read-” and “eng” files may be missing from GitHub.'; renderCm(); });
+  }
+  function cmVan(a, b) { a = normN(a); b = normN(b); return !!a && !!b && (a === b || (Math.min(a.length, b.length) >= 3 && (a.indexOf(b) === 0 || b.indexOf(a) === 0))); }
+  function cmTicked(date) { var tm = todayStatusMap(), mm = marksMap(); return dayList(dayName(date), date).filter(function (r) { return ticks(effMark(r, date, tm, mm).m); }); }
+  /* Days on both: the ones in the screenshot, and any ticked day in between */
+  function cmDates() {
+    var ns = cm.rows.map(function (r) { return dmyNum(r.date); }), lo = Math.min.apply(null, ns), hi = Math.max.apply(null, ns);
+    return weekDates().map(function (d) { return { date: d.date, day: d.day, past: d.past, n: cm.rows.filter(function (r) { return r.date === d.date; }).length, t: cmTicked(d.date).length }; })
+      .filter(function (d) { var x = dmyNum(d.date); return d.n || (d.t && x > lo && x < hi); });
+  }
+  function cmCompare(date) {
+    var tm = todayStatusMap(), mm = marksMap(), out = { off: [], miss: [], twice: [], run: [], same: 0 }, used = {}, group = {};
+    var spots = dayList(dayName(date), date).map(function (r) { var e = effMark(r, date, tm, mm); return { r: r, m: e.m, on: ticks(e.m) }; });
+    var orders = cm.rows.filter(function (o) { return o.date === date; }).map(function (o) { return { o: o, who: cmWho(o) }; });
+    orders.forEach(function (x) {
+      x.key = x.who.id || normN(x.who.name); (group[x.key] = group[x.key] || []).push(x);
+      x.spots = spots.filter(function (s) { var id = String(s.r.id || '').trim(); return x.who.id && id ? id === x.who.id : cmLike(s.r.name, x.who.name) >= 0.9; });
+    });
+    var take = function (x, f) { var s = x.spots.filter(function (s) { return !used[s.r.ref] && f(s); })[0]; if (s) { used[s.r.ref] = x; x.spot = s; } return !!s; };
+    orders.forEach(function (x) { take(x, function (s) { return s.on && cmVan(s.r.vehicle, x.o.run); }); });
+    orders.forEach(function (x) { if (!x.spot && take(x, function (s) { return s.on; })) x.moved = true; });
+    orders.forEach(function (x) {
+      if (x.spot) { out.same++; if (x.moved) out.run.push(x); return; }
+      var same = x.spots.filter(function (s) { return !used[s.r.ref] && cmVan(s.r.vehicle, x.o.run); }), others = group[x.key].filter(function (y) { return y !== x; });
+      if (same.length) { x.can = same.slice(0, 1); used[same[0].r.ref] = x; out.off.push(x); }
+      else if (others.some(function (y) { return y.spot || y.can || y.none; })) out.twice.push(x);
+      else { x.none = true; x.can = x.spots.filter(function (s) { return !used[s.r.ref]; }).slice(0, 4); out.off.push(x); }
+    });
+    spots.forEach(function (s) { if (s.on && !used[s.r.ref]) out.miss.push({ s: s, more: orders.some(function (x) { return x.spots.indexOf(s) !== -1; }) }); });
+    out.orders = orders.length; out.ticked = spots.filter(function (s) { return s.on; }).length;
+    return out;
+  }
+  function cmPlace(r) { return esc(r.vehicle) + (r.seq ? ' #' + esc(r.seq) : ''); }
+  function cmEasy(x) { return x.can.length === 1 && x.can[0].m === '' && !pausedOn(x.can[0].r, cm.date) && cmVan(x.can[0].r.vehicle, x.o.run) && !x.who.byName; }
+  function renderCm() {
+    if (!$('cmDrawer').classList.contains('show')) return;
+    var has = cm.rows.length, drop = '<div class="cmdrop"><b>' + (cm.more ? 'Now add the next part of the list' : 'Press Ctrl+V to paste a screenshot') + '</b><div class="sub">' + (cm.more ? 'Paste it, or choose the picture. Orders showing in both are counted once.' : 'Or drop the picture here. If the list scrolls, add each part.') + '</div><button class="btn" data-cm="file">Choose picture</button></div>';
+    var h = cm.err ? '<p class="acerr" role="alert">' + esc(cm.err) + '</p>' : '';
+    if (cm.busy) h += '<div class="cmdrop"><b>' + esc(cm.busy) + '</b><div class="sub">The first one on each device takes a little longer.</div></div>';
+    else if (!has || cm.more || cm.err) h += drop;
+    if (has && !cm.busy) {
+      var ds = cmDates(), late = cm.rows.filter(function (r) { return !weekDates().some(function (d) { return d.date === r.date; }); });
+      h += '<div class="tabs cmdays" role="group" aria-label="Delivery day">' + ds.map(function (d) { return '<button data-cmd="' + d.date + '" aria-pressed="' + (d.date === cm.date) + '">' + d.day + ' ' + d.date.slice(0, 5) + '</button>'; }).join('') + '</div>';
+      if (cm.bad.length) h += '<div class="accard cmwarn"><b>' + cm.bad.length + (cm.bad.length === 1 ? ' line' : ' lines') + ' couldn\'t be read – check ' + (cm.bad.length === 1 ? 'it' : 'them') + ' yourself</b>' + cm.bad.map(function (b) { return b.pic ? '<div class="cmpic"><img alt="' + esc(b.text || 'Unread line') + '" src="' + b.pic + '"></div>' : ''; }).join('') + '</div>';
+      if (cm.date) h += cmDay();
+      else h += '<p class="help">None of these orders are for this week or next week, which is all the Order list shows.</p>';
+      if (late.length) h += '<details class="cmlate"><summary>' + late.length + (late.length === 1 ? ' order is' : ' orders are') + ' for dates the Order list doesn\'t show yet</summary>' + late.map(function (r) { return '<div class="sub">' + r.date.slice(0, 5) + ' · ' + esc(r.name) + ' · ' + esc(r.run) + ' · ref ' + esc(r.ref) + '</div>'; }).join('') + '</details>';
+    }
+    $('cmBody').innerHTML = h; $('cmMore').style.display = has && !cm.more && !cm.busy ? '' : 'none'; $('cmNew').style.display = has && !cm.busy ? '' : 'none';
+    $('cmSub').textContent = has && !cm.busy ? cm.rows.length + (cm.rows.length === 1 ? ' order' : ' orders') + ' read from the screenshot' : 'Finds orders missing from either side. The picture stays on this device.';
+  }
+  function cmDay() {
+    var c = cmCompare(cm.date), vans = [], van = function (v) { if (v && !vans.some(function (x) { return cmVan(x, v); })) vans.push(v); };
+    dayList(dayName(cm.date), cm.date).forEach(function (r) { van(r.vehicle); }); cm.rows.forEach(function (r) { if (r.date === cm.date) van(r.run); });
+    if (cm.van && vans.indexOf(cm.van) === -1) cm.van = '';
+    var on = function (run) { return !cm.van || cmVan(run, cm.van); };
+    var off = c.off.filter(function (x) { return on(x.o.run); }), miss = c.miss.filter(function (x) { return on(x.s.r.vehicle); }), twice = c.twice.filter(function (x) { return on(x.o.run); }), run = c.run.filter(function (x) { return on(x.o.run) || on(x.spot.r.vehicle); });
+    var orders = cm.van ? cm.rows.filter(function (r) { return r.date === cm.date && on(r.run); }).length : c.orders, ticked = cm.van ? cmTicked(cm.date).filter(function (r) { return on(r.vehicle); }).length : c.ticked;
+    var h = '<div class="cmsum"><div><b>' + orders + '</b><span>in the other system</span></div><div><b>' + ticked + '</b><span>ticked on the Order list</span></div>' +
+      '<select class="t" id="cmVan" aria-label="Run"><option value="">All runs</option>' + vans.map(function (v) { return '<option value="' + esc(v) + '"' + (v === cm.van ? ' selected' : '') + '>' + esc(v) + '</option>'; }).join('') + '</select></div>';
+    var sub = function (x) { return '<div class="sub">' + esc([x.who.id || x.o.id, x.o.run, x.o.suburb, 'ref ' + x.o.ref].filter(Boolean).join(' · ')) + '</div>' + (x.who.byName ? '<div class="sub">The number read as ' + esc(x.o.id) + ', matched by name to ' + esc(x.who.id || 'no number') + '</div>' : ''); };
+    var pic = function (x) { return x.o.pic ? '<div class="cmpic"><img alt="This line in the screenshot" src="' + x.o.pic + '"></div>' : ''; };
+    var card = function (name, more, acts, under) { return '<div class="accard cmrow"><div><b>' + esc(name) + '</b>' + more + '</div><div class="acacts">' + acts + '</div>' + (under || '') + '</div>'; };
+    var head = function (t, n, extra) { return '<div class="cmh"><h3>' + t + ' <span class="count">' + n + '</span></h3>' + (extra || '') + '</div>'; };
+    var easy = off.filter(cmEasy);
+    if (off.length) h += head('Not ticked on the Order list', off.length, easy.length > 1 ? '<button class="btn small" data-cm="all">Tick ' + easy.length + ' on their usual run</button>' : '') + off.map(function (x) {
+      var i = c.off.indexOf(x), away = x.can.length && pausedOn(x.can[0].r, cm.date), why = !x.can.length ? 'Not on ' + dayName(cm.date) + '\'s list' + (x.who.unknown ? ', and not a customer number we know' : '') : x.none ? 'On the list for another run, not ticked' : x.can[0].m === 'NO' || x.can[0].m === 'S' ? 'Marked No order here' : away && away !== 'Paused' ? 'Away that day' : 'On the list, not ticked';
+      return card(x.who.name, sub(x) + '<div class="cmwhy">' + why + '</div>', x.can.map(function (s, k) { return '<button class="btn small" data-cmt="' + i + '|' + k + '">Tick ' + cmPlace(s.r) + '</button>'; }).join('') + (x.none ? '<button class="btn small" data-cmx="' + i + '">Add extra delivery</button>' : ''), pic(x));
+    }).join('');
+    if (miss.length) h += head('Not in the other system', miss.length) + miss.map(function (x) {
+      var r = x.s.r, kind = x.s.m === 'W' || x.s.m === 'WT' ? 'Standing order' : x.s.m === 'M' ? 'Monthly order' : r.x ? 'Extra delivery' : '';
+      return card(r.name, '<div class="sub">' + [esc(r.id), cmPlace(r), esc(r.suburb), kind].filter(Boolean).join(' · ') + '</div>' + (x.more ? '<div class="cmwhy">Ticked more often here than there are orders</div>' : ''), '<button class="btn small" data-cmgo="' + esc(r.ref) + '">Show on list</button>');
+    }).join('');
+    if (twice.length) h += head('More than one order for the same customer', twice.length) + twice.map(function (x) { return card(x.who.name, sub(x) + '<div class="cmwhy">Entered twice, or a second order?</div>', ''); }).join('');
+    if (run.length) h += head('On a different run', run.length) + run.map(function (x) { return card(x.who.name, sub(x) + '<div class="cmwhy">' + esc(x.o.run) + ' in the other system, ' + cmPlace(x.spot.r) + ' here</div>', '<button class="btn small" data-cmgo="' + esc(x.spot.r.ref) + '">Show on list</button>'); }).join('');
+    if (!off.length && !miss.length && !twice.length && !run.length) h += '<div class="cmok"><b>' + (cm.bad.length ? 'Everything that was read matches' : 'Everything matches') + '</b></div>';
+    else if (miss.length) h += '<p class="help">“Not in the other system” is only right if the screenshots show the whole list for this day.</p>';
+    return h;
+  }
+  function cmMarkItem(r) { return effMark(r, cm.date, todayStatusMap(), marksMap()).m; }
+  function cmTick(list) {
+    var was = list.map(function (r) { return { r: r, m: r.x ? '' : cmMarkItem(r), date: cm.date }; });
+    was.forEach(function (w) { if (w.r.x) toggleExtra(w.r); else setMarkFast(w.r.ref, 'P', w.date); });
+    renderCm();
+    toast(list.length === 1 ? list[0].name + ' ticked' : list.length + ' ticked', false, 'Undo', function () {
+      was.forEach(function (w) { if (w.r.x) { var now = routeByRef(w.r.ref); if (now && !now.off) toggleExtra(now); } else setMarkFast(w.r.ref, w.m === 'NO' || w.m === 'S' ? w.m : '', w.date); }); renderCm();
+    });
+  }
+  function openCm() {
+    if (!S) return;
+    closeOMenu(); $('scrim').classList.add('show'); $('cmDrawer').classList.add('show'); renderCm(); cmReader().catch(function () {});
+  }
+  function closeCm() { $('cmDrawer').classList.remove('show'); if (!document.querySelector('.drawer.show')) $('scrim').classList.remove('show'); }
+  function cmTop() { return $('cmDrawer').classList.contains('show') && document.querySelectorAll('.drawer.show').length === 1; }
+  $('cmBtn').onclick = openCm; $('cmClose').onclick = closeCm;
+  $('cmMore').onclick = function () { cm.more = true; renderCm(); $('cmBody').scrollTop = 0; };
+  $('cmNew').onclick = function () { cm.tok++; cm.rows = []; cm.bad = []; cm.more = false; cm.err = ''; cm.van = ''; cm.date = ''; renderCm(); };
+  $('cmFile').onchange = function () { if (this.files.length) cmRead(this.files); this.value = ''; };
+  $('cmDrawer').addEventListener('change', function (e) { if (e.target.id === 'cmVan') { cm.van = e.target.value; renderCm(); } });
+  $('cmDrawer').addEventListener('click', function (e) {
+    var b = e.target.closest('button'), d; if (!b || !(d = b.dataset)) return;
+    if (d.cm === 'file') { $('cmFile').click(); return; }
+    if (d.cmd) { cm.date = d.cmd; renderCm(); return; }
+    if (d.cmgo) { var r = routeByRef(d.cmgo); if (!r) return; closeCm(); goOrder(r.ref, cm.date); return; }
+    if (d.cm === 'all') { cmTick(cmCompare(cm.date).off.filter(function (x) { return cmEasy(x) && (!cm.van || cmVan(x.o.run, cm.van)); }).map(function (x) { return x.can[0].r; })); return; }
+    if (d.cmt) { var p = d.cmt.split('|'), x = cmCompare(cm.date).off[+p[0]], s = x && x.can[+p[1]]; if (s) cmTick([s.r]); return; }
+    if (d.cmx) {
+      var y = cmCompare(cm.date).off[+d.cmx]; if (!y) return;
+      var c = S.clients.filter(function (k) { return y.who.id && String(k.id || '').trim() === y.who.id; })[0];
+      ui.oDate = cm.date; openExtra({ c: { name: c ? c.name : y.who.name, id: y.who.id, mobile: c ? c.mobile : '' } });
+    }
+  });
+  ['dragover', 'drop'].forEach(function (n) { $('cmDrawer').addEventListener(n, function (e) { e.preventDefault(); if (n === 'drop' && e.dataTransfer) cmRead(e.dataTransfer.files); }); });
+  document.addEventListener('paste', function (e) {        // Ctrl+V on the Order list opens the check with the picture
+    var f = Array.prototype.filter.call((e.clipboardData && e.clipboardData.files) || [], function (x) { return /^image\//.test(x.type); });
+    if (!f.length || !S || !(cmTop() || (activeTab() === 'orders' && !document.querySelector('.drawer.show')))) return;
+    e.preventDefault(); openCm(); cmRead(f);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cmTop()) { e.stopImmediatePropagation(); closeCm(); } }, true);
+  $('scrim').addEventListener('click', function (e) { if (cmTop()) { e.stopImmediatePropagation(); closeCm(); } }, true);
+  var cmDrawn = renderVisible; renderVisible = function () { cmDrawn(); renderCm(); };       // ticks made elsewhere show here too
 
   /* Instant start: show the copy kept from last time straight away (marked as updating), then load the latest */
   var started = false;
@@ -4912,7 +5447,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   }
 
   /* ---------- requests to the sheet ---------- */
-  var READS = { uiGetStateIf: 1, uiGetClientWeek: 1, uiAfterOpen: 1, uiShopState: 1, uiMapPoints: 1, uiRunTimes: 1, unread: 1, ping: 1, login: 1, plUiList: 1, plUiThread: 1, plUiClients: 1 };
+  var READS = { uiGetStateIf: 1, uiGetClientWeek: 1, uiAfterOpen: 1, uiShopState: 1, uiMapPoints: 1, uiRunTimes: 1, uiMapPics: 1, unread: 1, ping: 1, login: 1, plUiList: 1, plUiThread: 1, plUiClients: 1 };
   /* Wording matters: the panel repeats a request by itself when an error says busy / lock / timed out / try again.
      A request that may have reached the sheet must not be repeated by itself, or a text could go out twice. */
   function post(o) {
@@ -5160,7 +5695,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   /* The phone's Back button closes what's open, then goes to Today, and only then leaves the app */
   window.addEventListener('popstate', function (e) {
     if (!running || (e.state && e.state.app)) return;
-    var stay = true, shown = ['fCancel:drawer', 'rtCancel:routeDrawer', 'wkCancel:weekDrawer', 'dupClose:dupDrawer', 'rsClose:rsDrawer', 'xCancel:xDrawer', 'rcClose:rcDrawer', 'acClose:acDrawer'].filter(function (x) { return $(x.split(':')[1]).classList.contains('show'); })[0];
+    var stay = true, shown = ['fCancel:drawer', 'rtCancel:routeDrawer', 'wkCancel:weekDrawer', 'dupClose:dupDrawer', 'rsClose:rsDrawer', 'xCancel:xDrawer', 'rcClose:rcDrawer', 'mpClose:mpDrawer', 'acClose:acDrawer', 'fdClose:fdDrawer', 'cmClose:cmDrawer'].filter(function (x) { return $(x.split(':')[1]).classList.contains('show'); })[0];
     var pop = D.querySelector('.pop.show, .msgpop.show');
     if (D.querySelector('.sheet.show')) closeSheets();
     else if (pop) { if (pop.id === 'dayPick') D.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); pop.classList.remove('show'); }
