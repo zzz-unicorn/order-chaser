@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Order Chaser</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-sTLZrSeR99vJrywiegCLdb7/i09DSQYsTu9ZQyTg/7g=' 'sha256-rGgMv1xwN25pRjzJOkDrdr/ZkT79MDOGQLqRFnWl300='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-sTLZrSeR99vJrywiegCLdb7/i09DSQYsTu9ZQyTg/7g=' 'sha256-uWE3GyKa2/5UG1KuIKCpg2oUFGY6Ake1lve+c94S2t4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d2f29">
@@ -806,7 +806,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
       <button class="btn countbtn" id="oAheadBtn" aria-pressed="false" title="Orders booked ahead for dates further out than the Order list shows yet">Booked ahead<span class="count" id="oAheadCount">0</span></button>
       <button class="btn countbtn" id="oMissBtn" aria-pressed="false" title="Normal-order customers on this day who aren't on the client list, so they won't be texted">Not on client list<span class="count" id="oMissCount">0</span></button>
       <button class="btn countbtn" id="oGapBtn" aria-pressed="false" title="Customers on this day (normal orders and WT) who won't get the order text for this day, because of how they're set up in Clients">Won't be texted<span class="count" id="oGapCount">0</span></button>
-      <button class="btn countbtn" id="oDupBtn" aria-pressed="false" title="Customers listed more than once on this day">Duplicates<span class="count" id="oDupCount">0</span></button>
+      <button class="btn countbtn" id="oDupBtn" aria-pressed="false" title="Customers listed more than once on this day, not counting order only spots">Duplicates<span class="count" id="oDupCount">0</span></button>
       <div class="spacer"></div>
       <span class="sub" id="oShowing"></span>
       <button class="btn" id="oCheck" title="Is there a shorter way round? Advice only, nothing on the list changes">Route check</button>
@@ -2672,7 +2672,8 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     return next ? next.date : '';
   }
   ui.oDate = ''; ui.oVeh = ''; ui.oSearch = ''; ui.oHideOO = false; ui.oDupOnly = false; ui.oWeek = false; ui.oMissOnly = false; ui.oGapOnly = false; ui.oAheadView = false;
-  /* The same customer more than once on one day: same customer number, or same client, or same name */
+  /* The same customer more than once on one day: same customer number, or same client, or same name.
+     Order only spots are placemarkers (often on every run that day), so they never count. */
   function dupInfo(dayRows) {
     var groups = {}, keyOf = function (r) { return r.id ? 'id:' + r.id : r.shop ? 's:' + r.shop : 'n:' + normN(r.name); };
     // join rows that share any of number / client / name, so "Kimmy #76576" and "Kimmy" count as one customer
@@ -2683,7 +2684,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
       ks.forEach(function (k) { if (!parent[k]) parent[k] = k; });
       for (var i = 1; i < ks.length; i++) union(ks[0], ks[i]);
     });
-    dayRows.forEach(function (r) { var g = find(keyOf(r)); (groups[g] = groups[g] || []).push(r); });
+    dayRows.forEach(function (r) { if (r.oo) return; var g = find(keyOf(r)); (groups[g] = groups[g] || []).push(r); });
     var byRef = {}, n = 0;
     Object.keys(groups).forEach(function (g) {
       var list = groups[g]; if (list.length < 2) return;
@@ -4351,11 +4352,13 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
       return;
     }
     $('fSave').disabled = true;
-    // addresses taken off: clear them from this client's Order list rows on screen at once (the sheet does the same)
+    // addresses changed or taken off: this client's Order list rows follow on screen at once (the sheet does the same, addrInstead_)
     if (editing && editing.addresses && S.routes && S.routes.rows) {
       var keep = c.addresses.map(function (a) { return normN(a.address); }), shop = editing.name.trim().toLowerCase();
       var gone = editing.addresses.map(function (a) { return normN(a.address); }).filter(function (k) { return k && keep.indexOf(k) === -1; });
-      if (gone.length) { S.routes.rows.forEach(function (x) { if (x[9] === shop && gone.indexOf(normN(x[10])) !== -1) { x[10] = ''; x[12] = ''; } }); ROUTE_CACHE.src = null; }
+      var now = c.addresses.filter(function (a) { return normN(a.address); }), had = editing.addresses.map(function (a) { return normN(a.address); });
+      var fresh = now.filter(function (a) { return had.indexOf(normN(a.address)) === -1; }), to = gone.length === 1 && fresh.length === 1 ? fresh[0] : now.length === 1 ? now[0] : { address: '', suburb: '' };
+      if (gone.length) { S.routes.rows.forEach(function (x) { if (x[9] === shop && gone.indexOf(normN(x[10])) !== -1) { x[10] = String(to.address).trim(); x[12] = String(to.suburb || '').trim(); } }); ROUTE_CACHE.src = null; }
     }
     callRetry('uiSaveClient', [c, LIGHT], 0).then(function (state) {
       $('fSave').disabled = false; $('fSave').textContent = 'Save'; closeEditor();
