@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Order Chaser</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-bJIvVesW2VsQDyYkZWOHG8+SxwuXc6U8OhW0C88nAPo=' 'sha256-bLDN6g6PNSuCgT3TGzt0kkeG8NpUnPOdKip8uxytV/M=' 'sha256-woGlndaHOGS5+ksxXa853b+DTvRmF1+hazO3vLpw+Mg='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-whS4Zc0IyG/ZDmDSg+hkK4GHtvgBymlsSLAcn6FY0RI=' 'sha256-5s6AQTsvxrPqaiHrQdg0fxU52djdS2mhTNUFsRrCfpY='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d2f29">
@@ -13,20 +13,94 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Order Chaser">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.json">
-<script>/* light or dark: this phone or computer's own choice, set before anything is drawn */
+<script>/* light or dark, and the colour theme: this phone or computer's own choice, set before anything is drawn */
 (function () {
-  var R = document.documentElement, q = window.matchMedia && matchMedia('(prefers-color-scheme: dark)'), pick = 'auto';
-  function read() { try { pick = localStorage.getItem('webTheme') || 'auto'; } catch (e) {} if (pick !== 'dark' && pick !== 'light') pick = 'auto'; }
-  function now() { return pick === 'dark' || (pick === 'auto' && q && q.matches) ? 'dark' : 'light'; }
-  function show() {
-    var t = now(), f = document.getElementById('msgFrame'), w = f && f.contentWindow; R.setAttribute('data-theme', t);
-    document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0c1513' : '#0d2f29';
-    document.querySelectorAll('.look button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.look === pick); });
-    if (w && w.applyTheme) w.applyTheme(t);
+  var R = document.documentElement, q = window.matchMedia && matchMedia('(prefers-color-scheme: dark)'), pick = 'auto', hue = 'green';
+  // name, hue, strength, second hue. Soft = pastel: two colours that blend into each other across the page. Bold = one deep colour.
+  var SOFT = { mint: ['Mint', 158, 58, 196], sky: ['Sky', 204, 78, 250], lavender: ['Lavender', 262, 70, 322], blossom: ['Blossom', 340, 76, 18], peach: ['Peach', 22, 84, 46], lemon: ['Lemon', 48, 82, 96] };
+  var BOLD = { green: ['Green'], blue: ['Blue', 214, 72], purple: ['Purple', 262, 46], berry: ['Berry', 336, 62], copper: ['Copper', 22, 74], grey: ['Grey', 216, 13] };
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  /* what the chosen theme is: null = the standard green. From the wheel it is kept as own:hue,strength,soft|bold */
+  function theme(k) {
+    var m = String(k).match(/^own:(\d{1,3}),(\d{1,3}),(soft|bold)$/);
+    if (m) return { name: 'Your own', h: +m[1] % 360, s: Math.min(+m[2], 90), soft: m[3] === 'soft', h2: (+m[1] + 42) % 360 };
+    if (has(SOFT, k)) return { name: SOFT[k][0], h: SOFT[k][1], s: SOFT[k][2], h2: SOFT[k][3], soft: true };
+    if (has(BOLD, k) && k !== 'green') return { name: BOLD[k][0], h: BOLD[k][1], s: BOLD[k][2], h2: BOLD[k][1], soft: false };
+    return null;
   }
-  window.__look = { now: now, show: show, html: '<div class="look" role="group" aria-label="Light or dark"><button type="button" data-look="auto">Auto</button><button type="button" data-look="light">Light</button><button type="button" data-look="dark">Dark</button></div>' };
-  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.look button'); if (!b) return; pick = b.dataset.look; try { localStorage.setItem('webTheme', pick); } catch (x) {} show(); });
-  window.addEventListener('storage', function (e) { if (e.key === 'webTheme') { read(); show(); } });
+  function read() { pick = get('webTheme'); if (pick !== 'dark' && pick !== 'light') pick = 'auto'; hue = get('webColour'); if (!theme(hue)) hue = 'green'; }
+  function now() { return pick === 'dark' || (pick === 'auto' && q && q.matches) ? 'dark' : 'light'; }
+
+  /* Some colours look much lighter than others (yellow against blue), so how dark the words and buttons are is worked out for each one */
+  function lum(h, s, l) {
+    s /= 100; l /= 100; var a = s * Math.min(l, 1 - l), f = function (n) { var k = (n + h / 30) % 12, v = l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
+    return .2126 * f(0) + .7152 * f(8) + .0722 * f(4);
+  }
+  function ratio(a, b) { return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); }
+  function darkest(from, h, s, against, want) { for (var l = from; l > 8; l--) if (against.every(function (b, i) { return ratio(lum(h, s, l), b) >= want[i]; })) return l; return 8; }
+  function lightest(from, h, s, against, want) { for (var l = from; l < 96; l++) if (ratio(lum(h, s, l), against) >= want) return l; return 96; }
+  function paint(el) {
+    var t = theme(hue), st = el.style, set = function (k, v) { st.setProperty('--' + k, v); };
+    if (!t) { el.removeAttribute('data-colour'); el.removeAttribute('data-soft'); ['h', 'h2', 's', 'n', 'la', 'lf', 'ld'].forEach(function (k) { st.removeProperty('--' + k); }); return; }
+    var worst = Math.min(lum(t.h, t.s, 88), lum(t.h2, t.s, 88));
+    set('h', t.h); set('h2', t.h2); set('s', t.s + '%'); set('n', Math.round(8 + t.s * .2) + '%');
+    set('la', darkest(46, t.h, t.s, [1, t.soft ? worst : lum(t.h, t.s * .7, 93)], [t.soft ? 5.8 : 6.4, 4.8]) + '%'); set('lf', darkest(52, t.h, t.s, [1], [6]) + '%'); set('ld', lightest(76, t.h, t.s * .95, lum(t.h, t.s * .55, 24), 5) + '%');
+    el.setAttribute('data-colour', hue.split(':')[0]); if (t.soft) el.setAttribute('data-soft', ''); else el.removeAttribute('data-soft');
+  }
+  function all(s, f) { document.querySelectorAll(s).forEach(f); }
+  function show() {
+    var m = now(), f = document.getElementById('msgFrame'), w = f && f.contentWindow, t = theme(hue); R.setAttribute('data-theme', m); paint(R);
+    document.querySelector('meta[name=theme-color]').content = getComputedStyle(R).getPropertyValue(m === 'dark' || (t && t.soft) ? '--bg' : '--deep').trim() || '#0d2f29';
+    all('.look button', function (b) { b.setAttribute('aria-pressed', b.dataset.look === pick); });
+    all('.hues [data-hue]', function (b) { b.setAttribute('aria-pressed', b.dataset.hue === hue || (b.dataset.hue === 'own' && hue.indexOf('own:') === 0)); });
+    all('.huename', function (b) { b.textContent = t ? t.name : 'Green'; });
+    if (w && w.applyTheme) { w.applyTheme(m); paint(w.document.documentElement); }
+    wheelShow();
+  }
+  function dots(o, soft) { return Object.keys(o).map(function (k) { var c = o[k], d = k === 'green' ? '#0c6e5b' : soft ? 'linear-gradient(135deg,hsl(' + c[1] + ' ' + c[2] + '% 78%),hsl(' + c[3] + ' ' + c[2] + '% 82%))' : 'hsl(' + c[1] + ' ' + c[2] + '% 42%)'; return '<button type="button" data-hue="' + k + '" aria-label="' + c[0] + '" title="' + c[0] + '" style="--dot:' + d + '"></button>'; }).join(''); }
+
+  /* ---- the colour wheel: round = the colour, out from the middle = how strong ---- */
+  var W = null;
+  function wheelOpen() {
+    if (!W) {
+      W = document.createElement('div'); W.id = 'wheelPop'; W.className = 'pop'; W.setAttribute('role', 'dialog'); W.setAttribute('aria-label', 'Colour wheel');
+      W.innerHTML = '<div class="whd"><b>Colour wheel</b><button type="button" class="btn small primary" id="wheelDone">Done</button></div><div id="wheel" tabindex="0" role="slider" aria-label="Colour. Left and right change the colour, up and down how strong it is." aria-valuemin="0" aria-valuemax="359"><i></i></div>' +
+        '<div class="look" id="wheelKind" role="group" aria-label="Soft or bold"><button type="button" data-kind="soft">Soft</button><button type="button" data-kind="bold">Bold</button></div><p class="sub">Drag the dot. The app changes as you go.</p>';
+      document.body.appendChild(W); var c = document.getElementById('wheel'), on = false;
+      var at = function (e) { var r = c.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2; own(Math.round(Math.atan2(x, -y) * 180 / Math.PI + 360) % 360, 8 + Math.min(1, Math.hypot(x, y) / (r.width / 2 - 14)) * 82); };
+      c.addEventListener('pointerdown', function (e) { on = true; try { c.setPointerCapture(e.pointerId); } catch (x) {} at(e); });
+      c.addEventListener('pointermove', function (e) { if (on) at(e); }); ['pointerup', 'pointercancel'].forEach(function (k) { c.addEventListener(k, function () { on = false; }); });
+      c.addEventListener('keydown', function (e) { var d = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, 5], ArrowDown: [0, -5] }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); var t = wheelAt(); own((t.h + d[0] + 360) % 360, Math.max(8, Math.min(90, t.s + d[1]))); });
+      W.querySelectorAll('[data-kind]').forEach(function (b) { b.onclick = function () { var t = wheelAt(); own(t.h, t.s, b.dataset.kind); }; });
+      document.getElementById('wheelDone').onclick = function () { W.classList.remove('show'); };
+      document.addEventListener('pointerdown', function (e) { if (!W.contains(e.target)) W.classList.remove('show'); }, true);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') W.classList.remove('show'); });
+    }
+    all('.sheet.show, #whoPop.show', function (x) { x.classList.remove('show'); });
+    W.classList.add('show'); wheelShow();
+  }
+  function wheelAt() { return theme(hue) || { h: 168, s: 80, soft: false }; }
+  function own(h, s, kind) { var t = wheelAt(); hue = 'own:' + h + ',' + Math.round(s) + ',' + (kind || (t.soft || !theme(hue) ? 'soft' : 'bold')); put('webColour', hue); show(); }
+  function wheelShow() {
+    if (!W || !W.classList.contains('show')) return;
+    var t = wheelAt(), c = document.getElementById('wheel'), r = Math.max(0, (t.s - 8) / 82) * (c.clientWidth / 2 - 14), a = t.h * Math.PI / 180, i = c.firstChild;
+    i.style.left = c.clientWidth / 2 + Math.sin(a) * r + 'px'; i.style.top = c.clientHeight / 2 - Math.cos(a) * r + 'px'; i.style.background = 'hsl(' + t.h + ' ' + t.s + '% ' + (t.soft ? 80 : 45) + '%)';
+    c.setAttribute('aria-valuenow', t.h); W.querySelectorAll('[data-kind]').forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.kind === 'soft') === t.soft); });
+  }
+
+  window.__look = { now: now, show: show, paint: paint,
+    html: '<div class="look" role="group" aria-label="Light or dark"><button type="button" data-look="auto">Auto</button><button type="button" data-look="light">Light</button><button type="button" data-look="dark">Dark</button></div>',
+    hues: '<div class="hues"><div class="hrow"><span>Colour</span><b class="huename"></b><button type="button" class="wheelbtn" data-hue="own">Colour wheel</button></div><div class="hrow" role="group" aria-label="Soft colours"><span>Soft</span>' + dots(SOFT, true) + '</div><div class="hrow" role="group" aria-label="Bold colours"><span>Bold</span>' + dots(BOLD) + '</div></div>' };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.look [data-look], .hues [data-hue]'); if (!b) return;
+    if (b.dataset.hue === 'own') { e.stopPropagation(); return wheelOpen(); }
+    if (b.dataset.hue) { hue = b.dataset.hue; put('webColour', hue); } else { pick = b.dataset.look; put('webTheme', pick); }
+    show();
+  }, true);
+  document.addEventListener('DOMContentLoaded', show);
+  window.addEventListener('storage', function (e) { if (e.key === 'webTheme' || e.key === 'webColour') { read(); show(); } });
   if (q) { if (q.addEventListener) q.addEventListener('change', show); else q.addListener(show); }
   read(); show();
 })();
@@ -126,6 +200,11 @@
   .sub { color: var(--muted); font-size: 12px; }
   .reply { max-width: 280px; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .empty { padding: 40px; text-align: center; color: var(--muted); }
+  .accard { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--surface); }
+  .accand { display: flex; align-items: center; gap: 10px; justify-content: space-between; border: 1px solid var(--line-soft); border-radius: 8px; padding: 7px 10px; margin-top: 7px; }
+  .accand.sure { border-color: var(--ord); } .accand > div { min-width: 0; overflow-wrap: anywhere; } .accand .btn { flex: none; } .acnote { margin-top: 6px; }
+  .acacts, .acbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .acacts { margin-top: 8px; } .acacts:empty { display: none; } .acacts a.btn { text-decoration: none; color: inherit; }
+  .actype { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .actype input.t { flex: 1 1 150px; width: auto; min-width: 0; } .acerr { color: var(--wait); margin-top: 8px; }
 
   .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
   .p-Waiting { background: var(--wait-bg); color: var(--wait); }
@@ -763,6 +842,62 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   [data-theme=dark] .orow .onote, [data-theme=dark] .orow .onote:hover { background: #46360f; color: #fbe2a4; } [data-theme=dark] .orow .onote.run, [data-theme=dark] .orow .onote.run:hover { background: #16305a; color: #cfe0ff; } [data-theme=dark] .orow .onote.run.done, [data-theme=dark] .orow .onote.run.done:hover { background: #123524; color: #a8ebc2; }
   [data-theme=dark] :is(.linkish, .omenu button, .ctlnav button, .wsr:not([class*=m-]):not(.paused):not(.oo)):hover { background: #20312c; }
 }
+
+/* ==== colour themes (web app only). Green is the look in theme.css. The others are set by theme.js: --h hue, --h2 second hue (soft themes), --s strength, --n how much the greys lean to it,
+   --la accent on light, --lf filled buttons in dark, --ld accent on dark: worked out there so words stay readable whatever is picked on the wheel.
+   Colours that mean something (Order list rows, Ordered / Waiting / Replied, warnings, Call and Text) are the same in every theme. ==== */
+.hues { display: grid; gap: 6px; } .hrow { display: flex; align-items: center; gap: 4px; } .hrow > span { width: 52px; flex: none; color: var(--muted); } .huename { flex: 1; font-weight: 600; }
+.hrow button:not(.wheelbtn) { flex: none; width: 34px; height: 34px; min-height: 0; margin: 0; padding: 0; border: 2px solid transparent; border-radius: 50%; background: none; } .hrow button:not(.wheelbtn)::before { content: ''; display: block; width: 24px; height: 24px; margin: 3px; border-radius: 50%; background: var(--dot); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); } .hrow button[aria-pressed="true"]:not(.wheelbtn) { border-color: var(--ink); }
+.hrow .wheelbtn { display: inline-flex; align-items: center; gap: 8px; width: auto !important; margin: 0 !important; padding: 6px 12px 6px 8px !important; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-weight: 600; } .hrow .wheelbtn[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.wheelbtn::before { content: ''; width: 20px; height: 20px; border-radius: 50%; background: conic-gradient(#f77, #fd7, #7e8, #7de, #88f, #f7d, #f77); }
+#whoPop { width: 300px; } #whoPop .hrow button:not(.wheelbtn) { width: 34px; margin: 0; } #whoPop .hues { margin: 12px 0 4px; } #lookCard .hues { margin-top: 14px; max-width: 340px; } .sheet > .hues { display: none; }
+#wheelPop { right: 12px; top: 60px; width: 268px; z-index: 63; padding: 14px; } .whd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-size: 15px; } #wheelPop .sub { margin: 8px 0 0; text-align: center; } #wheelPop .look { display: flex; margin-top: 14px; } #wheelPop .look button { flex: 1; }
+#wheel { position: relative; width: 220px; height: 220px; margin: 0 auto; border-radius: 50%; touch-action: none; cursor: crosshair; background: radial-gradient(closest-side, #f4f4f4, rgba(244,244,244,0)), conic-gradient(hsl(0 85% 66%), hsl(30 85% 66%), hsl(60 85% 66%), hsl(90 85% 66%), hsl(120 85% 66%), hsl(150 85% 66%), hsl(180 85% 66%), hsl(210 85% 66%), hsl(240 85% 66%), hsl(270 85% 66%), hsl(300 85% 66%), hsl(330 85% 66%), hsl(360 85% 66%)); }
+#wheel i { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 6px rgba(0,0,0,.45); pointer-events: none; }
+body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app can be seen changing */
+@media (max-width: 820px), (max-height: 500px) and (pointer: coarse) { .sheet > .hues { display: grid; } .hrow { justify-content: space-between; } .hrow button:not(.wheelbtn) { width: 42px; height: 42px; } .hrow button:not(.wheelbtn)::before { width: 30px; height: 30px; margin: 4px; } .hrow .wheelbtn { min-height: 42px; } #lookCard .hues { max-width: none; } }
+@media (max-height: 500px) and (pointer: coarse) { #wheel { width: 150px; height: 150px; } }
+@media screen {
+  :root[data-colour] { --accent: hsl(var(--h) var(--s) var(--la)); --hover: hsl(var(--h) var(--s) calc(var(--la) - 6%)); --accent-soft: hsl(var(--h) calc(var(--s) * .7) 93%); --deep: hsl(var(--h) calc(var(--s) * .62) 16%); --tint: hsl(var(--h) calc(var(--s) * .9) 80%); --ring: hsl(var(--h) var(--s) var(--la) / .18);
+    --ink: hsl(var(--h) var(--n) 10%); --muted: hsl(var(--h) calc(var(--n) * .5) 37%); --faint: hsl(var(--h) calc(var(--n) * .5) 38%); --line: hsl(var(--h) var(--n) 88%); --line-soft: hsl(var(--h) var(--n) 93%); --bg: hsl(var(--h) var(--n) 96.5%); --track: hsl(var(--h) var(--n) 91.5%); }
+  :root[data-colour][data-theme=dark] { --accent: hsl(var(--h) calc(var(--s) * .95) var(--ld)); --fill: hsl(var(--h) var(--s) var(--lf)); --hover: hsl(var(--h) var(--s) calc(var(--lf) - 5%)); --accent-soft: hsl(var(--h) calc(var(--s) * .55) 18%); --deep: hsl(var(--h) calc(var(--s) * .5) 9%); --ring: hsl(var(--h) var(--s) 70% / .25);
+    --ink: hsl(var(--h) var(--n) 93%); --muted: hsl(var(--h) calc(var(--n) * .7) 71%); --faint: hsl(var(--h) calc(var(--n) * .7) 66%); --line: hsl(var(--h) var(--n) 21%); --line-soft: hsl(var(--h) var(--n) 16%); --bg: hsl(var(--h) var(--n) 6.5%); --surface: hsl(var(--h) var(--n) 10.5%); --track: hsl(var(--h) var(--n) 15%);
+    --none: hsl(var(--h) calc(var(--n) * .6) 76%); --none-bg: hsl(var(--h) var(--n) 17%); --up: hsl(var(--h) var(--n) 13.5%); --lit: hsl(var(--h) var(--n) 27%); }
+  :root[data-colour] :is(.btn.primary, .btn.sendnow):hover:not(:disabled) { background: var(--hover); } :root[data-colour] :is(input:not([type=checkbox]), select, textarea):focus-visible { box-shadow: 0 0 0 3px var(--ring); }
+  :root[data-colour]:not([data-theme=dark]) :is(.tabs, .odays) { background: var(--track); }
+  :root[data-colour] #gate { background: radial-gradient(120% 70% at 50% 0, hsl(var(--h) calc(var(--s) * .62) 25%), hsl(var(--h) calc(var(--s) * .62) 13%) 75%); } :root[data-colour] #gate p { color: hsl(var(--h) 25% 82%); } :root[data-colour] #gate button { background: var(--tint); color: hsl(var(--h) var(--s) 12%); } :root[data-colour] #gate input:focus-visible { border-color: var(--tint); box-shadow: 0 0 0 3px hsl(var(--h) var(--s) 75% / .25); } :root[data-colour] #gate input::placeholder { color: hsl(var(--h) 25% 78%); }
+  :root[data-colour][data-theme=dark] .switch input:checked + span { background: hsl(var(--h) var(--s) calc(var(--lf) + 10%)); } :root[data-colour][data-theme=dark] .switch span { background: hsl(var(--h) var(--n) 31%); }
+  :root[data-colour][data-theme=dark] :is(.tabs, .odays:not(.weekmode), .look) button[aria-pressed="true"] { background: var(--lit); } :root[data-colour][data-theme=dark] :is(.tabs button[aria-pressed="true"] .n, .odays button[aria-pressed="true"] small) { color: hsl(var(--h) var(--n) 87%); }
+  :root[data-colour][data-theme=dark] :is(.pop, .msgpop, .sheet) { background: var(--up); } :root[data-colour][data-theme=dark] .drawer { background: hsl(var(--h) var(--n) 9%); } :root[data-colour][data-theme=dark] .sheet.show::before { background: var(--lit); } :root[data-colour][data-theme=dark] :is(.toast:not(.bad), .bulk) { background: hsl(var(--h) calc(var(--s) * .5) 23%); }
+  :root[data-colour][data-theme=dark] :is(tbody tr:hover td, .btn:not(.primary):not(.sendnow):not(.ord):not(.none):hover:not(:disabled)) { background: var(--none-bg); } :root[data-colour][data-theme=dark] .btn.none:hover:not(:disabled) { background: hsl(var(--h) var(--n) 22%); } :root[data-colour][data-theme=dark] :is(.linkish, .omenu button, .ctlnav button, .wsr:not([class*=m-]):not(.paused):not(.oo)):hover { background: hsl(var(--h) var(--n) 17%); }
+  :root[data-colour][data-theme=dark] :is(.tag:not(.special):not(.call):not(.wa):not(.autotick):not(.away), .ptag.soft, .count:not(.hot):not(#cntOrders)) { background: hsl(var(--h) var(--n) 20%); color: hsl(var(--h) var(--n) 80%); } :root[data-colour] .runtag { background: var(--accent-soft); color: var(--accent); }
+}
+@media screen and (min-width: 821px) and (min-height: 501px), screen and (min-width: 821px) and (pointer: fine) {
+  :root[data-colour] body > nav button { color: hsl(var(--h) calc(var(--s) * .4) 76%); } :root[data-colour] body > nav button[aria-selected="true"] { background: hsl(var(--h) var(--s) 70% / .2); color: #fff; } :root[data-colour] body > nav .count:not(.hot):not(#cntOrders) { background: rgba(255,255,255,.14); color: #e8ecef; } :root[data-colour] body > nav button:hover { color: #fff; }
+}
+
+/* ---- soft (pastel) themes: two pastels blend across the page, buttons are pastel with dark words ---- */
+@media screen {
+  :root[data-soft] { --on: hsl(var(--h) calc(var(--s) * .8) 13%); --fill: hsl(var(--h) calc(var(--s) * .95) 80%); --hover: hsl(var(--h) calc(var(--s) * .95) 74%); --wash: hsl(var(--h) calc(var(--s) * .9) 91%); --wash2: hsl(var(--h2) calc(var(--s) * .9) 92%);
+    --ink: hsl(var(--h) calc(var(--s) * .5) 13%); --muted: hsl(var(--h) calc(var(--s) * .28) 30%); --faint: hsl(var(--h) calc(var(--s) * .28) 32%); --line: hsl(var(--h) calc(var(--s) * .55) 84%); --line-soft: hsl(var(--h) calc(var(--s) * .55) 91%); --bg: hsl(var(--h) calc(var(--s) * .8) 95%); --surface: hsl(var(--h) calc(var(--s) * .9) 99%); --track: hsl(var(--h) calc(var(--s) * .7) 86%); --accent-soft: hsl(var(--h) calc(var(--s) * .9) 89%);
+    --lift: 0 1px 2px hsl(var(--h) 40% 40% / .08), 0 6px 18px hsl(var(--h) 45% 45% / .12); --radius: 18px; }
+  :root[data-soft][data-theme=dark] { --fill: hsl(var(--h) calc(var(--s) * .8) 78%); --hover: hsl(var(--h) calc(var(--s) * .8) 72%); --wash: hsl(var(--h) calc(var(--s) * .42) 12%); --wash2: hsl(var(--h2) calc(var(--s) * .42) 11%);
+    --ink: hsl(var(--h) calc(var(--s) * .5) 94%); --muted: hsl(var(--h) calc(var(--s) * .3) 78%); --faint: hsl(var(--h) calc(var(--s) * .3) 73%); --line: hsl(var(--h) calc(var(--s) * .36) 29%); --line-soft: hsl(var(--h) calc(var(--s) * .36) 22%); --bg: hsl(var(--h) calc(var(--s) * .4) 10%); --surface: hsl(var(--h) calc(var(--s) * .36) 16%); --track: hsl(var(--h) calc(var(--s) * .36) 20%); --accent-soft: hsl(var(--h) calc(var(--s) * .5) 23%);
+    --none-bg: hsl(var(--h) calc(var(--s) * .3) 24%); --up: hsl(var(--h) calc(var(--s) * .36) 17%); --lit: hsl(var(--h) calc(var(--s) * .4) 25%); --lift: 0 1px 2px rgba(0,0,0,.25); }
+  :root[data-soft] body { background: linear-gradient(155deg, var(--wash), var(--wash2)) fixed; } :root[data-soft] :is(body > header, .ctlwrap, .toolbar, .otb) { background: none; }
+  :root[data-soft] :is(.btn.primary, .btn.sendnow, .days button[aria-pressed="true"], .seg button[aria-pressed="true"], .tt .runs button[aria-pressed="true"], .xdays button[aria-pressed="true"], #oMenu button.on .tg) { background: var(--fill); border-color: var(--fill); color: var(--on); box-shadow: none; }
+  :root[data-soft] :is(.btn.primary, .btn.sendnow):hover:not(:disabled) { background: var(--hover); } :root[data-soft] .switch input:checked + span { background: hsl(var(--h) calc(var(--s) * .8) 58%); }
+  :root[data-soft]:not([data-theme=dark]) .odays button :is(.gw, .dw) { color: #8c1a50; } :root[data-soft]:not([data-theme=dark]) .odays button .dw { color: #6b4a00; } :root[data-colour][data-theme=dark] .odays button .gw { color: #ffbedb; }
+  :root[data-soft][data-theme=dark] .drawer { background: hsl(var(--h) calc(var(--s) * .38) 13%); } :root[data-soft] :is(.toast:not(.bad), .bulk) { background: hsl(var(--h) calc(var(--s) * .45) 24%); color: #fff; }
+  :root[data-soft]:not([data-theme=dark]) .btn:not(.primary):not(.sendnow):not(.ord):not(.none):hover:not(:disabled) { background: var(--accent-soft); }
+  :root[data-soft]:not([data-theme=dark]) #gate { background: linear-gradient(155deg, hsl(var(--h) calc(var(--s) * .95) 86%), hsl(var(--h2) calc(var(--s) * .95) 88%)); color: var(--ink); } :root[data-soft]:not([data-theme=dark]) #gate p { color: var(--ink); } :root[data-soft]:not([data-theme=dark]) #gate input { background: rgba(255,255,255,.75); color: var(--ink); border-color: transparent; } :root[data-soft]:not([data-theme=dark]) #gate input::placeholder { color: var(--muted); } :root[data-soft]:not([data-theme=dark]) #gate button { background: hsl(var(--h) calc(var(--s) * .5) 22%); color: #fff; } :root[data-soft]:not([data-theme=dark]) #gate .gerr { color: #8f141f; }
+}
+@media screen and (max-width: 820px), screen and (max-height: 500px) and (pointer: coarse) { :root[data-soft] :is(.tablewrap, body > header, #todayTable th, #clientTable th) { background: none; } :root[data-soft] body > nav button[aria-selected="true"]::after { background: var(--fill); } :root[data-soft] body > nav button[aria-selected="true"]::before { background: var(--on); } }
+@media screen and (min-width: 821px) and (min-height: 501px), screen and (min-width: 821px) and (pointer: fine) {
+  :root[data-soft] body > nav { background: linear-gradient(170deg, hsl(var(--h) calc(var(--s) * .95) 84%), hsl(var(--h2) calc(var(--s) * .95) 86%)); } :root[data-soft][data-theme=dark] body > nav { background: linear-gradient(170deg, hsl(var(--h) calc(var(--s) * .5) 19%), hsl(var(--h2) calc(var(--s) * .5) 17%)); }
+  :root[data-soft] body > nav::before { color: var(--ink); } :root[data-soft] body > nav button, :root[data-soft] body > nav button:hover { color: var(--ink); } :root[data-soft] body > nav button:hover { background: rgba(255,255,255,.35); } :root[data-soft] body > nav button[aria-selected="true"] { background: rgba(255,255,255,.72); color: var(--ink); } :root[data-soft] body > nav .count:not(.hot):not(#cntOrders) { background: rgba(255,255,255,.6); color: var(--ink); }
+  :root[data-soft][data-theme=dark] body > nav button:hover { background: rgba(255,255,255,.08); } :root[data-soft][data-theme=dark] body > nav button[aria-selected="true"] { background: var(--fill); color: var(--on); } :root[data-soft][data-theme=dark] body > nav .count:not(.hot):not(#cntOrders) { background: rgba(255,255,255,.14); } :root[data-soft][data-theme=dark] body > nav button[aria-selected="true"] .count:not(.hot):not(#cntOrders) { background: rgba(0,0,0,.14); color: var(--on); }
+}
 </style>
 </head>
 <body>
@@ -840,6 +975,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
       <button class="btn filterbtn" id="filterBtn">Filters<span class="count" id="filterCount" style="display:none">0</span></button>
       <button class="btn countbtn" id="rsBtn" style="display:none" title="Compare the client list with the Order list">Order list check<span class="count" id="rsCount">0</span></button>
       <button class="btn countbtn" id="dupBtn" title="Look for double entries and details that need fixing">Duplicates<span class="count" id="dupCount">0</span></button>
+      <button class="btn countbtn" id="acBtn" title="Customers with only a suburb, and addresses Google Maps can't find">Addresses<span class="count" id="acCount">0</span></button>
       <button class="btn primary" id="addClient">+ Add client</button>
       <span class="showing" id="cShowing"></span>
     </div>
@@ -1063,6 +1199,12 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   <div class="hd">Check for duplicates<div class="sub" id="dupSub" style="font-weight:400"></div></div>
   <div class="bd" id="dupBody"></div>
   <div class="ft"><button class="btn" id="dupClose">Close</button><div class="spacer"></div><span class="sub">Edit or delete to fix · “Not a duplicate” hides a pair for good</span></div>
+</aside>
+
+<aside class="drawer wide" id="acDrawer" aria-label="Address check">
+  <div class="hd">Address check<div class="sub" id="acSub" style="font-weight:400"></div></div>
+  <div class="bd" id="acBody"><div id="acTop" style="margin-top:12px"></div><div class="tabs" id="acTabs" role="group" aria-label="Show" style="margin:12px 0"></div><div id="acList"></div></div>
+  <div class="ft"><button class="btn" id="acClose">Close</button><div class="spacer"></div><span class="sub">Nothing changes until you press Use or Save</span></div>
 </aside>
 
 <aside class="drawer" id="routeDrawer" aria-label="Order list spot">
@@ -1753,7 +1895,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     Object.keys(cSel).forEach(function (k) { if (!ck[k]) delete cSel[k]; });
     $('nextDelivery').textContent = S.nextDelivery;
     $('loaded').textContent = 'Updated ' + S.loadedAt;
-    renderHeader(); renderToday(); renderClients(); renderControls(); renderDupBadge();
+    renderHeader(); renderToday(); renderClients(); renderControls(); renderDupBadge(); renderAcBadge();
   }
 
   var phoneWarnHidden = '';
@@ -2534,6 +2676,170 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   function openDup() { renderDup(); $('scrim').classList.add('show'); $('dupDrawer').classList.add('show'); }
   function closeDup() { $('dupDrawer').classList.remove('show'); if (!$('drawer').classList.contains('show') && !$('weekDrawer').classList.contains('show')) $('scrim').classList.remove('show'); }
 
+  /* ---------- Address check: suggestions from Google Maps for customers with no street address. Nothing changes until someone presses Use. ---------- */
+  var ac = { state: null, res: {}, force: {}, view: 'fix', busy: false, stop: false, list: [], typing: '', src: null, items: [], err: '' };
+  var AC_STREET = /\d|\b(st|street|rd|road|ave|avenue|hwy|highway|pde|parade|ln|lane|dr|drive|pl|place|ct|court|cres|crescent|bvd|blvd|boulevard|tce|terrace|way|cct|circuit|arcade|cnr|corner)\b/i;
+  var AC_FIRST = ' adam alan alex alice amanda amy andrew angela anna anne anthony ashley barbara ben benjamin bill bob brian bruce carol catherine charles chris christine christopher colin craig daniel dave david deborah dennis diana donna edward elizabeth emily emma eric frank fred gary george grace graham greg hannah harry helen henry ian jack jacob james jane janet jason jean jenny jennifer jessica jim joan joe john jonathan joseph joshua judy julia julie justin karen kate keith kelly ken kevin laura lee leo linda lisa louis louise lucy luke margaret maria mark martin mary matthew melissa michael michelle mike nancy nathan neil nick nicholas nicole oliver pamela patricia patrick paul peter philip phillip rachel ray rebecca richard robert roger ron rosa rose ryan sam samuel sandra sarah scott sharon simon sophie stephen steve steven sue susan tim timothy thomas tina tom tony tracy vicki victor vincent wayne wendy william ';
+  function acStreet(a) { return AC_STREET.test(String(a || '')); }
+  function acPlace(a, s) { var A = normN(a), S1 = normN(s); return acStreet(a) || (A && S1 && A !== S1) ? A : A || S1; }   // same rule as shopPlace_ in the sheet
+  /* "Maria Nguyen" is a person, "Tony's Pizza" isn't: people are only looked up if you ask */
+  function acPerson(n) { var w = String(n || '').trim().split(/\s+/); return w.length >= 2 && w.length <= 3 && w.every(function (x) { return /^[A-Za-z][A-Za-z-]*$/.test(x); }) && AC_FIRST.indexOf(' ' + w[0].toLowerCase() + ' ') !== -1 && !/\b(cafe|kitchen|restaurant|bakery|thai|pizza|bar|grill|foods?|deli|meats?|butcher|fish|seafood|catering|market|grocery|noodles?|sushi|house|club|hotel|school|church|centre|group|co|and)\b/i.test(n); }
+  function acItems() {
+    var sig = [S.clients, S.routes && S.routes.rows];
+    if (ac.src && ac.src[0] === sig[0] && ac.src[1] === sig[1]) return ac.items;
+    var by = {}, shops = {}, out = [];
+    S.clients.forEach(function (c) {
+      var k = c.name.trim().toLowerCase(); if (!k) return;
+      var s = shops[k] = shops[k] || { name: c.name.trim(), id: c.id || '', phones: [], addrs: [], spots: 0 };
+      if (c.mobile) s.phones.push(c.mobile); if (!s.id) s.id = c.id || '';
+      (c.addresses || []).forEach(function (a) { s.addrs.push(a); });
+    });
+    var add = function (shop, name, id, a, su, phones, r) {
+      var k = (shop || 'n:' + normN(name)) + '|' + acPlace(a, su), it = by[k];
+      if (!it) { it = by[k] = { k: k, shop: shop, name: shop && shops[shop] ? shops[shop].name : name, id: id, address: a, suburb: su, area: !(acStreet(a)), phones: [], days: [], own: [] }; out.push(it); }
+      if (!it.suburb && su) it.suburb = su;
+      phones.forEach(function (p) { p = String(p).trim(); if (p && it.phones.indexOf(p) === -1) it.phones.push(p); });
+      if (r) { var d = r.day + ' ' + r.vehicle; if (it.days.indexOf(d) === -1) it.days.push(d); }
+    };
+    routeRows().forEach(function (r) {
+      var s = r.shop && shops[r.shop], full = s ? s.addrs.filter(function (a) { return acStreet(a.address); }) : [];
+      if (s) s.spots++;
+      if (!r.address && !r.suburb && acOnly(full)) return;                   // the driver app already shows the client's one address
+      add(s ? r.shop : '', r.name, r.id, r.address, r.suburb, (s ? s.phones : []).concat(String(r.phone || '').split(/[,\/;]+/)), r);
+    });
+    Object.keys(shops).forEach(function (k) {
+      var s = shops[k];
+      s.addrs.forEach(function (a) { add(k, s.name, s.id, a.address, a.suburb, s.phones); });
+      if (!s.addrs.length && !s.spots) add(k, s.name, s.id, '', '', s.phones);
+    });
+    out.forEach(function (it) {                                             // a street address this client already has, for their suburb-only spots
+      if (!it.area || !it.shop) return;
+      var want = normN(it.suburb || it.address), seen = {};
+      it.own = shops[it.shop].addrs.filter(function (a) { var p = normN(a.address); if (!acStreet(a.address) || seen[p] || (want && a.suburb && normN(a.suburb) !== want)) return false; seen[p] = 1; return true; });
+    });
+    out.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    ac.src = sig; ac.items = out; return out;
+  }
+  function acOnly(l) { var m = {}; l.forEach(function (a) { m[normN(a.address)] = 1; }); return Object.keys(m).length === 1; }
+  function acOld(it) { return (ac.state && ac.state.done[it.k]) || ['', '']; }
+  function acSkip(it) { return acPerson(it.name) && !ac.force[it.k]; }
+  function acTodo(area) { return acItems().filter(function (it) { return it.area === area && !acOld(it)[1] && !ac.res[it.k] && !(area && acSkip(it)) && (area || !acOld(it)[0]); }); }
+  function acIn(view) {
+    return acItems().filter(function (it) {
+      var o = acOld(it), r = ac.res[it.k] ? ac.res[it.k].result : o[0];
+      if (o[1]) return view === 'done';
+      if (it.area) return view === 'fix';
+      return r === 'differs' || r === 'bad' ? view === 'diff' : view === 'done' && !!r;
+    });
+  }
+  function renderAcBadge() {
+    var n = acItems().filter(function (it) { return it.area; }).length;
+    $('acCount').textContent = n; $('acCount').className = 'count' + (n ? ' hot' : '');
+    if ($('acDrawer').classList.contains('show') && !(document.activeElement && $('acBody').contains(document.activeElement) && document.activeElement.tagName === 'INPUT')) renderAc();
+  }
+  function acCard(it, i) {
+    var r = ac.res[it.k], o = acOld(it), now = [it.address, it.suburb].filter(Boolean).join(', '), q = [it.name, it.suburb || (it.area ? it.address : ''), 'NSW'].filter(Boolean).join(' ');
+    var phones = it.phones.map(function (p) { return esc(fmtMobile(p)); }).join(', ');
+    var lines = it.own.map(function (a, j) { return '<div class="accand"><div><b>' + esc([a.address, a.suburb].filter(Boolean).join(', ')) + '</b><div class="sub">Already saved for this customer</div></div><button type="button" class="btn small primary" data-ac="own" data-i="' + i + '" data-j="' + j + '">Use</button></div>'; });
+    if (r && !o[1]) lines = lines.concat(r.cands.map(function (c, j) {
+      var why = c.near ? 'Closest address Google knows' : c.good ? '✓ found by name, in the same suburb' : 'Possible match, open Google Maps to be sure';
+      return '<div class="accand' + (c.good ? ' sure' : '') + '"><div><b>' + esc(c.text) + '</b><div class="sub">' + why + ' · Google Maps</div></div><button type="button" class="btn small' + (c.good ? ' primary' : '') + '" data-ac="use" data-i="' + i + '" data-j="' + j + '">Use</button></div>';
+    }));
+    var res = r ? r.result : o[0];
+    var note = o[1] ? { Used: 'Address updated', Typed: 'Address typed in', Kept: 'You kept yours' }[o[1]] || '' : res === 'bad' ? 'Google Maps can\'t find this street address, so directions may go wrong' : res === 'differs' ? 'Google Maps shows this business at a different address'
+      : it.area && res === 'none' ? 'Not found by name. Open Google Maps, copy the address and paste it in.' : it.area && acSkip(it) ? 'Looks like a person\'s name, so it isn\'t looked up' : it.area && res && !r ? 'Google Maps had a suggestion. Press Look it up to see it again.' : '';
+    var typing = ac.typing === it.k, btn = function (a, t) { return '<button type="button" class="btn small" data-ac="' + a + '" data-i="' + i + '">' + t + '</button>'; };
+    return '<div class="accard"><div class="achd"><b>' + esc(it.name) + '</b>' + (it.id ? ' <span class="sub">#' + esc(it.id) + '</span>' : '') + (it.days.length ? ' <span class="sub">' + esc(it.days.join(', ')) + '</span>' : '') + '</div>' +
+      '<div class="sub">Now: ' + (now ? esc(now) : '<b>no address</b>') + (phones ? ' · ' + phones : '') + '</div>' + lines.join('') + (note ? '<div class="sub acnote">' + esc(note) + '</div>' : '') +
+      (typing ? '<div class="actype"><input class="t" data-acin="a" placeholder="12 Smith St, or paste the whole address" autocomplete="off" value="' + esc(it.area ? '' : it.address) + '"><input class="t" data-acin="s" placeholder="Suburb" autocomplete="off" value="' + esc(it.suburb || (it.area ? it.address : '')) + '">' + btn('save', 'Save') + '</div>' : '') +
+      '<div class="acacts">' + (o[1] === 'Kept' ? btn('unkeep', 'Look at it again') : o[1] ? '' : (typing ? '' : btn('type', 'Type it in')) +
+        '<a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + '">Google Maps ↗</a>' +
+        (ac.state && !r ? btn('look', acSkip(it) ? 'Look it up anyway' : 'Look it up') : '') + (!it.area && res === 'match' ? '' : btn('keep', 'Keep ours'))) + '</div></div>';
+  }
+  function renderAc() {
+    var tabs = [['fix', 'No street address'], ['diff', 'To check'], ['done', 'Done']], counts = {}, st = ac.state;
+    tabs.forEach(function (t) { counts[t[0]] = acIn(t[0]); });
+    $('acSub').textContent = acItems().length + ' addresses · ' + acItems().filter(function (it) { return it.area; }).length + ' with no street address';
+    $('acTabs').innerHTML = tabs.map(function (t) { return '<button type="button" data-acv="' + t[0] + '" aria-pressed="' + (ac.view === t[0]) + '">' + t[1] + ' <span class="count">' + counts[t[0]].length + '</span></button>'; }).join('');
+    var a = acTodo(true), b = acTodo(false);
+    $('acTop').innerHTML = !st ? '<div class="sub">Loading…</div>' : '<div class="acbar">' + (ac.busy ? '<b>Checking… ' + ac.at + ' of ' + ac.of + '</b><button type="button" class="btn small" data-ac="stop">Stop</button>'
+        : (a.length ? '<button type="button" class="btn primary" data-ac="runarea">Look up ' + a.length + ' with no street address</button>' : '') + (b.length ? '<button type="button" class="btn" data-ac="runfull">Check the other ' + b.length + '</button>' : '') + (!a.length && !b.length ? '<span class="sub">Every business has been checked ✓</span>' : '')) + '</div>';
+    if (ac.err) $('acTop').insertAdjacentHTML('beforeend', '<div class="acerr">' + esc(ac.err) + '</div>');
+    var rank = function (it) { var c = ac.res[it.k] && ac.res[it.k].cands; return c && c[0] && c[0].good ? 0 : it.own.length || (c && c.length) ? 1 : ac.res[it.k] ? 3 : acSkip(it) ? 4 : 2; };
+    ac.list = ac.view === 'fix' ? counts.fix.slice().sort(function (x, y) { return rank(x) - rank(y) || y.days.length - x.days.length || x.name.localeCompare(y.name); }) : counts[ac.view];
+    $('acList').innerHTML = ac.list.map(acCard).join('') || '<div class="empty">' + ({ fix: 'Every customer has a street address ✓', diff: 'Nothing to check so far', done: 'Nothing checked yet' })[ac.view] + '</div>';
+  }
+  function openAc() {
+    $('scrim').classList.add('show'); $('acDrawer').classList.add('show'); renderAc();
+    callQuiet('uiShopState').then(function (s) { ac.state = s; renderAc(); }, function (e) { ac.err = errText(e); renderAc(); });
+  }
+  function closeAc() { ac.stop = true; ac.typing = ''; $('acDrawer').classList.remove('show'); if (!document.querySelector('.drawer.show')) $('scrim').classList.remove('show'); }
+  function acAsk(it) { return { k: it.k, name: it.name, address: it.address, suburb: it.suburb, person: acSkip(it) }; }
+  function acRun(list) {          // 6 at a time; stops when the screen is closed and carries on from there next time
+    if (ac.busy || !list.length) return;
+    ac.busy = true; ac.stop = false; ac.err = ''; ac.at = 0; ac.of = list.length; renderAc();
+    var end = function (e) { ac.busy = false; if (e) ac.err = errText(e); renderAc(); };
+    (function next() {
+      var part = list.slice(ac.at, ac.at + 6); if (!part.length || ac.stop) return end();
+      callQuiet('uiShopLook', part.map(acAsk)).then(function (r) {
+        Object.keys(r.out).forEach(function (k) { ac.res[k] = r.out[k]; ac.state.done[k] = [r.out[k].result, '']; });
+        var got = part.filter(function (it) { return r.out[it.k]; }).length; ac.at += got; renderAcBadge();
+        if (r.error) return end(new Error(r.error)); if (!got) return end(new Error('Google Maps is slow right now. Press the button again in a minute.')); next();
+      }, end);
+    })();
+  }
+  function acUse(jobs) {          // jobs: [{ it, to, typed }]
+    ac.err = ''; ac.typing = '';
+    var groups = [], undos = [], n = 0;
+    for (var i = 0; i < jobs.length; i += 10) groups.push(jobs.slice(i, i + 10));
+    jobs.forEach(function (j) { j.was = ac.state.done[j.it.k]; ac.state.done[j.it.k] = ['', j.typed ? 'Typed' : 'Used']; }); renderAc();
+    return groups.reduce(function (p, g) {
+      return p.then(function () {
+        return callRetry('uiShopUse', [g.map(function (j) { return { k: j.it.k, shop: j.it.shop, name: j.it.name, address: j.it.address, suburb: j.it.suburb, to: j.to, typed: !!j.typed }; })], 0).then(function (s) {
+          var r = s.result; undos.push([r.undo, g]); g.forEach(function (j) { if (r.used[j.it.k]) { n++; j.ok = true; j.to = r.used[j.it.k]; } });
+        });
+      });
+    }, Promise.resolve()).catch(function (e) { ac.err = errText(e); }).then(function () {
+      jobs.forEach(function (j) { if (!j.ok) ac.state.done[j.it.k] = j.was || ['', '']; });
+      renderAc(); localGen++; refreshSoon(); if (!n) return;
+      var one = jobs.filter(function (j) { return j.ok; })[0];
+      toast(n === 1 ? one.it.name + ': ' + [one.to.address, one.to.suburb].filter(Boolean).join(', ') : n + ' addresses updated', false, 'Undo', function () {
+        undos.reduce(function (p, u) { return p.then(function () { return callRetry('uiShopUndo', [u[0], u[1].map(function (j) { return { k: j.it.k, name: j.it.name }; })], 0); }); }, Promise.resolve())
+          .then(function () { jobs.forEach(function (j) { ac.state.done[j.it.k] = j.was && !j.was[1] ? j.was : ['', '']; }); renderAc(); localGen++; refreshSoon(); toast('Put back'); }, function (e) { toast(errText(e), true); });
+      });
+    });
+  }
+  $('acDrawer').addEventListener('click', function (e) {
+    var v = e.target.closest('[data-acv]'), b = e.target.closest('[data-ac]');
+    if (v) { ac.view = v.dataset.acv; ac.typing = ''; $('acBody').scrollTop = 0; return renderAc(); }
+    if (!b) return;
+    var a = b.dataset.ac, it = ac.list[b.dataset.i], j = b.dataset.j;
+    if (a === 'runarea') acRun(acTodo(true)); else if (a === 'runfull') acRun(acTodo(false)); else if (a === 'stop') { ac.stop = true; b.disabled = true; }
+    else if (!it) return;
+    else if (a === 'use') acUse([{ it: it, to: { address: ac.res[it.k].cands[j].address, suburb: ac.res[it.k].cands[j].suburb } }]);
+    else if (a === 'own') acUse([{ it: it, to: { address: it.own[j].address, suburb: it.own[j].suburb } }]);
+    else if (a === 'look') { ac.force[it.k] = 1; acRun([it]); }
+    else if (a === 'type') { ac.typing = it.k; renderAc(); var f = $('acList').querySelector('[data-acin=a]'); if (f) f.focus(); }
+    else if (a === 'save') acSaveTyped(it);
+    else if (a === 'keep' || a === 'unkeep') { var on = a === 'keep', old = acOld(it); ac.state.done[it.k] = [old[0], on ? 'Kept' : '']; renderAc(); callRetry('uiShopKeep', [it.k, it.name, on], 0).catch(function (x) { ac.state.done[it.k] = old; ac.err = errText(x); renderAc(); }); }
+  });
+  function acSaveTyped(it) {
+    var v = $('acList').querySelector('[data-acin=a]').value.trim(), s = $('acList').querySelector('[data-acin=s]').value.trim();
+    if (!acStreet(v)) return toast('Type the street address, for example 12 Smith St', true);
+    acUse([{ it: it, typed: true, to: { address: v, suburb: s } }]);
+  }
+  /* "Shop 3/88 John St, Cabramatta NSW 2166, Australia" pasted in: street in the first box, suburb in the second */
+  function acSplit(v) {
+    var m = String(v).replace(/\s+/g, ' ').trim().replace(/,?\s*Australia$/i, '').match(/^(.*\S)\s*,\s*([A-Za-z][A-Za-z' .-]*?),?\s+(?:NSW|New South Wales|ACT|VIC|QLD)\b(?:\s*\d{4})?$/i);
+    return m && acStreet(m[1]) ? [m[1], m[2].trim()] : null;
+  }
+  $('acDrawer').addEventListener('input', function (e) {
+    var p = e.target.dataset.acin === 'a' && acSplit(e.target.value); if (!p) return;
+    e.target.value = p[0]; $('acList').querySelector('[data-acin=s]').value = p[1];
+  });
+  $('acDrawer').addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.dataset.acin) { var c = ac.list.filter(function (x) { return x.k === ac.typing; })[0]; if (c) acSaveTyped(c); } });
+  $('acBtn').onclick = openAc; $('acClose').onclick = closeAc;
+
   /* ---------- Order list ---------- */
   var DAYORDER = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   var ROUTE_CACHE = { src: null, rows: [] };
@@ -2753,11 +3059,16 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
       for (var i = 1; i < ks.length; i++) union(ks[0], ks[i]);
     });
     dayRows.forEach(function (r) { if (r.oo) return; var g = find(keyOf(r)); (groups[g] = groups[g] || []).push(r); });
+    // the same customer at two different addresses (two shops) isn't a duplicate; the same address twice,
+    // or a spot with no address (can't tell it's another shop), still is
+    var addrK = function (r) { return normN(r.address); };
+    var clash = function (a, b) { return !addrK(a) || !addrK(b) || addrK(a) === addrK(b); };
     var byRef = {}, n = 0;
     Object.keys(groups).forEach(function (g) {
       var list = groups[g]; if (list.length < 2) return;
-      n++;
-      list.forEach(function (r) { byRef[r.ref] = list.filter(function (x) { return x !== r; }); });
+      var any = false;
+      list.forEach(function (r) { var d = list.filter(function (x) { return x !== r && clash(r, x); }); if (d.length) { byRef[r.ref] = d; any = true; } });
+      if (any) n++;
     });
     return { byRef: byRef, count: n };
   }
@@ -4166,7 +4477,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     }
     if (b.dataset.notdup) {
       var a = clientByKey(b.dataset.notdup), c2 = clientByKey(b.dataset.notdup2);
-      quick(function () { S.notDuplicates = (S.notDuplicates || []).concat([DUP.pairKey(a, c2)]); dupCache.sig = null; renderDupBadge(); },
+      quick(function () { S.notDuplicates = (S.notDuplicates || []).concat([DUP.pairKey(a, c2)]); dupCache.sig = null; renderDupBadge(); renderAcBadge(); },
         'uiDismissPair', { name: a.name, mobile: a.mobile }, { name: c2.name, mobile: c2.mobile });
     }
   });
@@ -4312,6 +4623,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     else if ($('routeDrawer').classList.contains('show')) closeRoute();
     else if ($('rsDrawer').classList.contains('show')) closeRsCheck();
     else if ($('xDrawer').classList.contains('show')) closeExtra();
+    else if ($('acDrawer').classList.contains('show')) closeAc();
     else if ($('rcDrawer').classList.contains('show')) closeCheck();
     else closeDup();
   };
@@ -4381,6 +4693,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
       else if ($('routeDrawer').classList.contains('show')) closeRoute();
       else if ($('rsDrawer').classList.contains('show')) closeRsCheck();
     else if ($('xDrawer').classList.contains('show')) closeExtra();
+    else if ($('acDrawer').classList.contains('show')) closeAc();
     else if ($('rcDrawer').classList.contains('show')) closeCheck();
       $('daysPop').classList.remove('show'); $('filterPop').classList.remove('show'); $('pausePop').classList.remove('show'); $('oMenu').classList.remove('show'); $('oNote').classList.remove('show');
     }
@@ -4523,7 +4836,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   function canRefresh() {
     return $('autoRef').checked && !document.hidden && busyCount === 0 && pendingQuick === 0 && !markTimer && !flagTimer &&
       !$('drawer').classList.contains('show') && !$('weekDrawer').classList.contains('show') && !$('daysPop').classList.contains('show') &&
-      !$('routeDrawer').classList.contains('show') && !$('xDrawer').classList.contains('show') && !$('rcDrawer').classList.contains('show') && !$('oMenu').classList.contains('show') && !$('pausePop').classList.contains('show') && !$('oNote').classList.contains('show');
+      !$('routeDrawer').classList.contains('show') && !$('xDrawer').classList.contains('show') && !$('rcDrawer').classList.contains('show') && !$('acDrawer').classList.contains('show') && !$('oMenu').classList.contains('show') && !$('pausePop').classList.contains('show') && !$('oNote').classList.contains('show');
   }
   /* Only what changed since the last load (often nothing but the clock); everything every 10 minutes */
   var LIVE_KEYS = ['partial', 'versions', 'loadedAt', 'phone', 'queued'];
@@ -4599,7 +4912,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   }
 
   /* ---------- requests to the sheet ---------- */
-  var READS = { uiGetStateIf: 1, uiGetClientWeek: 1, uiAfterOpen: 1, uiMapPoints: 1, uiRunTimes: 1, unread: 1, ping: 1, login: 1, plUiList: 1, plUiThread: 1, plUiClients: 1 };
+  var READS = { uiGetStateIf: 1, uiGetClientWeek: 1, uiAfterOpen: 1, uiShopState: 1, uiMapPoints: 1, uiRunTimes: 1, unread: 1, ping: 1, login: 1, plUiList: 1, plUiThread: 1, plUiClients: 1 };
   /* Wording matters: the panel repeats a request by itself when an error says busy / lock / timed out / try again.
      A request that may have reached the sheet must not be repeated by itself, or a text could go out twice. */
   function post(o) {
@@ -4716,12 +5029,12 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
       return g;
     }
     var h = wrap('shTexts', 'Texts', D.querySelector('header .autobox'), $('phoneOk'));
-    h.insertAdjacentHTML('beforeend', '<div class="lookrow"><span>Look</span>' + window.__look.html + '</div><div class="sub signrow" id="shFor"></div><div class="signrow"><span>Signed in as <b></b></span><button class="btn" type="button">Sign out</button></div>');
+    h.insertAdjacentHTML('beforeend', '<div class="lookrow"><span>Look</span>' + window.__look.html + '</div>' + window.__look.hues + '<div class="sub signrow" id="shFor"></div><div class="signrow"><span>Signed in as <b></b></span><button class="btn" type="button">Sign out</button></div>');
     h.querySelector('.signrow b').textContent = store('webName') || ''; h.querySelector('.signrow .btn').onclick = function () { $('signOut').click(); };
-    $('whoLook').innerHTML = window.__look.html;
-    D.querySelector('.ctlpane[data-pane=sending]').insertAdjacentHTML('afterbegin', '<div class="card" id="lookCard"><div class="lookrow"><div><h3>Light or dark</h3><p class="help">Only on this device. Auto follows its own setting.</p></div>' + window.__look.html + '</div></div>');
+    $('whoLook').innerHTML = window.__look.html + window.__look.hues;
+    D.querySelector('.ctlpane[data-pane=sending]').insertAdjacentHTML('afterbegin', '<div class="card" id="lookCard"><div class="lookrow"><div><h3>Look</h3><p class="help">Only on this device. Auto follows its own light or dark setting.</p></div>' + window.__look.html + '</div>' + window.__look.hues + '</div>');
     window.__look.show();
-    wrap('shToday', 'Today: show', $('tContact'), $('tDate')); wrap('shClients', 'Clients', $('filterBtn'), $('dupBtn')); wrap('shOrders', 'Order list', $('oWeek').closest('label.row'), $('oPrint'));
+    wrap('shToday', 'Today: show', $('tContact'), $('tDate')); wrap('shClients', 'Clients', $('filterBtn'), $('acBtn')); wrap('shOrders', 'Order list', $('oWeek').closest('label.row'), $('oPrint'));
     D.querySelector('header').insertAdjacentHTML('beforeend', '<div id="pgTitle"></div><div id="hdBtns"><button type="button" id="textsBtn"><span></span></button>' +
       '<button type="button" id="findBtn" aria-label="Search" aria-pressed="false">' + ICON('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>') + '</button>' +
       '<button type="button" id="moreBtn" aria-label="Filters and more">' + ICON('<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>') + '<i class="dot" hidden></i></button></div>');
@@ -4762,7 +5075,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
       if (k && k !== lastDay && $('oDays').clientWidth) { lastDay = k; $('oDays').scrollLeft = day.offsetLeft - $('oDays').offsetLeft - ($('oDays').clientWidth - day.offsetWidth) / 2; }
     }
     $('nowBar').classList.toggle('show', on.length > 0); $('nowBar').firstChild.textContent = on.join(' · ');
-    var look = t === 'orders' ? ['oMissBtn', 'oGapBtn', 'oDupBtn'] : t === 'clients' ? ['rsBtn', 'dupBtn'] : [];
+    var look = t === 'orders' ? ['oMissBtn', 'oGapBtn', 'oDupBtn'] : t === 'clients' ? ['rsBtn', 'dupBtn', 'acBtn'] : [];
     $('moreBtn').lastChild.hidden = !look.some(function (id) { return shown($(id)) && parseInt($(id).querySelector('.count').textContent, 10) > 0; });
   }
 
@@ -4847,7 +5160,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   /* The phone's Back button closes what's open, then goes to Today, and only then leaves the app */
   window.addEventListener('popstate', function (e) {
     if (!running || (e.state && e.state.app)) return;
-    var stay = true, shown = ['fCancel:drawer', 'rtCancel:routeDrawer', 'wkCancel:weekDrawer', 'dupClose:dupDrawer', 'rsClose:rsDrawer', 'xCancel:xDrawer', 'rcClose:rcDrawer'].filter(function (x) { return $(x.split(':')[1]).classList.contains('show'); })[0];
+    var stay = true, shown = ['fCancel:drawer', 'rtCancel:routeDrawer', 'wkCancel:weekDrawer', 'dupClose:dupDrawer', 'rsClose:rsDrawer', 'xCancel:xDrawer', 'rcClose:rcDrawer', 'acClose:acDrawer'].filter(function (x) { return $(x.split(':')[1]).classList.contains('show'); })[0];
     var pop = D.querySelector('.pop.show, .msgpop.show');
     if (D.querySelector('.sheet.show')) closeSheets();
     else if (pop) { if (pop.id === 'dayPick') D.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); pop.classList.remove('show'); }
