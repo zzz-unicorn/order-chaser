@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Order Chaser</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-sTLZrSeR99vJrywiegCLdb7/i09DSQYsTu9ZQyTg/7g=' 'sha256-rGgMv1xwN25pRjzJOkDrdr/ZkT79MDOGQLqRFnWl300='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d2f29">
@@ -321,6 +321,16 @@
   .wsr.oo { background: #fbe7a1; box-shadow: inset 4px 0 0 #d4a000; }
   .orow.flash { outline: 2px solid #2e9d63; outline-offset: -2px; }
   .ptag { display: inline-block; font-size: 11px; font-weight: 700; color: #fff; background: #c62828; border-radius: 4px; padding: 0 6px; white-space: nowrap; }
+  .xtag { color: #0b5563; background: #d5f0f5; } .xlink { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
+  .xdays { display: flex; flex-wrap: wrap; gap: 6px; } .xdays button { min-width: 52px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+  .xdays small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); } .xdays button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); } .xdays button[aria-pressed="true"] small { color: inherit; }
+  .xfit { display: grid; grid-template-columns: 72px 1fr auto; gap: 10px; align-items: center; width: 100%; text-align: left; margin: 0 0 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+  .xfit[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); } .xfit small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+  .xfit .xv, .xfit .xc { font-weight: 700; } .xfit .xc { text-align: right; white-space: nowrap; } .xoth button { font: inherit; font-size: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--accent); padding: 1px 8px; cursor: pointer; }
+  #xHave .note { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .rcs { display: flex; flex-wrap: wrap; gap: 10px; } .rcc { flex: 1; min-width: 150px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; } .rcc b { display: block; font-size: 20px; } .rcc span, .rcc small { color: var(--muted); font-size: 12px; }
+  .rct { display: flex; gap: 12px; justify-content: space-between; align-items: center; border-top: 1px solid var(--line-soft); padding: 8px 0; font-size: 13px; } .rct > b { white-space: nowrap; color: var(--accent); }
+  .rco { margin: 0; padding-left: 28px; font-size: 13px; line-height: 1.7; } .rco .mv { background: var(--accent-soft); }
   .ovan .vh .pc { font-size: 12px; color: #4b3596; font-weight: 600; }
   .ovan .vh .wc { font-size: 12px; color: #2b5fc7; font-weight: 600; white-space: nowrap; }
   .misstag { display: inline-block; font-size: 11px; font-weight: 700; color: #fff; background: #d9480f; border: 0; border-radius: 4px; padding: 1px 6px; margin-top: 2px; cursor: pointer; }
@@ -508,7 +518,7 @@ body:has(#tab-messages.active) .toast { bottom: 100px; }   /* clear of the box w
   input, select, textarea { font-size: 16px !important; }   /* smaller text makes iPhones zoom in on every tap */
   /* top bar: one line. Everything that isn't needed all the time is in a sheet that comes up from the bottom */
   header { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 0 8px; padding: calc(4px + env(safe-area-inset-top)) 8px 4px 14px; }
-  header > .brand, header > .spacer, header > #popOut, header > #whoBtn, header > #findAll, .phoneok, #findKeys { display: none !important; }
+  header > .brand, header > .spacer, header > #whoBtn, header > #findAll, .phoneok, #findKeys { display: none !important; }
   .todo { padding: 6px 10px 2px; } .todo > span { display: none; } .todo .tofind { display: block; } .todo button { padding: 8px 13px; }
   #findPop.show { top: calc(8px + env(safe-area-inset-top)) !important; bottom: auto !important; transform: none; animation: none; }
   #pgTitle { display: block; grid-column: 1; grid-row: 1; font-size: 17px; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -708,7 +718,6 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   <button class="btn small sendnow" id="sendNow" title="Start the phone now: sends anything due and anything queued, without waiting for the next check-in">⚡ Send now</button>
   <span class="qbadge" id="qBadge" style="display:none"><span id="qText"></span> <button class="linkish" id="qCancel" title="Cancel the queued texts">Cancel</button></span>
   <span class="phoneok" id="phoneOk" style="display:none"></span>
-  <a class="linkish" id="popOut" target="_blank" style="display:none;text-decoration:none" title="Open the panel in its own browser tab, so it can't be closed by accident">Open in a tab ↗</a>
   <button class="linkish" id="refresh" title="Refresh now"><span id="loaded">Loading…</span> ↻</button>
   <button class="btn small" id="whoBtn" aria-label="Signed in as"></button>
 </header>
@@ -800,6 +809,8 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
       <button class="btn countbtn" id="oDupBtn" aria-pressed="false" title="Customers listed more than once on this day">Duplicates<span class="count" id="oDupCount">0</span></button>
       <div class="spacer"></div>
       <span class="sub" id="oShowing"></span>
+      <button class="btn" id="oCheck" title="Is there a shorter way round? Advice only, nothing on the list changes">Route check</button>
+      <button class="btn" id="oExtra" title="A delivery on a day that isn't their usual one: shows where it fits best">+ Extra delivery</button>
       <button class="btn" id="oAddRun" title="Add another vehicle on a day">+ Add run</button>
       <button class="btn" id="oAdd">+ Add customer</button>
       <button class="btn primary" id="oPrint">Print</button>
@@ -1018,6 +1029,47 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   <div class="ft"><button class="btn primary" id="rtSave">Save</button><button class="btn" id="rtCancel">Cancel</button><div class="spacer"></div><button class="btn" id="rtDelete" style="display:none">Remove</button></div>
 </aside>
 
+<aside class="drawer" id="xDrawer" aria-label="Extra delivery">
+  <div class="hd"><span id="xTitle">Extra delivery</span><div class="sub" id="xSub" style="font-weight:400"></div></div>
+  <div class="bd">
+    <label class="f" for="xName">Customer</label>
+    <input class="t" id="xName" list="xClients" autocomplete="off" placeholder="Start typing a name">
+    <datalist id="xClients"></datalist>
+    <div id="xAddrPick" class="addrpick" style="display:none"></div>
+    <div class="row" style="gap:12px;align-items:flex-start;margin:0">
+      <div style="flex:2"><label class="f" for="xAddr">Address</label><input class="t" id="xAddr" autocomplete="off"></div>
+      <div style="flex:1"><label class="f" for="xSuburb">Suburb</label><input class="t" id="xSuburb" autocomplete="off"></div>
+    </div>
+    <label class="f">Day</label>
+    <div class="xdays" id="xDays" role="group" aria-label="Day"></div>
+    <div id="xHave"></div>
+    <label class="f">Best places <span>extra driving</span></label>
+    <div id="xFits"></div>
+    <div class="sub" id="xDepotHint" style="margin-top:4px">Better answers for first and last stops: <button type="button" class="xlink" id="xDepotBtn">add where the runs start</button></div>
+    <div class="row" style="gap:12px;align-items:flex-start;margin:0">
+      <div style="flex:1"><label class="f" for="xVeh">Run</label><select class="t" id="xVeh" style="width:100%"></select></div>
+      <div style="flex:1"><label class="f" for="xSeq">SEQ <span>delivery number</span></label><input class="t" id="xSeq" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <div class="sub" id="xSeqHint"></div>
+    <label class="f" for="xNotes">Note for the driver <span>optional</span></label>
+    <textarea class="t" id="xNotes" maxlength="500" style="min-height:52px"></textarea>
+    <div style="margin-top:10px"><button type="button" class="xlink" id="xWeekly">Make it every week instead…</button></div>
+    <div class="err" id="xErr"></div>
+  </div>
+  <div class="ft"><button class="btn primary" id="xSave">Add</button><button class="btn" id="xCancel">Cancel</button><div class="spacer"></div><button class="btn" id="xBack" style="display:none">Put back</button><button class="btn" id="xRemove" style="display:none">Remove</button></div>
+</aside>
+
+<aside class="drawer wide" id="rcDrawer" aria-label="Route check">
+  <div class="hd">Route check<div class="sub" id="rcSub" style="font-weight:400"></div></div>
+  <div class="bd">
+    <div class="tabs" id="rcVans" role="group" aria-label="Run" style="margin:12px 0"></div>
+    <div id="rcBody"></div>
+    <label class="f" for="rcDepot">Where the runs start and finish</label>
+    <div class="row" style="margin:0;gap:8px"><input class="t" id="rcDepot" style="flex:1" autocomplete="off" placeholder="Street address, suburb"><button type="button" class="btn" id="rcDepotSave">Save</button></div>
+  </div>
+  <div class="ft"><button class="btn" id="rcClose">Close</button></div>
+</aside>
+
 <aside class="drawer wide" id="rsDrawer" aria-label="Order list check">
   <div class="hd">Order list check<div class="sub" id="rsSub" style="font-weight:400"></div></div>
   <div class="bd" id="rsBody"></div>
@@ -1075,7 +1127,8 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   <div class="omsec">More</div>
   <button data-om="note" id="omNote"></button>
   <button data-om="ahead" id="omAhead"><span class="ic">📅</span><span class="lb">Book ahead</span><span class="hint">holiday / future order</span></button>
-  <button data-om="edit"><span class="ic">✎</span><span class="lb">Edit / move</span></button>
+  <button data-om="move"><span class="ic">⇄</span><span class="lb">Move this delivery…</span><span class="hint">just this once</span></button>
+  <button data-om="edit"><span class="ic">✎</span><span class="lb">Edit / move every week</span></button>
   <button data-om="client" id="omClient"></button>
   <hr>
   <button data-om="remove" id="omRemove" class="danger"></button>
@@ -1646,7 +1699,6 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     if (!blockTimer) blockTimer = setInterval(renderBlock, 1000);
   }
   function renderHeader() {
-    if (!window.__IN_TAB && S.panelUrl) { $('popOut').href = S.panelUrl; $('popOut').style.display = ''; }
     var on = S.settings.autoSending;
     $('hdrAuto').checked = on; $('hdrAutoTxt').textContent = on ? 'ON' : 'OFF';
     $('ctlAuto').checked = on;
@@ -2514,7 +2566,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
       }).join('') : '<div class="orow"><span></span><span class="sub">Nothing booked beyond the dates shown.</span></div>') + '</div>';
     $('oShowing').textContent = later.length + ' booked ahead';
   }
-  function needsClient(r) { return !r.shop && !r.oo && !noText(r); }
+  function needsClient(r) { return !r.x && !r.shop && !r.oo && !noText(r); }
   /* A normal-order or WT customer who IS a client but won't get the order text for this delivery day
      (same rules as the morning list build: schedule, delivery days, mobile). Paused / away is fine. */
   function clientDays(c) {
@@ -2534,7 +2586,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   }
   var SHOP_CACHE = { src: null, m: {} };
   function textGap(r, date) {
-    if (!r.shop || r.oo || noText(r)) return null;
+    if (r.x || !r.shop || r.oo || noText(r)) return null;
     if (SHOP_CACHE.src !== S.clients) { var m = {}; S.clients.forEach(function (c) { var k = c.name.trim().toLowerCase(); (m[k] = m[k] || []).push(c); }); SHOP_CACHE = { src: S.clients, m: m }; }
     var cs = SHOP_CACHE.m[r.shop] || [];
     if (!cs.length) return null;
@@ -2573,12 +2625,13 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     $('fMobile').value = (String(r.phone || '').split(/[\s,;]+/).filter(function (p) { return /^(\+?61|0)4\d{8}$/.test(p.replace(/\s/g, '')); })[0] || String(r.phone || '').split(/[\s,;]+/)[0] || '');
   }
   function multiRun(r) {
-    if (!r.shop) return false;
+    if (!r.shop || r.x) return false;
     var rows = routeRows();
     if (MR.src !== rows) { var m = {}; rows.forEach(function (x) { if (x.shop) m[x.day + '|' + x.shop] = (m[x.day + '|' + x.shop] || 0) + 1; }); MR = { src: rows, m: m }; }
     return (MR.m[r.day + '|' + r.shop] || 0) > 1;
   }
   function effMark(r, date, tm, mm) {
+    if (r.x) return { m: r.off ? 'NO' : 'P', t: null };
     var t = r.shop ? tm[date + '|' + r.shop] : null, mk = mm[markKey(date, r.vehicle, r.name)] || '';
     if (!mk && r.shop && !r.w && !r.m && (!t || t.status === 'Waiting') && !multiRun(r)) {   // booked ahead wins over away / still waiting
       var bk0 = aheadFor(r.shop, date); if (bk0) return { m: bk0 === 'Ordered' ? 'P' : 'NO', t: t, ahead: true };
@@ -2657,7 +2710,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     return PAUSE_CACHE.m;
   }
   function pausedOn(r, date) {
-    var p = r.shop && pauseMap()[r.shop]; if (!p) return '';
+    var p = r.shop && !r.x && pauseMap()[r.shop]; if (!p) return '';
     if (p.always) return 'Paused';
     var d = dmy(date); if (!d) return '';
     var hit = p.list.filter(function (x) { return d <= x.until && (!x.from || d >= x.from); })[0]; if (!hit) return '';
@@ -2675,7 +2728,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     var total = 0, summary = [], tm = todayStatusMap(), mm = marksMap();
     var html = ds.map(function (d) {
       var vans = vehicles.filter(function (v) { return !ui.oVeh || ui.oVeh === v; }).map(function (v) {
-        var run = rows.filter(function (r) { return r.day === d.day && r.vehicle === v; });
+        var run = dayList(d.day, d.date).filter(function (r) { return r.vehicle === v; });
         var hits = run.filter(function (r) { return oMatch(r, q, d.date) && !(ui.oHideOO && r.oo); });
         if (!hits.length) return '';
         total += hits.length; summary.push(d.day + ' ' + v + ' (' + hits.length + ')');
@@ -2688,7 +2741,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
             (!e.m && e.t && e.t.status === 'Replied - check' ? '<span class="sub" style="color:var(--wait)">replied</span>' : '') + '</span>';
           return '<div class="wsr' + cls + '" data-ojump="' + esc(d.date + '|' + v + '|' + r.ref) + '" title="Click the name to open ' + esc(d.day) + ' ' + esc(v) + ' at this customer">' +
             '<button class="tick" data-wtick="' + esc(d.date + '|' + r.ref) + '" title="Change for ' + esc(d.day) + ' ' + esc(d.date.slice(0, 5)) + '">' + (done ? '✓' : '') + '</button>' +
-            '<span class="sq">' + esc(r.seq || '–') + '</span><span class="nm"><b>' + esc(r.name) + '</b>' + (r.oo ? ' <span class="tag" style="margin:0">order only</span>' : '') +
+            '<span class="sq">' + esc(r.seq || '–') + '</span><span class="nm"><b>' + esc(r.name) + '</b>' + (r.oo ? ' <span class="tag" style="margin:0">order only</span>' : '') + (r.x ? '<span class="tag xtag" style="margin:0">' + (r.from ? 'moved from ' + esc(dayName(r.from.slice(0, 10)) + ' ' + r.from.slice(0, 5)) : 'extra') + '</span>' : '') +
             '<span class="oline">' + (r.id ? '#' + esc(r.id) + ' · ' : '') + esc(addrLine(r)) + (r.suburb ? (addrLine(r) ? ', ' : '') + '<b>' + esc(r.suburb) + '</b>' : '') + '</span>' +
             '<span class="nbr">before: ' + nb(prev) + ' · after: ' + nb(next) + '</span></span>' + stat + '</div>';
         }).join('');
@@ -2714,17 +2767,17 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     var tm = todayStatusMap(), mm = marksMap();
     $('oDays').innerHTML = ds.map(function (d, i) {
       var sep = i && ds[i - 1].wk !== d.wk ? '<span class="wk">next week</span>' : '';
-      var n = rows.filter(function (r) { return r.day === d.day; });
+      var n = dayList(d.day, d.date);
       var done = n.filter(function (r) { var e = effMark(r, d.date, tm, mm).m; return e === 'P' || e === 'W' || e === 'WT' || e === 'M'; }).length;
-      var dc = dupInfo(n).count;
-      var gc = n.filter(function (r) { return needsClient(r) || textGap(r, d.date); }).length + (ttCovers(d.day) || !n.some(function (r) { return !r.oo && !noText(r); }) ? 0 : 1);
+      var dc = dupInfo(n.filter(function (r) { return !r.x; })).count;
+      var gc = n.filter(function (r) { return needsClient(r) || textGap(r, d.date); }).length + (ttCovers(d.day) || !n.some(function (r) { return !r.oo && !r.x && !noText(r); }) ? 0 : 1);
       var tip = [dc ? dc + ' customer' + (dc === 1 ? '' : 's') + ' listed more than once' : '', gc && !d.past ? gc + ' won\'t be texted' : ''].filter(Boolean).join(' · ');
       return sep + '<button data-od="' + d.date + '" aria-pressed="' + (ui.oDate === d.date) + '"' + (tip ? ' title="' + tip + '"' : '') + '>' + d.day + ' ' + d.date.slice(0, 5) +
         '<small>' + done + ' ticked' + (dc ? ' · <span class="dw">⚠ ' + dc + '</span>' : '') + (gc && !d.past ? ' · <span class="gw">✉ ' + gc + '</span>' : '') + '</small></button>';
     }).join('');
     var day = (ds.filter(function (d) { return d.date === ui.oDate; })[0] || {}).day;
-    var dayRows = rows.filter(function (r) { return r.day === day; });
-    var dups = dupInfo(dayRows);
+    var dayRows = dayList(day, ui.oDate);
+    var dups = dupInfo(dayRows.filter(function (r) { return !r.x; }));
     var nMiss = dayRows.filter(needsClient).length;
     $('oMissCount').textContent = nMiss;
     $('oMissBtn').style.display = nMiss || ui.oMissOnly ? '' : 'none';
@@ -2755,7 +2808,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     $('oAheadBtn').setAttribute('aria-pressed', !!ui.oAheadView);
     if (ui.oAheadView) { renderAheadList(later); return; }
     if (ui.oWeek && q) { renderWeekSearch(rows, q, vehicles); return; }
-    var noTT = day && !ttCovers(day) && dayRows.some(function (r) { return !r.oo && !noText(r); });
+    var noTT = day && !ttCovers(day) && dayRows.some(function (r) { return !r.oo && !r.x && !noText(r); });
     $('oBody').innerHTML = (noTT ? '<div class="gapday">✉ <b>Nobody on ' + esc(day) + ' gets the order text:</b> no line in Controls → Sending → Text times has <b>' + esc(day) + '</b> ticked under “Clients delivering on”. Tick ' + esc(day) + ' on a text time and save.<button type="button" class="btn small" data-go="texttimes">Open Text times</button></div>' : '') + showVeh.map(function (v) {
       var list = dayRows.filter(function (r) { return r.vehicle === v; });
       var eff = list.map(function (r) { return { r: r, e: effMark(r, ui.oDate, tm, mm) }; });
@@ -2795,6 +2848,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
             '<div class="nm"><div class="nl"><b data-ocard="' + esc(r.ref) + '" role="button" tabindex="0" title="Open ' + esc(r.name) + '">' + esc(r.name) + '</b>' +
                 (pz ? '<span class="ptag' + (away ? '' : ' soft') + '" title="' + (away ? 'Client is away on this day – no order needed' : 'Texts paused – still orders') + '">⏸ ' + esc(pz) + '</span>' : '') +
                 (r.oo ? '<span class="tag" style="margin:0">order only</span>' : '') +
+                (r.x ? '<span class="tag xtag" style="margin:0">' + (r.from ? 'moved from ' + esc(dayName(r.from.slice(0, 10)) + ' ' + r.from.slice(0, 5)) : 'extra') + '</span>' : '') +
                 (r.m && !r.w ? '<button class="mtag" data-omonth="' + esc(r.ref) + '" title="Monthly order – click to change the next date (e.g. after a holiday)">🗓 ' + (!r.m.from ? 'monthly – set date' : e.off ? 'monthly · next ' + esc(mNext(r, ui.oDate).slice(0, 5)) : 'monthly · every ' + r.m.wk + ' wks') + '</button>' : '') +
                 (hint && !pz ? '<span class="hint">' + hint + '</span>' : '') +
                 (!r.shop ? '<span class="hint" title="Not linked to a client in Order Chaser – not texted">not in clients</span>' : '') + '</div>' +
@@ -2802,13 +2856,385 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
                 (r.id ? '<span>#' + esc(r.id) + '</span>' : '') +
                 (r.address || r.suburb ? '<span>' + esc(addrLine(r)) + (r.suburb ? (addrLine(r) ? ', ' : '') + '<b>' + esc(r.suburb) + '</b>' : '') + '</span>' : '') +
               '</div>' +
-              (r.notes ? '<button class="onote" data-onote="' + esc(r.ref) + '" data-nk="keep" title="Kept note – every week, all their runs">📌 ' + esc(r.notes) + '</button>' : '') + (runNote(r.ref, ui.oDate) ? (function () { var dn = runNoteDone(r.ref, ui.oDate); return '<div class="rnwrap"><button class="onote run' + (dn ? ' done' : '') + '" data-ondone="' + esc(r.ref) + '" title="' + (dn ? 'Entered ' + esc(dn) + ' – click to undo' : 'Click once it\'s entered in the order system') + '">' + (dn ? '✅ ' : '📝 ') + esc(runNote(r.ref, ui.oDate)) + (dn ? ' <b>· entered</b>' : '') + '</button><button class="rnedit" data-onote="' + esc(r.ref) + '" data-nk="run" title="Edit this day\'s note">✎</button></div>'; })() : '') + dupH + missH + '</div>' +
+              (r.notes ? '<button class="onote" ' + (r.x ? 'data-omenu="' + esc(r.ref) + '" title="Note for this delivery"' : 'data-onote="' + esc(r.ref) + '" data-nk="keep" title="Kept note – every week, all their runs"') + '>📌 ' + esc(r.notes) + '</button>' : '') + (runNote(r.ref, ui.oDate) ? (function () { var dn = runNoteDone(r.ref, ui.oDate); return '<div class="rnwrap"><button class="onote run' + (dn ? ' done' : '') + '" data-ondone="' + esc(r.ref) + '" title="' + (dn ? 'Entered ' + esc(dn) + ' – click to undo' : 'Click once it\'s entered in the order system') + '">' + (dn ? '✅ ' : '📝 ') + esc(runNote(r.ref, ui.oDate)) + (dn ? ' <b>· entered</b>' : '') + '</button><button class="rnedit" data-onote="' + esc(r.ref) + '" data-nk="run" title="Edit this day\'s note">✎</button></div>'; })() : '') + dupH + missH + '</div>' +
             '<button class="mk ' + (e.m || 'none') + '" data-omenu="' + esc(r.ref) + '" title="Change">' + (e.m || '–') + '</button>' +
             '<button class="more" data-omenu="' + esc(r.ref) + '" aria-label="More">⋯</button></div>';
         }).join('') : '<div class="orow"><span></span><span></span><span class="sub">Nothing to show</span></div>') + '</div>';
     }).join('') || '<div class="sub">No runs on this day.</div>';
     $('oShowing').textContent = shown + ' shown';
   }
+  /* ---------- Extra deliveries: one date only, fitted between the stops already on a run ---------- */
+  var X_CACHE = { src: null, rows: [] };
+  function extraRows() {
+    var src = S.routes && S.routes.extras;
+    if (X_CACHE.src !== src) {
+      X_CACHE = { src: src, rows: (src || []).map(function (x) {
+        return { x: true, ref: x[0], date: x[1], day: dayName(x[1]), vehicle: x[2], seq: x[3], id: x[4], name: x[5], phone: x[6], address: x[7] || '', suburb: x[8] || '', notes: x[9] || '', off: !!x[10], from: x[11] || '', shop: x[12] || '', oo: false, w: false, wt: false, m: null };
+      }) };
+    }
+    return X_CACHE.rows;
+  }
+  function seqN(v) { var n = parseFloat(v); return isNaN(n) ? 1e9 : n; }
+  /* Everyone on the Order list for one date: the weekly spots, with that date's extras in their place */
+  function dayList(day, date) {
+    var week = routeRows().filter(function (r) { return r.day === day; }), ex = extraRows().filter(function (x) { return x.date === date; });
+    if (!ex.length) return week;
+    var out = week.slice();
+    ex.slice().sort(function (a, b) { return seqN(a.seq) - seqN(b.seq); }).forEach(function (x) {   // after the last stop on that van with the same or a lower number
+      var at = -1, first = -1;
+      out.forEach(function (r, i) { if (r.vehicle !== x.vehicle) return; if (first === -1) first = i; if (seqN(r.seq) <= seqN(x.seq)) at = i; });
+      out.splice(at !== -1 ? at + 1 : first !== -1 ? first : out.length, 0, x);
+    });
+    return out;
+  }
+  function ticks(m) { return m === 'P' || m === 'W' || m === 'WT' || m === 'M'; }
+  function setExtras(fn) { S.routes = Object.assign({}, S.routes, { extras: fn(((S.routes && S.routes.extras) || []).slice()) }); }
+  function toggleExtra(r) {
+    var x = xOut(r); x.off = !r.off;
+    quick(function () { setExtras(function (l) { return l.map(function (e) { if (e[0] !== r.ref) return e; e = e.slice(); e[10] = x.off ? 1 : 0; return e; }); }); }, 'uiSaveExtra', x, LIGHT);
+  }
+  function xOut(r) { return { ref: r.ref, date: r.date, vehicle: r.vehicle, seq: r.seq, id: r.id, name: r.name, phone: r.phone, address: r.address, suburb: r.suburb, notes: r.notes, off: r.off }; }
+
+  /* where addresses are: asked once, then kept while the panel is open */
+  var PTS = {}, PT_TRIED = {}, TIMES = {}, ptErr = '';
+  function addrOf(r) {
+    var a = fullAddr(r); if (a) return a;
+    var c = r.shop && S.clients.filter(function (x) { return x.name.trim().toLowerCase() === r.shop && (x.addresses || []).length; })[0];
+    return c ? fullAddr(c.addresses[0]) : '';
+  }
+  function ptOf(a) { var p = PTS[normN(a)]; return p && p[2] !== 'none' ? p : null; }
+  function mapErr(e) { return /unknown request|not a function|not defined/i.test(e) ? 'This needs the new scripts: paste them into the sheet and deploy a new version.' : /too many|limit|quota/i.test(e) ? 'Google’s daily limit for looking up addresses is used up. It opens again tomorrow; what’s already found still works.' : 'Google Maps didn’t answer (' + e + '). Try again in a minute.'; }
+  function needPoints(list, step) {      // step(left): called as answers come in, 0 = finished
+    var seen = {}, want = list.filter(function (a) { var k = normN(a); if (!k || PTS[k] || PT_TRIED[k] || seen[k]) return false; seen[k] = 1; return true; });
+    if (!want.length) { step(0); return; }
+    step(want.length);
+    callQuiet('uiMapPoints', want).then(function (res) {
+      Object.keys(res.points || {}).forEach(function (k) { PTS[k] = res.points[k]; });
+      ptErr = res.error ? mapErr(res.error) : '';
+      if (ptErr || !res.left) { step(0); return; }
+      var before = want.length; want = want.filter(function (a) { return !PTS[normN(a)]; });
+      if (want.length === before) { step(0); return; }
+      needPoints(want, step);
+    }).catch(function (e) { ptErr = mapErr(errText(e)); step(0); });
+  }
+  function kmBetween(a, b) {               // roughly by road
+    var R = Math.PI / 180, s = Math.pow(Math.sin((b[0] - a[0]) * R / 2), 2) + Math.cos(a[0] * R) * Math.cos(b[0] * R) * Math.pow(Math.sin((b[1] - a[1]) * R / 2), 2);
+    return 12742 * Math.asin(Math.sqrt(s)) * 1.35;
+  }
+  function depotPt() { return ptOf((S.routes && S.routes.depot) || ''); }
+  /* The stops a van is really going to on that date (order only counts once ticked; away, NO and S don't) */
+  function goingOn(date, v, skip) {
+    var tm = todayStatusMap(), mm = marksMap();
+    return dayList(dayName(date), date).filter(function (r) {
+      if (r.vehicle !== v || skip[r.ref] || seqN(r.seq) === 1e9) return false;
+      var e = effMark(r, date, tm, mm), pz = pausedOn(r, date);
+      if (e.off || e.m === 'NO' || e.m === 'S' || (pz && pz !== 'Paused' && !ticks(e.m))) return false;
+      return !r.oo || ticks(e.m);
+    }).sort(function (a, b) { return seqN(a.seq) - seqN(b.seq) || (a.x ? 1 : 0) - (b.x ? 1 : 0); });
+  }
+  /* A spare whole number between two stops. None spare: the stop before's number, listed straight after it. */
+  function spareSeq(a, b, used) {
+    var lo = a ? seqN(a.seq) : 0, hi = b ? seqN(b.seq) : Infinity, n, i;
+    if (!b) { for (n = Math.floor(lo) + 1; used[n]; n++) {} return { n: n }; }
+    var mid = Math.floor((lo + hi) / 2);
+    for (i = 0; i <= hi - lo; i++) {
+      n = mid + i; if (n > lo && n < hi && !used[n]) return { n: n };
+      n = mid - i; if (n > lo && n < hi && !used[n]) return { n: n };
+    }
+    return a ? { n: a.seq, shared: true } : null;
+  }
+  var NEXT_DOOR = 0.2;                     // km by road, about 150 m in a straight line
+  function byFit(x, y) { return (y.near ? 1 : 0) - (x.near ? 1 : 0) || x.km - y.km; }
+  function fitRun(date, v, pt, skip) {
+    var go = goingOn(date, v, skip), used = {}, out = [], dp = depotPt();
+    dayList(dayName(date), date).forEach(function (r) { if (r.vehicle === v && !skip[r.ref]) used[seqN(r.seq)] = 1; });
+    var P = go.map(function (r) { return ptOf(addrOf(r)); });
+    if (!P.some(Boolean)) return out;
+    // right beside a stop: that stop's own number, so the two are delivered together. Needs both street addresses, not just suburbs.
+    var beside = {};
+    go.forEach(function (r, i) {
+      if (pt[2] !== 'ok' || !P[i] || P[i][2] !== 'ok') return;
+      var d = kmBetween(P[i], pt), n = seqN(r.seq); if (d > NEXT_DOOR || (beside[n] && beside[n].d <= d)) return;
+      var k = i + 1; while (k < go.length && (!P[k] || seqN(go[k].seq) === n)) k++;
+      var pb = k < go.length ? P[k] : dp;
+      beside[n] = { d: d, date: date, v: v, seq: String(r.seq), near: true, a: r, pa: P[i], pb: pb, km: pb ? Math.max(0, d + kmBetween(pt, pb) - kmBetween(P[i], pb)) : d };
+    });
+    Object.keys(beside).forEach(function (n) { out.push(beside[n]); });
+    for (var i = 0; i <= go.length; i++) {
+      var a = go[i - 1], b = go[i];
+      if ((a && beside[seqN(a.seq)]) || (b && beside[seqN(b.seq)])) continue;     // the shared number covers these places
+      if (a && b && seqN(a.seq) === seqN(b.seq)) continue;          // same number: nothing can be listed between them
+      var j = i - 1, k = i; while (j >= 0 && !P[j]) j--; while (k < go.length && !P[k]) k++;
+      var pa = j >= 0 ? P[j] : dp, pb = k < go.length ? P[k] : dp, s = spareSeq(a, b, used);
+      if (!s || (!pa && !pb)) continue;
+      out.push({ date: date, v: v, seq: String(s.n), shared: !!s.shared, a: a, b: b, pa: pa, pb: pb,
+        km: pa && pb ? Math.max(0, kmBetween(pa, pt) + kmBetween(pt, pb) - kmBetween(pa, pb)) : kmBetween(pa || pb, pt) });
+    }
+    return out.sort(byFit);
+  }
+  function vansOn(date) { var vs = []; dayList(dayName(date), date).forEach(function (r) { if (vs.indexOf(r.vehicle) === -1) vs.push(r.vehicle); }); return vs; }
+  function fits(date, pt, skip) {          // the best place on each van, then next bests, 4 in all
+    var best = [], rest = [];
+    vansOn(date).forEach(function (v) { var l = fitRun(date, v, pt, skip); if (l.length) best.push(l[0]); rest = rest.concat(l.slice(1, 3)); });
+    return best.sort(byFit).concat(rest.sort(byFit)).slice(0, 4).sort(byFit);
+  }
+  function xy(p) { return [p[0], p[1]]; }
+  /* Google's extra driving minutes for each place: there via the new stop, less going straight past */
+  function timeFits(list, pt, done) {
+    var ask = [], keys = [];
+    list.forEach(function (f) {
+      f.legs = [[f.pa, pt, f.pb].filter(Boolean).map(xy), f.pa && f.pb ? [f.pa, f.pb].map(xy) : null].map(function (r) {
+        if (!r) return null; var k = JSON.stringify(r); if (!TIMES[k] && keys.indexOf(k) === -1) { keys.push(k); ask.push(r); } return k; });
+    });
+    var fill = function () { list.forEach(function (f) {
+      var t = TIMES[f.legs[0]], u = f.legs[1] && TIMES[f.legs[1]]; if (!t || (f.legs[1] && !u)) return;
+      f.min = Math.max(0, t.min - (u ? u.min : 0)); f.gkm = Math.max(0, t.km - (u ? u.km : 0)); }); done(); };
+    if (!ask.length) { fill(); return; }
+    callQuiet('uiRunTimes', ask).then(function (res) { (res.routes || []).forEach(function (t, i) { if (t) TIMES[keys[i]] = t; }); fill(); }).catch(function () {});   // no answer: the distances stay
+  }
+
+  var xs = null;
+  function xSkip() { var s = {}; if (xs.ref) s[xs.ref] = 1; if (xs.move && xs.move.date === xs.date) s[xs.move.r.ref] = 1; return s; }
+  /* what: { r: a spot or extra, date } moves it; { r: an extra } edits it; { c: client } or nothing adds a new one */
+  function openExtra(what) {
+    what = what || {};
+    var r = what.r, c = what.c, edit = r && r.x, ds = weekDates().filter(function (d) { return !d.past; });
+    xs = { ref: edit ? r.ref : '', cur: edit ? r : null, move: r && !edit ? { r: r, date: what.date, was: effMark(r, what.date, todayStatusMap(), marksMap()).m } : null, touched: !!edit, list: [], pick: -1, tok: 0 };
+    if (xs.move && r.oo && !ticks(xs.move.was)) xs.move = null;       // an order-only spot that isn't ordered: nothing to take off
+    var here = ds.filter(function (d) { return d.date === ui.oDate; })[0];
+    xs.date = edit ? r.date : xs.move ? '' : activeTab() === 'orders' && here ? here.date : '';
+    xs.id = r ? r.id : c ? c.id || '' : ''; xs.phone = r ? r.phone : c ? c.mobile || '' : '';
+    $('xTitle').textContent = edit ? 'Extra delivery – ' + r.name : xs.move ? 'Move ' + r.name : 'Extra delivery';
+    $('xSub').textContent = xs.move ? 'From ' + r.day + ' ' + what.date.slice(0, 5) + ' ' + r.vehicle + (r.seq ? ' #' + r.seq : '') + '. This delivery only – their usual spot stays for other weeks.' : 'For one date only. Usual runs and SEQ numbers don’t change.';
+    $('xName').value = r ? r.name : c ? c.name : ''; $('xName').readOnly = !!r || !!c;
+    $('xAddr').value = r ? r.address : ''; $('xSuburb').value = r ? r.suburb : ''; $('xNotes').value = r ? r.notes : ''; $('xSeq').value = edit ? r.seq : '';
+    var names = {}; S.clients.forEach(function (x) { names[x.name] = 1; }); routeRows().forEach(function (x) { names[x.name] = 1; });
+    $('xClients').innerHTML = Object.keys(names).sort().map(function (n) { return '<option value="' + esc(n) + '">'; }).join('');
+    $('xDepotHint').style.display = S.routes && S.routes.depot ? 'none' : '';
+    $('xRemove').style.display = edit ? '' : 'none'; $('xRemove').textContent = 'Remove'; $('xRemove').dataset.armed = '';
+    var f = edit && r.from.split('|'); $('xBack').style.display = f && f.length === 5 ? '' : 'none'; if (f && f.length === 5) $('xBack').textContent = 'Put back on ' + dayName(f[0]) + ' ' + f[0].slice(0, 5);
+    $('xWeekly').style.display = edit || xs.move ? 'none' : ''; $('xErr').textContent = '';
+    if (!r) xWho(); else xAddrs(false);
+    xVans(edit ? r.vehicle : ''); xRefresh();
+    $('scrim').classList.add('show'); $('xDrawer').classList.add('show');
+    setTimeout(function () { if (xs && !$('xName').value) $('xName').focus(); }, 50);
+  }
+  function closeExtra() { xs = null; $('xDrawer').classList.remove('show'); if (!document.querySelector('.drawer.show')) $('scrim').classList.remove('show'); }
+  function xWho() {                         // customer picked: number, phone and address come along
+    var n = $('xName').value.trim(), c = S.clients.filter(function (x) { return normN(x.name) === normN(n); })[0], s = routeRows().filter(function (x) { return normN(x.name) === normN(n) || (c && c.id && x.id === c.id); })[0];
+    xs.id = c && c.id || s && s.id || ''; xs.phone = c && c.mobile || s && s.phone || '';
+    $('xAddr').value = ''; $('xSuburb').value = ''; $('xNotes').value = '';
+    if (n) xAddrs(true);
+  }
+  function xAddrs(fill) {
+    var list = addrFor(xs.id, $('xName').value, ''), box = $('xAddrPick');
+    if (fill && list.length) { $('xAddr').value = list[0].address; $('xSuburb').value = list[0].suburb; $('xNotes').value = list[0].notes; }
+    var cur = normN($('xAddr').value) + '|' + normN($('xSuburb').value);
+    box.style.display = list.length > 1 ? '' : 'none';
+    keepHtml('xAddrPick', list.length > 1 ? '<div class="lbl">Which address?</div>' + list.map(function (a, i) { return '<button type="button" data-xaddr="' + i + '" aria-pressed="' + (cur === normN(a.address) + '|' + normN(a.suburb)) + '">' + esc(fullAddr(a)) + '</button>'; }).join('') : '');
+    xs.addrs = list;
+  }
+  function xVans(v) {
+    var on = xs.date ? vansOn(xs.date) : [], all = on.slice(); routeRows().forEach(function (r) { if (all.indexOf(r.vehicle) === -1) all.push(r.vehicle); });
+    if (v && all.indexOf(v) === -1) all.push(v);
+    $('xVeh').innerHTML = '<option value="">Pick…</option>' + all.map(function (x) { return '<option value="' + esc(x) + '"' + (x === v ? ' selected' : '') + '>' + esc(x) + (xs.date && on.indexOf(x) === -1 ? ' (no run that day)' : '') + '</option>'; }).join('');
+  }
+  function xAddrText() { return fullAddr({ address: $('xAddr').value.trim(), suburb: $('xSuburb').value.trim() }); }
+  /* Their usual spot on the chosen day, if they have one: ticking it is all that's needed */
+  function xUsual() {
+    var n = normN($('xName').value), c = S.clients.filter(function (x) { return normN(x.name) === n; })[0], shop = c ? c.name.trim().toLowerCase() : '';
+    if (!n || !xs.date || xs.cur) return [];
+    return routeRows().filter(function (r) { return r.day === dayName(xs.date) && !(xs.move && xs.move.date === xs.date && xs.move.r.ref === r.ref) && ((xs.id && r.id === xs.id) || (shop && r.shop === shop) || normN(r.name) === n); });
+  }
+  function keepHtml(id, h) { if ($(id).__h !== h) { $(id).innerHTML = h; $(id).__h = h; } }
+  function xDraw() {
+    var ds = weekDates().filter(function (d) { return !d.past; }), tm = todayStatusMap(), mm = marksMap();
+    // buttons already there are kept: leaving a box redraws this, and a click on a day at that moment must still count
+    keepHtml('xDays', ds.map(function (d) { return '<button type="button" data-xday="' + d.date + '">' + d.day + '<small>' + d.date.slice(0, 5) + '</small></button>'; }).join(''));
+    document.querySelectorAll('#xDays button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.xday === xs.date); });
+    keepHtml('xHave', xUsual().map(function (r) {
+      var e = effMark(r, xs.date, tm, mm), on = ticks(e.m), where = esc(r.vehicle + (r.seq ? ' #' + r.seq : ''));
+      return '<div class="note">' + (on ? '<b>Already going out</b> that day on ' + where + '.' : 'Already has a spot that day: <b>' + where + '</b>' + (r.oo ? ' (order only)' : '') + '. <button type="button" class="btn small primary" data-xtick="' + esc(r.ref) + '">Tick it as ordered</button>') + '</div>';
+    }).join(''));
+    var a = xAddrText(), html = '', gap = function (f) {
+      var s = function (r) { return '<b>#' + esc(r.seq) + ' ' + esc(r.name) + '</b>' + (r.suburb ? ' (' + esc(r.suburb) + ')' : ''); };
+      return f.near ? 'right next to ' + s(f.a) : f.a && f.b ? 'between ' + s(f.a) + ' and ' + s(f.b) : f.a ? 'last, after ' + s(f.a) : 'first, before ' + s(f.b); };
+    var cost = function (f) { return f.min !== undefined ? '+' + Math.round(f.min) + ' min<small>+' + f.gkm.toFixed(1) + ' km</small>' : '~' + f.km.toFixed(1) + ' km<small>extra</small>'; };
+    if (!$('xName').value.trim()) html = '<div class="sub">Pick the customer first.</div>';
+    else if (!xs.date) html = '<div class="sub">Pick a day and the best places on each van show here.</div>';
+    else if (!a) html = '<div class="sub">Add their address to see where they fit, or pick the run and SEQ below.</div>';
+    else if (xs.busy && !xs.list.length) html = '<div class="sub">Finding addresses on the map' + (xs.busy > 3 ? ' – ' + xs.busy + ' to go. This is slow the first time only.' : '…') + '</div>';
+    else if (!ptOf(a)) html = '<div class="sub" style="color:var(--wait)">' + esc(ptErr || 'Google couldn’t find “' + a + '”. Check the address, or pick the run and SEQ below.') + '</div>';
+    else if (!xs.list.length) html = '<div class="sub">No stops to fit between on ' + esc(dayName(xs.date) + ' ' + xs.date.slice(0, 5)) + '. Pick the run and SEQ below.</div>';
+    else html = (ptOf(a)[2] === 'area' ? '<div class="sub" style="color:var(--wait)">Only the suburb was found, so these are rough.</div>' : '') + xs.list.map(function (f, i) {
+      return '<button type="button" class="xfit" data-xfit="' + i + '" aria-pressed="' + (i === xs.pick) + '"><span class="xv">' + esc(f.v) + '<small>#' + esc(f.seq) + '</small></span><span class="xw">' + gap(f) + (f.near ? '<small>Same number, so they’re delivered together.</small>' : f.shared ? '<small>No spare number here, so it shares #' + esc(f.seq) + ' and is listed after it.</small>' : '') + '</span><span class="xc">' + cost(f) + '</span></button>'; }).join('') +
+      (ptErr ? '<div class="sub" style="color:var(--wait)">' + esc(ptErr) + '</div>' : '') +
+      ((xs.other || []).length ? '<div class="sub xoth">Closer to a run on ' + xs.other.map(function (f) { return '<button type="button" data-xday="' + f.date + '">' + esc(dayName(f.date) + ' ' + f.date.slice(0, 5) + ' ' + f.v) + ' (~' + f.km.toFixed(1) + ' km)</button>'; }).join(' ') + '</div>' : '');
+    keepHtml('xFits', html);
+    xHint();
+  }
+  function xHint() {
+    var v = $('xVeh').value, s = $('xSeq').value.trim(), skip = xSkip(), hit = xs.date && v && s ? dayList(dayName(xs.date), xs.date).filter(function (r) { return r.vehicle === v && !skip[r.ref] && seqN(r.seq) === seqN(s); }) : [];
+    $('xSeqHint').textContent = hit.length && !(xs.list[xs.pick] || {}).near ? '#' + s + ' is also ' + hit.map(function (r) { return r.name; }).join(', ') + '. The extra is listed after.' : '';
+    $('xSave').textContent = (xs.cur ? 'Save' : xs.move ? 'Move' : 'Add') + (xs.date && v ? (xs.cur ? ' – ' : ' to ') + dayName(xs.date) + ' ' + v + (s ? ' #' + s : '') : '');
+  }
+  function xPick(i) { xs.pick = i; var f = xs.list[i]; if (f) { $('xVeh').value = f.v; $('xSeq').value = f.seq; } }
+  function xRefresh() {                     // customer, address or day changed: work the places out again
+    var me = xs, tok = ++xs.tok, a = xAddrText(), live = function () { return xs === me && xs.tok === tok; };
+    xs.list = []; xs.other = []; xs.pick = -1; xs.busy = 0;
+    if (!a || !xs.date) { xDraw(); return; }
+    var addrs = [a, (S.routes && S.routes.depot) || ''].concat(dayList(dayName(xs.date), xs.date).map(addrOf));
+    needPoints(addrs, function (left) {
+      if (!live()) return;
+      xs.busy = left; if (left) { xDraw(); return; }
+      var pt = ptOf(a); if (!pt) { xDraw(); return; }
+      xs.list = fits(xs.date, pt, xSkip());
+      if (!xs.touched) xPick(0);
+      xDraw();
+      timeFits(xs.list, pt, function () {
+        if (!live()) return;
+        var sel = xs.list[xs.pick], val = function (f) { return f.min !== undefined ? f.min : f.km * 2; };
+        if (!xs.touched) { xs.list.sort(function (x, y) { return (y.near ? 1 : 0) - (x.near ? 1 : 0) || val(x) - val(y); }); xPick(0); } else xs.pick = xs.list.indexOf(sel);
+        xDraw();
+      });
+      var others = weekDates().filter(function (d) { return !d.past && d.date !== xs.date; });      // then, quietly, would another day be closer?
+      needPoints(others.reduce(function (l, d) { return l.concat(dayList(d.day, d.date).map(addrOf)); }, []), function (left2) {
+        if (left2 || !live()) return;
+        var now = xs.list.length ? Math.min.apply(null, xs.list.map(function (f) { return f.km; })) : Infinity;
+        xs.other = others.map(function (d) { return fits(d.date, pt, xSkip())[0]; }).filter(function (f) { return f && f.km < now - 1.5; }).sort(function (x, y) { return x.km - y.km; }).slice(0, 2);
+        if (xs.other.length) xDraw();
+      });
+    });
+  }
+  $('xDrawer').addEventListener('click', function (e) {
+    if (!xs) return;
+    var d = e.target.closest('[data-xday]'), f = e.target.closest('[data-xfit]'), a = e.target.closest('[data-xaddr]'), t = e.target.closest('[data-xtick]');
+    if (d) { xs.date = d.dataset.xday; xs.touched = false; $('xSeq').value = ''; xVans(''); xRefresh(); }
+    else if (f) { xs.touched = true; xPick(+f.dataset.xfit); xDraw(); }
+    else if (a) { var ad = xs.addrs[+a.dataset.xaddr]; $('xAddr').value = ad.address; $('xSuburb').value = ad.suburb; $('xNotes').value = ad.notes; xAddrs(false); xs.touched = false; xRefresh(); }
+    else if (t) {                          // use the spot they already have
+      var mv = xs.move, date = xs.date, ref = t.dataset.xtick; closeExtra();
+      setMarkFast(ref, 'P', date); if (mv) setMarkFast(mv.r.ref, 'NO', mv.date);
+      goOrder(ref, date); toast('Ticked as ordered' + (mv ? ', and taken off ' + mv.r.day + ' ' + mv.date.slice(0, 5) : ''));
+    }
+  });
+  $('xName').onchange = function () { xWho(); xs.touched = false; xRefresh(); };
+  $('xAddr').onchange = $('xSuburb').onchange = function () { xs.touched = false; xAddrs(false); xRefresh(); };
+  $('xVeh').onchange = $('xSeq').oninput = function () { xs.touched = true; xs.pick = -1; document.querySelectorAll('#xFits [aria-pressed=true]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); xHint(); };
+  $('xCancel').onclick = closeExtra;
+  $('oExtra').onclick = function () { openExtra(); };
+  $('xDepotBtn').onclick = function () { closeExtra(); openCheck(); };
+  $('xWeekly').onclick = function () {
+    var p = { name: $('xName').value, id: xs.id, phone: xs.phone, address: $('xAddr').value, suburb: $('xSuburb').value, notes: $('xNotes').value, day: xs.date ? dayName(xs.date) : '', vehicle: $('xVeh').value, seq: $('xSeq').value, oo: true };
+    closeExtra(); openRoute(null, p);
+  };
+  $('xSave').onclick = function () {
+    var n = $('xName').value.trim(), v = $('xVeh').value, s = $('xSeq').value.trim(), cur = xs.cur, mv = xs.move, bad = function (m) { $('xErr').textContent = m; };
+    if (!n) return bad('Pick the customer.'); if (!xs.date) return bad('Pick a day.'); if (!v) return bad('Pick a run.');
+    if (!s || !/^[0-9]+([.][0-9]+)?$/.test(s)) return bad('Enter the SEQ number.');
+    var x = { ref: cur ? cur.ref : 'x' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36), isNew: !cur, date: xs.date, vehicle: v, seq: s, id: xs.id, name: n, phone: xs.phone,
+      address: $('xAddr').value.trim(), suburb: $('xSuburb').value.trim(), notes: $('xNotes').value.trim(), off: false };
+    if (extraRows().some(function (e) { return e.ref !== x.ref && e.date === x.date && e.vehicle === v && normN(e.name) === normN(n) && normN(e.address) === normN(x.address); })) return bad(n + ' already has an extra delivery on that run.');
+    var c = S.clients.filter(function (k) { return (x.id && k.id === x.id) || normN(k.name) === normN(n); })[0], item = null;
+    if (mv) { var o = mv.r; item = { ref: o.ref, date: mv.date, vehicle: o.vehicle, name: o.name, id: o.id, shop: o.shop || '', w: !!(o.w || o.m), multi: multiRun(o) }; x.move = { item: item, was: mv.was }; }
+    var from = cur ? cur.from : mv ? [item.date, item.vehicle, item.name, item.id, mv.was].join('|') : '';
+    closeExtra();
+    var saved = quick(function () {
+      setExtras(function (l) { return l.filter(function (e) { return e[0] !== x.ref; }).concat([[x.ref, x.date, x.vehicle, x.seq, x.id, x.name, x.phone, x.address, x.suburb, x.notes, 0, from, c ? c.name.trim().toLowerCase() : '']]); });
+      if (item) localRouteMark([item], 'NO');
+    }, 'uiSaveExtra', x, LIGHT);
+    goOrder(x.ref, x.date);
+    var msg = n + (mv ? ' moved to ' : cur ? ' saved for ' : ' added to ') + dayName(x.date) + ' ' + x.date.slice(0, 5) + ' ' + v + ' #' + s;
+    if (cur) toast(msg); else toast(msg, false, 'Undo', function () { saved.then(function () { dropExtra(x.ref, true); }); });
+  };
+  function dropExtra(ref, back) {
+    var r = extraRows().filter(function (e) { return e.ref === ref; })[0]; if (!r) return;
+    quick(function () {
+      setExtras(function (l) { return l.filter(function (e) { return e[0] !== ref; }); });
+      var f = r.from.split('|'); if (!back || f.length !== 5) return;
+      var o = routeRows().filter(function (y) { return y.day === dayName(f[0]) && markKey('', y.vehicle, y.name) === markKey('', f[1], f[2]); })[0];
+      if (o) localRouteMark([{ ref: o.ref, date: f[0], vehicle: o.vehicle, name: o.name }], f[4] === 'P' || f[4] === 'NO' || f[4] === 'S' ? f[4] : '');
+    }, 'uiDeleteExtra', ref, !!back, LIGHT, LOUD);
+  }
+  $('xRemove').onclick = function () {
+    if (!this.dataset.armed) { this.dataset.armed = '1'; this.textContent = 'Remove – sure?'; return; }
+    var ref = xs.ref; closeExtra(); dropExtra(ref, false);
+  };
+  $('xBack').onclick = function () { var ref = xs.ref; closeExtra(); dropExtra(ref, true); };
+
+  /* ---------- Route check: advice only. It has no way to save an order or a SEQ number. ---------- */
+  var rc = { v: '', tok: 0 };
+  function pathKm(p) { var s = 0; for (var i = 1; i < p.length; i++) s += kmBetween(p[i - 1], p[i]); return s; }
+  /* A shorter order for the same stops: turns stretches round and shifts groups of 1-3 stops until nothing helps. Depot ends stay put. */
+  function shorter(stops, dp) {
+    var L = stops.slice(), n = L.length, better = true, guard = 0, D = {};
+    var pt = function (i) { return i < 0 || i >= n ? dp : L[i].p; };
+    var d = function (a, b) { return a && b ? kmBetween(a, b) : 0; };
+    while (better && guard++ < 200) {
+      better = false;
+      for (var i = 0; i < n - 1; i++) for (var j = i + 1; j < n; j++) {
+        if (d(pt(i - 1), pt(j)) + d(pt(i), pt(j + 1)) < d(pt(i - 1), pt(i)) + d(pt(j), pt(j + 1)) - 0.01) { L = L.slice(0, i).concat(L.slice(i, j + 1).reverse(), L.slice(j + 1)); better = true; }
+      }
+      for (var len = 1; len <= 3; len++) for (i = 0; i + len <= n; i++) {
+        var out = d(pt(i - 1), pt(i)) + d(pt(i + len - 1), pt(i + len)) - d(pt(i - 1), pt(i + len)), bg = out - 0.01, at = -1;
+        for (j = 0; j <= n; j++) { if (j >= i && j <= i + len) continue; var add = d(pt(j - 1), pt(i)) + d(pt(i + len - 1), pt(j)) - d(pt(j - 1), pt(j)); if (add < bg) { bg = add; at = j; } }
+        if (at !== -1) { var g = L.splice(i, len); Array.prototype.splice.apply(L, [at > i ? at - len : at, 0].concat(g)); better = true; }
+      }
+    }
+    return L;
+  }
+  /* Single stops that would sit better somewhere else on the same run */
+  function strays(L, dp) {
+    var out = [], full = function (l) { return pathKm([dp].concat(l.map(function (s) { return s.p; }), [dp]).filter(Boolean)); }, now = full(L);
+    L.forEach(function (s, i) {
+      var rest = L.filter(function (x) { return x !== s; }), best = null;
+      for (var j = 0; j <= rest.length; j++) { if (j === i) continue; var l = rest.slice(0, j).concat([s], rest.slice(j)), k = full(l); if (!best || k < best.km) best = { km: k, l: l, a: rest[j - 1], b: rest[j] }; }
+      if (best && now - best.km > 1) out.push({ s: s, save: now - best.km, l: best.l, a: best.a, b: best.b });
+    });
+    var seen = {};                         // "A after B" and "B before A" are the same advice
+    return out.sort(function (x, y) { return y.save - x.save; }).filter(function (o) { var k = o.l.map(function (s) { return s.r.ref; }).join(); if (seen[k]) return false; seen[k] = 1; return true; }).slice(0, 4);
+  }
+  function openCheck() { $('scrim').classList.add('show'); $('rcDrawer').classList.add('show'); rc.v = ui.oVeh || rc.v; $('rcDepot').value = (S.routes && S.routes.depot) || ''; runCheck(); }
+  function closeCheck() { rc.tok++; $('rcDrawer').classList.remove('show'); if (!document.querySelector('.drawer.show')) $('scrim').classList.remove('show'); }
+  function runCheck() {
+    var tok = ++rc.tok, date = ui.oDate || defaultODate(), vans = date ? vansOn(date) : [], live = function () { return tok === rc.tok; };
+    if (vans.indexOf(rc.v) === -1) rc.v = vans[0] || '';
+    $('rcSub').textContent = date ? dayName(date) + ' ' + date.slice(0, 5) + ' · advice only, your order and SEQ numbers stay as they are' : '';
+    $('rcVans').innerHTML = vans.map(function (v) { return '<button type="button" data-rcv="' + esc(v) + '" aria-pressed="' + (v === rc.v) + '">' + esc(v) + '</button>'; }).join('');
+    if (!rc.v) { $('rcBody').innerHTML = '<div class="empty">No runs on this day.</div>'; return; }
+    var go = goingOn(date, rc.v, {}), depot = (S.routes && S.routes.depot) || '';
+    needPoints([depot].concat(go.map(addrOf)), function (left) {
+      if (!live()) return;
+      if (left) { $('rcBody').innerHTML = '<div class="empty">Finding addresses on the map – ' + left + ' to go. This is slow the first time only.</div>'; return; }
+      var L = go.map(function (r) { return { r: r, p: ptOf(addrOf(r)) }; }), lost = L.filter(function (s) { return !s.p; }), dp = depotPt(); L = L.filter(function (s) { return s.p; });
+      if (L.length < 3) { $('rcBody').innerHTML = '<div class="empty">' + esc(ptErr || 'Not enough stops with an address on this run to check.') + '</div>'; return; }
+      var B = shorter(L, dp), odd = strays(L, dp), ends = function (l) { return [dp].concat(l.map(function (s) { return s.p; }), [dp]).filter(Boolean).map(xy); };
+      var ask = [ends(L), ends(B)].concat(odd.map(function (o) { return ends(o.l); }));
+      var show = function (t, err) {        // t: Google's answers, or null while waiting
+        var g = t && t[0] && t[1], km = function (l) { return pathKm(ends(l)); }, hm = function (m) { m = Math.round(m); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + ('0' + m % 60).slice(-2); };
+        var saves = g ? t[0].min - t[1].min : 0, same = g ? saves < 3 : t === null ? false : km(L) - km(B) < 2, name = function (s) { return '<b>#' + esc(s.r.seq) + ' ' + esc(s.r.name) + '</b>' + (s.r.suburb ? ' <span class="sub">' + esc(s.r.suburb) + '</span>' : ''); };
+        var tips = odd.map(function (o, i) { return { o: o, min: g && t[i + 2] ? t[0].min - t[i + 2].min : null }; }).filter(function (x) { return g ? x.min !== null && x.min >= 2 : t !== null; }).sort(function (x, y) { return (y.min || y.o.save) - (x.min || x.o.save); });
+        var card = function (h, a, b) { return '<div class="rcc"><span>' + h + '</span><b>' + a + '</b><small>' + b + '</small></div>'; };
+        $('rcBody').innerHTML = '<div class="rcs">' + (g ? card('Your order', hm(t[0].min), t[0].km.toFixed(0) + ' km · ' + L.length + ' stops') + (same ? '' : card('Shortest we found', hm(t[1].min), t[1].km.toFixed(0) + ' km · saves ' + hm(saves))) :
+            card('Your order', '~' + km(L).toFixed(0) + ' km', L.length + ' stops') + card('Shortest we found', '~' + km(B).toFixed(0) + ' km', t === null ? 'getting driving times…' : 'rough distances only')) + '</div>' +
+          (t !== null && !g ? '<p class="sub" style="color:var(--wait)">' + esc(err ? mapErr(err) : 'Google gave no driving times for this run, so these are rough distances.') + '</p>' : '') +
+          (t !== null && same ? '<div class="note"><b>Your order is about as quick as it gets.</b> Nothing worth changing.</div>' : '') +
+          (tips.length ? '<h4>Stops that look out of the way</h4>' + tips.map(function (x) { var o = x.o; return '<div class="rct"><div>' + name(o.s) + '<br>would sit better ' + (o.a && o.b ? 'between ' + name(o.a) + ' and ' + name(o.b) : o.a ? 'last, after ' + name(o.a) : 'first, before ' + name(o.b)) + '</div><b>' + (x.min !== null ? 'saves ' + Math.round(x.min) + ' min' : '~' + o.save.toFixed(1) + ' km') + '</b></div>'; }).join('') + '<p class="sub">Each one is worked out on its own, so the savings don’t add up.</p>' : '') +
+          (t !== null && !same ? '<details class="fold"><summary>The whole shortest order</summary><div class="fb"><ol class="rco">' + B.map(function (s, i) { return '<li' + (L[i] !== s ? ' class="mv"' : '') + '>' + name(s) + '</li>'; }).join('') + '</ol></div></details>' : '') +
+          (lost.length ? '<p class="sub">Left out, no address found: ' + lost.map(function (s) { return '#' + esc(s.r.seq) + ' ' + esc(s.r.name); }).join(', ') + '</p>' : '') +
+          '<p class="sub">Driving only: it doesn’t know opening times, unloading or today’s traffic.' + (dp ? '' : ' Add where the runs start for a better answer.') + '</p>';
+      };
+      show(null);
+      callQuiet('uiRunTimes', ask).then(function (res) { if (live()) show(res.routes || [], res.error); }).catch(function (e) { if (live()) show([], errText(e)); });
+    });
+  }
+  $('oCheck').onclick = openCheck; $('rcClose').onclick = closeCheck;
+  $('rcVans').onclick = function (e) { var b = e.target.closest('[data-rcv]'); if (b) { rc.v = b.dataset.rcv; runCheck(); } };
+  $('rcDepotSave').onclick = function () {
+    var a = $('rcDepot').value.trim();
+    call('uiSaveDepot', a).then(function (res) { S.routes = Object.assign({}, S.routes, { depot: res.depot }); toast(a ? 'Start address saved' : 'Start address removed'); runCheck(); }).catch(function (e) { toast(errText(e), true); });
+  };
+
   /* the address line without the suburb on the end, when the suburb is already shown separately */
   function addrLine(r) {
     var a = String(r.address || '').trim(); if (!r.suburb || !a) return a;
@@ -2823,7 +3249,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   function fullAddr(r) { var a = addrLine(r); return a + (r.suburb ? (a ? ', ' : '') + r.suburb : ''); }
   function runNoteDone(ref, date) { var n = ((S.routes && S.routes.runNotes) || []).filter(function (x) { return x[0] === date && x[1] === ref; })[0]; return n ? n[3] || '' : ''; }
   function runNote(ref, date) { var n = ((S.routes && S.routes.runNotes) || []).filter(function (x) { return x[0] === date && x[1] === ref; })[0]; return n ? n[2] : ''; }
-  function routeByRef(ref) { return routeRows().filter(function (r) { return r.ref === ref; })[0]; }
+  function routeByRef(ref) { return routeRows().concat(extraRows()).filter(function (r) { return r.ref === ref; })[0]; }
   function localRouteMark(items, mark) {
     var tm = todayStatusMap();
     var marks = (S.routes.marks || []).filter(function (x) { return !items.some(function (it) { return markKey(x[0], x[1], x[2]) === markKey(it.date, it.vehicle, it.name); }); });
@@ -2951,12 +3377,13 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   $('oWeek').onchange = function () { ui.oWeek = this.checked; if (ui.oWeek && !ui.oSearch.trim()) $('oSearch').focus(); renderOrders(); };
   $('oBody').addEventListener('click', function (e) {
     var oc = e.target.closest('[data-ocard]');
-    if (oc) { var cr = routeByRef(oc.dataset.ocard), cc = cr && cr.shop && S.clients.filter(function (c) { return c.name.trim().toLowerCase() === cr.shop; })[0]; if (cc) openWeek(cKey(cc)); else if (cr) openRoute(cr); return; }
+    if (oc) { var cr = routeByRef(oc.dataset.ocard), cc = cr && cr.shop && S.clients.filter(function (c) { return c.name.trim().toLowerCase() === cr.shop; })[0]; if (cc) openWeek(cKey(cc)); else if (cr && cr.x) openExtra({ r: cr }); else if (cr) openRoute(cr); return; }
     var ar = e.target.closest('[data-ahrm]');
     if (ar) { var ap = ar.dataset.ahrm.split('|'); saveAhead({ shop: ap[1] }, ap[0], 'Waiting'); return; }
     var wt = e.target.closest('[data-wtick]');
     if (wt) {   // whole-week search: tick / cycle right here, for that row's day
       var p = wt.dataset.wtick.split('|'), wr = routeByRef(p[1]); if (!wr) return;
+      if (wr.x) { toggleExtra(wr); return; }
       var wc = effMark(wr, p[0], todayStatusMap(), marksMap()).m;
       setMarkFast(wr.ref, wc === 'P' ? 'NO' : wc === 'NO' || wc === 'S' ? '' : 'P', p[0]);
       return;
@@ -3041,13 +3468,14 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     var t = e.target.closest('[data-otick]');
     if (t) {
       var r = routeByRef(t.dataset.otick); if (!r) return;
+      if (r.x) { toggleExtra(r); return; }
       var cur = effMark(r, ui.oDate, todayStatusMap(), marksMap()).m;
       if (r.w) { setMarkFast(r.ref, cur === 'P' ? 'NO' : cur === 'S' || cur === 'NO' ? '' : 'P'); return; }   // W / WT: W → P (adjusted, confirmed) → NO → back to W
       setMarkFast(r.ref, cur === 'P' ? 'NO' : cur === 'NO' || cur === 'S' ? '' : 'P');   // empty → P → NO → empty
       return;
     }
     var m = e.target.closest('[data-omenu]');
-    if (m) openOMenu(m.dataset.omenu, m);
+    if (m) { var xr = routeByRef(m.dataset.omenu); if (xr && xr.x) openExtra({ r: xr }); else openOMenu(m.dataset.omenu, m); }
   });
   $('oMenu').addEventListener('click', function (e) {
     var b = e.target.closest('[data-om]'); if (!b) return;
@@ -3062,6 +3490,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     if (a === 'w' || a === 'wt' || a === 'oo') queueFlag(r.ref, a === 'oo' ? 'orderOnly' : a, a === 'w' ? !(r.w && !r.wt) : a === 'wt' ? !r.wt : !r.oo);
     if (a === 'm') { var rowEl3 = document.querySelector('.orow[data-ref="' + r.ref + '"]'); openMonthly(r, rowEl3 || $('oBody')); return; }
     if (a === 'edit') openRoute(r);
+    if (a === 'move') { openExtra({ r: r, date: ui.oDate }); return; }
     if (a === 'note') { var rowEl = document.querySelector('.orow[data-ref="' + r.ref + '"]'); openNote(r.ref, rowEl || $('oBody')); }
     if (a === 'ahead') { var rowEl2 = document.querySelector('.orow[data-ref="' + r.ref + '"]'); openAhead(r, rowEl2 || $('oBody')); return; }
     if (a === 'client') { if (!r.shop) { addClientFor(r); return; } var c = S.clients.filter(function (x) { return x.name.trim().toLowerCase() === r.shop; })[0]; if (c) openEditor(c); }
@@ -3155,9 +3584,10 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   function closeRoute() { $('routeDrawer').classList.remove('show'); if (!$('drawer').classList.contains('show') && !$('rsDrawer').classList.contains('show')) $('scrim').classList.remove('show'); }
   /* Delivery addresses this customer already has on the Order list (same customer number, client or name).
      One address: filled in when the box is empty. Two or more: a list to pick from under the Address box. */
-  function addrChoices() {
-    var id = String($('rtId').value || '').trim(), nm = normN($('rtName').value);
-    var c = S.clients.filter(function (x) { return x.name === $('rtName').value || (id && x.id === id); })[0];
+  function addrChoices() { return addrFor($('rtId').value, $('rtName').value, rtRef); }
+  function addrFor(id, name, skipRef) {
+    var nm = normN(name); id = String(id || '').trim();
+    var c = S.clients.filter(function (x) { return x.name === name || (id && x.id === id); })[0];
     var shop = c ? c.name.trim().toLowerCase() : '';
     if (!id && !nm) return [];
     var out = [], seen = {};
@@ -3166,12 +3596,12 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
       if (!same) return;
       (cl.addresses || []).forEach(function (a) {
         var k = normN(a.address) + '|' + normN(a.suburb); if (seen[k] || !String(a.address || '').trim()) return;
-        seen[k] = { address: String(a.address).trim(), suburb: String(a.suburb || '').trim(), notes: '', name: $('rtName').value || cl.name };
+        seen[k] = { address: String(a.address).trim(), suburb: String(a.suburb || '').trim(), notes: '', name: name || cl.name };
         out.push(seen[k]);
       });
     });
     routeRows().forEach(function (x) {
-      if (x.ref === rtRef || !String(x.address || '').trim()) return;
+      if (x.ref === skipRef || !String(x.address || '').trim()) return;
       var same = id ? String(x.id || '').trim() === id : ((shop && x.shop === shop) || (nm && normN(x.name) === nm));
       if (!same) return;
       var k = normN(x.address) + '|' + normN(x.suburb);
@@ -3248,14 +3678,14 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     var ds = weekDates().filter(function (d) { return d.date === ui.oDate; })[0]; if (!ds) return;
     var tm = todayStatusMap(), mm = marksMap();
     var DN = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
-    var vehicles = []; routeRows().forEach(function (r) { if (r.day === ds.day && vehicles.indexOf(r.vehicle) === -1 && (!ui.oVeh || ui.oVeh === r.vehicle)) vehicles.push(r.vehicle); });
+    var vehicles = []; dayList(ds.day, ds.date).forEach(function (r) { if (vehicles.indexOf(r.vehicle) === -1 && (!ui.oVeh || ui.oVeh === r.vehicle)) vehicles.push(r.vehicle); });
     $('printArea').innerHTML = vehicles.map(function (v) {
-      var list = routeRows().filter(function (r) { return r.day === ds.day && r.vehicle === v; });
+      var list = dayList(ds.day, ds.date).filter(function (r) { return r.vehicle === v; });
       var rowsH = list.map(function (r) {
         var e = effMark(r, ui.oDate, tm, mm);
         if (ui.oHideOO && r.oo && !e.m) return '';
         var pz = pausedOn(r, ui.oDate);
-        return '<tr class="' + (r.oo ? 'oo' : '') + '"><td>' + esc(r.seq) + '</td><td><span class="bx">' + (e.m === 'P' || e.m === 'W' || e.m === 'WT' || e.m === 'M' ? '✓' : '') + '</span></td><td>' + esc(e.m) + (pz ? '<br><b>' + esc(pz.toUpperCase()) + '</b>' : '') + '</td><td>' + esc(r.id) + '</td><td><b>' + esc(r.name) + '</b>' + (r.oo ? '<br><i>Order only</i>' : '') + '</td><td>' + esc(addrLine(r)) + '</td><td><b>' + esc(r.suburb) + '</b></td><td style="width:24%">' + esc([r.notes, runNote(r.ref, ui.oDate)].filter(Boolean).join(' · ')) + '</td></tr>';
+        return '<tr class="' + (r.oo ? 'oo' : '') + '"><td>' + esc(r.seq) + '</td><td><span class="bx">' + (e.m === 'P' || e.m === 'W' || e.m === 'WT' || e.m === 'M' ? '✓' : '') + '</span></td><td>' + esc(e.m) + (pz ? '<br><b>' + esc(pz.toUpperCase()) + '</b>' : '') + '</td><td>' + esc(r.id) + '</td><td><b>' + esc(r.name) + '</b>' + (r.oo ? '<br><i>Order only</i>' : '') + (r.x ? '<br><i>Extra – this day only</i>' : '') + '</td><td>' + esc(addrLine(r)) + '</td><td><b>' + esc(r.suburb) + '</b></td><td style="width:24%">' + esc([r.notes, runNote(r.ref, ui.oDate)].filter(Boolean).join(' · ')) + '</td></tr>';
       }).join('');
       var ticked = list.filter(function (r) { var m = effMark(r, ui.oDate, tm, mm).m; return m === 'P' || m === 'W' || m === 'WT' || m === 'M'; }).length;
       return '<div class="ppage"><h2>' + esc(v) + ' – ' + DN[ds.day] + ' ' + esc(ds.date) + '</h2><p class="meta">' + ticked + ' ordered of ' + list.length + ' · printed ' + new Date().toLocaleString() + '</p>' +
@@ -3430,12 +3860,13 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   /* The rest of the customer card: what else there is to do with them, and where they are on the Order list */
   function renderCard(c) {
     wkCard = c; var away = c.schedule === 'Paused' || !!c.until, shop = c.name.trim().toLowerCase(), ds = weekDates().filter(function (d) { return !d.past; });
-    $('wkActs').innerHTML = '<button type="button" class="btn small" data-wk="edit">Edit client</button><button type="button" class="btn small" data-wk="pause">' + (away ? 'Resume' : 'Pause…') + '</button>';
+    $('wkActs').innerHTML = '<button type="button" class="btn small" data-wk="edit">Edit client</button><button type="button" class="btn small" data-wk="pause">' + (away ? 'Resume' : 'Pause…') + '</button><button type="button" class="btn small" data-wk="extra">+ Extra delivery</button>';
     var spots = routeRows().filter(function (r) { return r.shop === shop || (c.id && r.id === c.id); }).map(function (r) { return { r: r, d: ds.filter(function (d) { return d.day === r.day; })[0] }; })
+      .concat(extraRows().filter(function (r) { return (r.shop === shop || (c.id && r.id === c.id)) && !r.off; }).map(function (r) { return { r: r, d: ds.filter(function (d) { return d.date === r.date; })[0] }; }))
       .filter(function (x) { return x.d; }).sort(function (a, b) { return dmyNum(a.d.date) - dmyNum(b.d.date); });
     $('wkMore').innerHTML = (c.notes ? '<h4>Notes</h4><div>' + esc(c.notes) + '</div>' : '') + '<h4>On the Order list</h4>' + (spots.length ? spots.map(function (x) {
       var note = runNote(x.r.ref, x.d.date);
-      return '<button type="button" class="wkspot" data-go="' + esc('order|' + x.d.date + '|' + x.r.ref) + '"><span><b>' + esc(x.r.day + ' ' + x.d.date.slice(0, 5) + ' · ' + x.r.vehicle + (x.r.seq ? ' #' + x.r.seq : '')) + '</b>' + (x.r.w || x.r.m || x.r.oo ? ' <span class="tag">' + (x.r.w ? (x.r.wt ? 'WT' : 'W') : x.r.m ? 'M' : 'order only') + '</span>' : '') +
+      return '<button type="button" class="wkspot" data-go="' + esc('order|' + x.d.date + '|' + x.r.ref) + '"><span><b>' + esc(x.r.day + ' ' + x.d.date.slice(0, 5) + ' · ' + x.r.vehicle + (x.r.seq ? ' #' + x.r.seq : '')) + '</b>' + (x.r.w || x.r.m || x.r.oo || x.r.x ? ' <span class="tag">' + (x.r.x ? 'extra' : x.r.w ? (x.r.wt ? 'WT' : 'W') : x.r.m ? 'M' : 'order only') + '</span>' : '') +
         '<span class="sub" style="display:block">' + esc(fullAddr(x.r)) + '</span>' + (x.r.notes ? '<span class="sub" style="display:block">📌 ' + esc(x.r.notes) + '</span>' : '') + (note ? '<span class="sub" style="display:block">📝 ' + esc(note) + '</span>' : '') + '</span><span class="sub">Show ›</span></button>';
     }).join('') : '<div class="sub">Not on any run.</div>');
   }
@@ -3451,6 +3882,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     if (weekChanges().length) { leaveWeek(); return; }
     var k = cKey(c);
     if (b.dataset.wk === 'edit') { closeWeek(); openEditor(clientByKey(k) || c); }
+    else if (b.dataset.wk === 'extra') { closeWeek(); openExtra({ c: c }); }
     else if (c.schedule === 'Paused' || c.until) { var items = clientItems([k]); closeWeek(); quick(function () { localPause([k], false); }, 'uiBulkClients', items, 'resume', '', LIGHT, LOUD); }
     else { openPausePop([k], b); closeWeek(); }
   });
@@ -3473,9 +3905,6 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   function closeWeek() { $('weekDrawer').classList.remove('show'); if (!$('drawer').classList.contains('show')) $('scrim').classList.remove('show'); wk = null; }
 
   /* ---------- events ---------- */
-  if (window.__IN_TAB) {
-    window.addEventListener('beforeunload', function (e) { e.preventDefault(); e.returnValue = ''; return ''; });
-  }
   $('ctlNav').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-pane]'); if (!b) return;
     document.querySelectorAll('#ctlNav button').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
@@ -3802,6 +4231,8 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     else if ($('drawer').classList.contains('show')) closeEditor();
     else if ($('routeDrawer').classList.contains('show')) closeRoute();
     else if ($('rsDrawer').classList.contains('show')) closeRsCheck();
+    else if ($('xDrawer').classList.contains('show')) closeExtra();
+    else if ($('rcDrawer').classList.contains('show')) closeCheck();
     else closeDup();
   };
   $('fCancel').onclick = closeEditor;
@@ -3869,6 +4300,8 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
       else if ($('dupDrawer').classList.contains('show')) closeDup();
       else if ($('routeDrawer').classList.contains('show')) closeRoute();
       else if ($('rsDrawer').classList.contains('show')) closeRsCheck();
+    else if ($('xDrawer').classList.contains('show')) closeExtra();
+    else if ($('rcDrawer').classList.contains('show')) closeCheck();
       $('daysPop').classList.remove('show'); $('filterPop').classList.remove('show'); $('pausePop').classList.remove('show'); $('oMenu').classList.remove('show'); $('oNote').classList.remove('show');
     }
   });
@@ -4008,7 +4441,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   function canRefresh() {
     return $('autoRef').checked && !document.hidden && busyCount === 0 && pendingQuick === 0 && !markTimer && !flagTimer &&
       !$('drawer').classList.contains('show') && !$('weekDrawer').classList.contains('show') && !$('daysPop').classList.contains('show') &&
-      !$('routeDrawer').classList.contains('show') && !$('oMenu').classList.contains('show') && !$('pausePop').classList.contains('show') && !$('oNote').classList.contains('show');
+      !$('routeDrawer').classList.contains('show') && !$('xDrawer').classList.contains('show') && !$('rcDrawer').classList.contains('show') && !$('oMenu').classList.contains('show') && !$('pausePop').classList.contains('show') && !$('oNote').classList.contains('show');
   }
   /* Only what changed since the last load (often nothing but the clock); everything every 10 minutes */
   var LIVE_KEYS = ['partial', 'versions', 'loadedAt', 'phone', 'queued'];
@@ -4084,7 +4517,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   }
 
   /* ---------- requests to the sheet ---------- */
-  var READS = { uiGetStateIf: 1, uiGetClientWeek: 1, uiAfterOpen: 1, unread: 1, ping: 1, login: 1, plUiList: 1, plUiThread: 1, plUiClients: 1 };
+  var READS = { uiGetStateIf: 1, uiGetClientWeek: 1, uiAfterOpen: 1, uiMapPoints: 1, uiRunTimes: 1, unread: 1, ping: 1, login: 1, plUiList: 1, plUiThread: 1, plUiClients: 1 };
   /* Wording matters: the panel repeats a request by itself when an error says busy / lock / timed out / try again.
      A request that may have reached the sheet must not be repeated by itself, or a text could go out twice. */
   function post(o) {
@@ -4329,7 +4762,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   /* The phone's Back button closes what's open, then goes to Today, and only then leaves the app */
   window.addEventListener('popstate', function (e) {
     if (!running || (e.state && e.state.app)) return;
-    var stay = true, shown = ['fCancel:drawer', 'rtCancel:routeDrawer', 'wkCancel:weekDrawer', 'dupClose:dupDrawer', 'rsClose:rsDrawer'].filter(function (x) { return $(x.split(':')[1]).classList.contains('show'); })[0];
+    var stay = true, shown = ['fCancel:drawer', 'rtCancel:routeDrawer', 'wkCancel:weekDrawer', 'dupClose:dupDrawer', 'rsClose:rsDrawer', 'xCancel:xDrawer', 'rcClose:rcDrawer'].filter(function (x) { return $(x.split(':')[1]).classList.contains('show'); })[0];
     var pop = D.querySelector('.pop.show, .msgpop.show');
     if (D.querySelector('.sheet.show')) closeSheets();
     else if (pop) { if (pop.id === 'dayPick') D.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); pop.classList.remove('show'); }
