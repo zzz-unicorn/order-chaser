@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Order Chaser</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-sTLZrSeR99vJrywiegCLdb7/i09DSQYsTu9ZQyTg/7g=' 'sha256-uWE3GyKa2/5UG1KuIKCpg2oUFGY6Ake1lve+c94S2t4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-bJIvVesW2VsQDyYkZWOHG8+SxwuXc6U8OhW0C88nAPo=' 'sha256-bLDN6g6PNSuCgT3TGzt0kkeG8NpUnPOdKip8uxytV/M=' 'sha256-woGlndaHOGS5+ksxXa853b+DTvRmF1+hazO3vLpw+Mg='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d2f29">
@@ -13,6 +13,24 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Order Chaser">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.json">
+<script>/* light or dark: this phone or computer's own choice, set before anything is drawn */
+(function () {
+  var R = document.documentElement, q = window.matchMedia && matchMedia('(prefers-color-scheme: dark)'), pick = 'auto';
+  function read() { try { pick = localStorage.getItem('webTheme') || 'auto'; } catch (e) {} if (pick !== 'dark' && pick !== 'light') pick = 'auto'; }
+  function now() { return pick === 'dark' || (pick === 'auto' && q && q.matches) ? 'dark' : 'light'; }
+  function show() {
+    var t = now(), f = document.getElementById('msgFrame'), w = f && f.contentWindow; R.setAttribute('data-theme', t);
+    document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0c1513' : '#0d2f29';
+    document.querySelectorAll('.look button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.look === pick); });
+    if (w && w.applyTheme) w.applyTheme(t);
+  }
+  window.__look = { now: now, show: show, html: '<div class="look" role="group" aria-label="Light or dark"><button type="button" data-look="auto">Auto</button><button type="button" data-look="light">Light</button><button type="button" data-look="dark">Dark</button></div>' };
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.look button'); if (!b) return; pick = b.dataset.look; try { localStorage.setItem('webTheme', pick); } catch (x) {} show(); });
+  window.addEventListener('storage', function (e) { if (e.key === 'webTheme') { read(); show(); } });
+  if (q) { if (q.addEventListener) q.addEventListener('change', show); else q.addListener(show); }
+  read(); show();
+})();
+</script>
 <style>
   :root {
     --ink: #1f2328; --muted: #59636e; --faint: #8c959f;
@@ -695,6 +713,56 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   .odays button { padding: 5px 8px; } .odays .wk { padding: 0 3px; }
   .ctlnav { padding-left: 20px; width: 184px; background: none; border: 0; } .ctlnav button[aria-selected="true"] { color: var(--accent); }
 }
+
+/* ==== dark mode (web app only). Screen only, so printing stays black on white. Order list colours keep their meaning: P green, W blue, WT blue stripes, M purple, NO red, order only yellow. ==== */
+.look { display: inline-flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--track); } .look button { border: 0; background: none; border-radius: 9px; padding: 7px 14px; font-weight: 600; color: var(--muted); } .look button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(13,47,41,.16); }
+.lookrow { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; } .lookrow h3 { margin: 0; } .lookrow .help { margin: 2px 0 0; }
+#whoPop .look { display: flex; margin: 10px 0 2px; } #whoPop .look button { flex: 1; width: auto; margin: 0; padding: 7px 4px; }
+.sheet > .lookrow { font-size: 16px; } .sheet > .look, .sheet > .lookrow { display: none; }
+:root { --track: #e6ebe8; }
+@media (max-width: 820px), (max-height: 500px) and (pointer: coarse) {
+  .sheet > .lookrow { display: flex; border-top: 1px solid var(--line); padding-top: 12px; } .look button { min-height: 42px; padding: 7px 16px; font-size: 15px; } .card .look { width: 100%; } .card .look button { flex: 1; }
+  .drawer .ft .btn.primary { flex: 3 1 auto; white-space: nowrap; }
+  .drawer .row:has(> .switch + label) { flex-wrap: nowrap; }
+  #fPauses > div { flex-wrap: wrap; } #fPauses input[type=date] { width: auto !important; flex: 1 1 130px; min-width: 0; }
+  body:has(.drawer.show) .toast { bottom: auto; top: calc(8px + env(safe-area-inset-top)); }   /* a message must not cover the form or its buttons */
+}
+@media screen {
+  /* small grey words, readable on every background in light mode too */
+  :root { --faint: #5b6862; } :is(.orow, .wsr):is(.done, .m-P, .m-W, .m-WT, .m-M, .paused, .oo) { --muted: #37443e; --faint: #37443e; } .mk.P { background: #1a7a49; } .misstag { background: #bf3f0a; }
+  :root[data-theme=dark] { color-scheme: dark;
+    --ink: #e6efeb; --muted: #a3b5ae; --faint: #92a59d; --line: #2c3f39; --line-soft: #20302b; --bg: #0c1513; --surface: #14211e; --track: #1d2c28; --deep: #0a1f1b;
+    --accent: #5fd3b5; --accent-ink: #fff; --accent-soft: #17382f; --fill: #0f7f69; --wait: #ff938c; --wait-bg: #3d1d1e; --rep: #f0c765; --rep-bg: #3a2d10; --ord: #74dc9c; --ord-bg: #153724; --none: #b5c4be; --none-bg: #22312c;
+    --lift: 0 1px 2px rgba(0,0,0,.3); --float: 0 12px 40px rgba(0,0,0,.6); }
+  /* filled buttons: white on a mid green */
+  [data-theme=dark] :is(.btn.primary, .btn.sendnow, .days button[aria-pressed="true"], .seg button[aria-pressed="true"], .tt .runs button[aria-pressed="true"], .xdays button[aria-pressed="true"], #oMenu button.on .tg) { background: var(--fill); border-color: var(--fill); color: #fff; }
+  [data-theme=dark] :is(.btn.primary, .btn.sendnow):hover:not(:disabled) { background: #0d6f5c; } [data-theme=dark] .switch span { background: #44564f; } [data-theme=dark] .switch input:checked + span { background: #1a9c81; }
+  [data-theme=dark] .btn:not(.primary):not(.sendnow):not(.ord):not(.none):hover:not(:disabled) { background: #1b2b27; } [data-theme=dark] .btn.ord:hover:not(:disabled) { background: #1b4a30; } [data-theme=dark] .btn.none:hover:not(:disabled) { background: #2c3e38; }
+  [data-theme=dark] :is(.choice button[aria-pressed="true"][data-v="Ordered"], #oAheadBtn[aria-pressed="true"]) { background: #1a7a49; border-color: #1a7a49; color: #fff; } [data-theme=dark] .choice button[aria-pressed="true"][data-v="No order"] { background: #52645d; border-color: #52645d; } [data-theme=dark] :is(.choice button[aria-pressed="true"][data-v="Waiting"], .btn.danger.armed, .toast.bad) { background: #b3262f; border-color: #b3262f; color: #fff; }
+  [data-theme=dark] :is(.tabs, .odays) { background: var(--track); } [data-theme=dark] :is(.tabs, .odays:not(.weekmode), .look) button[aria-pressed="true"] { background: #334a42; color: #fff; } [data-theme=dark] .tabs button[aria-pressed="true"] .n, [data-theme=dark] .odays button[aria-pressed="true"] small { color: #d3dfda; }
+  [data-theme=dark] :is(.pop, .msgpop, .sheet) { background: #1a2925; } [data-theme=dark] .drawer { background: #111d1a; } [data-theme=dark] :is(.scrim, body:has(.sheet.show, .pop.show, .msgpop.show) #veil) { background: rgba(0,0,0,.6); } [data-theme=dark] .sheet.show::before { background: #465a53; } [data-theme=dark] .omenu .ic { opacity: .9; }
+  [data-theme=dark] :is(.toast:not(.bad), .bulk) { background: #24443c; color: #fff; }
+  [data-theme=dark] tbody tr:hover td { background: #182723; }
+  [data-theme=dark] :is(input:not([type=checkbox]), select, textarea):focus-visible { box-shadow: 0 0 0 3px rgba(95,211,181,.22); }
+  /* warnings and labels */
+  [data-theme=dark] .phonewarn { background: #3d1d1e; color: #ffb4ae; } [data-theme=dark] .phonewarn .sub { color: #efa8a2; } [data-theme=dark] :is(#offbar, .qbadge, .qbadge .linkish) { background: #3a2d10; color: #f3d48a; } [data-theme=dark] body.fromcopy #loaded { color: #f0b45c; }
+  [data-theme=dark] :is(.tag, .ptag.soft, .mk.WTx) { background: #263732; color: #b9c8c2; } [data-theme=dark] .count:not(.hot):not(#cntOrders) { background: #2a3b36; color: #c3d1cb; }
+  [data-theme=dark] :is(.tag.special, .duptag, .mk.S, .chips button[aria-pressed="true"], #oDupBtn[aria-pressed="true"]) { background: #46360f; border-color: #8a6a1c; color: #f6d585; }
+  [data-theme=dark] :is(.tag.call, .p-Sent, .callto.textto, #omCall .textto) { background: #1c3157; color: #b5cdff; } [data-theme=dark] :is(.tag.wa, .tag.autotick, .osugg:not(.no)) { background: #153724; color: #8ae5ad; } [data-theme=dark] .osugg.no { background: #43231c; color: #ffb7a3; } [data-theme=dark] .tag.away { background: #33244d; color: #d6bcff; }
+  [data-theme=dark] .btn.wa { color: #8ae5ad; border-color: #2f6b48; } [data-theme=dark] .btn.call { color: #b5cdff; border-color: #35518a; }
+  [data-theme=dark] .mtag { background: #33244d; border-color: #5b4390; color: #dcc8ff; } [data-theme=dark] .xtag { background: #12404a; color: #a9e6f2; } [data-theme=dark] .runtag { background: #1d3833; color: #b7dcd3; } [data-theme=dark] mark { background: #6b5710; color: #fff; }
+  [data-theme=dark] .gapday { background: #431a2f; border-color: #a43a6d; color: #ffc4dd; } [data-theme=dark] .odays button .gw { color: #ff9cc8; } [data-theme=dark] .odays button .dw { color: #f0c765; }
+  [data-theme=dark] .issue.l2 { border-left-color: #d4a72c; }
+  /* Order list */
+  [data-theme=dark] .ovan .vh .wc { color: #9dbcff; } [data-theme=dark] .ovan .vh .pc { color: #cdb8ff; } [data-theme=dark] :is(.orow, .wsr) .tick { border-color: #5a6f67; background: #0f1a17; }
+  [data-theme=dark] :is(.orow, .wsr):is(.done, .m-P, .m-W, .m-WT, .m-M, .paused, .oo) { --muted: #d0dcd7; --faint: #c3d0cb; --line-soft: #2c3f39; } [data-theme=dark] .orow.done { background: #15291f; }
+  [data-theme=dark] :is(.orow, .wsr).m-P { background: #17492c; } [data-theme=dark] :is(.orow, .wsr).m-W { background: #1d3c78; box-shadow: inset 4px 0 0 #6f9dff; } [data-theme=dark] :is(.orow, .wsr).m-WT { background: repeating-linear-gradient(135deg, #1d3c78 0 10px, #12203f 10px 20px); box-shadow: inset 4px 0 0 #6f9dff; } [data-theme=dark] :is(.orow, .wsr).m-M { background: #40296e; box-shadow: inset 4px 0 0 #a680f0; }
+  [data-theme=dark] :is(.orow, .wsr).paused { background: #5c2222; box-shadow: inset 4px 0 0 #ff7b73; } [data-theme=dark] :is(.orow.paused .nl > b, .orow.paused .nm > b, .wsr.paused .nm b) { color: #ffd3cf; } [data-theme=dark] .orow.oo:not(.done):not(.paused), [data-theme=dark] .wsr.oo:not(.m-P):not(.m-W):not(.m-WT):not(.m-M):not(.paused) { background: #56450e; box-shadow: inset 4px 0 0 #e8b71a; }
+  [data-theme=dark] :is(.orow, .wsr).m-P .tick { background: #1f8a53; border-color: #1f8a53; } [data-theme=dark] :is(.orow, .wsr):is(.m-W, .m-WT) .tick { background: #2b5fc7; border-color: #6f9dff; } [data-theme=dark] :is(.orow, .wsr).m-M .tick { background: #6a3fb5; border-color: #a680f0; } [data-theme=dark] :is(.orow, .wsr).paused .tick { border-color: #ff7b73; }
+  [data-theme=dark] .mk.P { background: #1a7a49; } [data-theme=dark] .mk.WT { background: #16264a; color: #cfdeff; border-color: #6f9dff; } [data-theme=dark] :is(.misstag) { background: #b83d0b; }
+  [data-theme=dark] .orow .onote, [data-theme=dark] .orow .onote:hover { background: #46360f; color: #fbe2a4; } [data-theme=dark] .orow .onote.run, [data-theme=dark] .orow .onote.run:hover { background: #16305a; color: #cfe0ff; } [data-theme=dark] .orow .onote.run.done, [data-theme=dark] .orow .onote.run.done:hover { background: #123524; color: #a8ebc2; }
+  [data-theme=dark] :is(.linkish, .omenu button, .ctlnav button, .wsr:not([class*=m-]):not(.paused):not(.oo)):hover { background: #20312c; }
+}
 </style>
 </head>
 <body>
@@ -1181,7 +1249,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
 <div id="printArea"></div>
 <div class="toast" id="toast" role="status"></div>
 
-<div class="pop" id="whoPop"><div class="sub">Signed in as</div><b id="whoName"></b><button class="btn" id="signOut">Sign out</button></div>
+<div class="pop" id="whoPop"><div class="sub">Signed in as</div><b id="whoName"></b><div id="whoLook"></div><button class="btn" id="signOut">Sign out</button></div>
 <div id="gate" hidden><div class="box"><img src="icon-192.png" alt=""><h1>Order Chaser</h1>
   <div id="gPin" hidden><p>Type your 6-digit PIN</p><input id="pinIn" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="PIN"><button id="pinGo">Sign in</button><div class="gerr" id="pinErr" role="alert"></div></div>
   <div id="gLink" hidden><p>Open the web app link from the sheet, or paste it here.</p><input id="linkIn" placeholder="Paste the link" autocomplete="off" aria-label="Web app link"><button id="linkGo">Open</button><div class="gerr" id="linkErr" role="alert"></div></div>
@@ -3652,7 +3720,17 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     if (!veh) { $('rtErr').textContent = 'Pick or type a vehicle.'; return; }
     if (!nm) { $('rtErr').textContent = 'Enter the customer name.'; return; }
     if (r.seq && isNaN(parseFloat(r.seq))) { $('rtErr').textContent = 'SEQ should be a number.'; return; }
-    if (routeRows().some(function (x) { return x.ref !== rtRef && x.day === day && x.vehicle === veh && normN(x.name) === normN(nm); })) { $('rtErr').textContent = nm + ' is already on ' + day + ' ' + veh + '.'; return; }
+    // same customer twice on one run: allowed at a different address, the second spot is named after its place, e.g. "Kimmy (Lakemba)"
+    var sameRow = function (n) { return routeRows().filter(function (x) { return x.ref !== rtRef && x.day === day && x.vehicle === veh && normN(x.name) === normN(n); })[0]; };
+    var twin = sameRow(nm), renamed = '';
+    if (twin) {
+      var addr = String(r.address || '').replace(/\s+/g, ' ').trim(), place = String(r.suburb || '').trim() || addr;
+      if (!addr) { $('rtErr').textContent = nm + ' is already on ' + day + ' ' + veh + '. For a second shop, add its delivery address.'; return; }
+      if (normN(addr) === normN(twin.address)) { $('rtErr').textContent = nm + ' is already on ' + day + ' ' + veh + ' at that address.'; return; }
+      var alt = nm + ' (' + place.replace(/\b\w/g, function (ch) { return ch.toUpperCase(); }) + ')';
+      if (sameRow(alt)) { $('rtErr').textContent = alt + ' is already on ' + day + ' ' + veh + '.'; return; }
+      nm = alt; r.name = alt; renamed = alt;
+    }
     if (!rtRef) { r.ref = 'r' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); r.isNew = true; }
     var c = S.clients.filter(function (x) { return (r.id && x.id === String(r.id).trim()) || normN(x.name) === normN(nm); })[0];
     var row = [r.ref, day, veh, String(r.seq || '').trim(), String(r.id || '').trim(), nm, r.orderOnly ? 1 : 0, r.wt ? 2 : r.w ? 1 : 0, String(r.phone || '').trim(), c ? c.name.trim().toLowerCase() : '', String(r.address || '').trim(), String(r.notes || '').trim(), String(r.suburb || '').trim(), r.m ? [r.m.weeks, r.m.from] : 0];
@@ -3668,6 +3746,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
         if (!x.addresses.some(function (a) { return normN(a.address) === normN(ad); })) x.addresses.push({ address: ad, suburb: String(r.suburb || '').trim() });
       });
     }, 'uiSaveRoute', r, LIGHT, LOUD);
+    if (renamed) toast('Second shop for this customer on ' + day + ' ' + veh + ' – saved as “' + renamed + '”');
   };
   $('rtDelete').onclick = function () {
     var b = this;
@@ -4581,7 +4660,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
         if (!msgOpen() && lastList && Date.now() - lastList < 120000) return Promise.resolve({ same: true });
         lastList = Date.now(); return ask(msgOpen() ? 'plUiList' : 'unread', a);
       },
-      plUiSetTheme: function () { return Promise.resolve(true); }, plUiGetTheme: function () { return Promise.resolve('light'); }   // kept on this phone
+      plUiSetTheme: function () { return Promise.resolve(true); }, plUiGetTheme: function () { return Promise.resolve(window.__look.now()); }   // the app's own choice (theme.js)
     }),
     unread: function (n) { var c = $('cntMsgs'); c.textContent = n; c.hidden = !n; D.title = (n ? '(' + n + ') ' : '') + 'Order Chaser'; }
   };
@@ -4637,8 +4716,11 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
       return g;
     }
     var h = wrap('shTexts', 'Texts', D.querySelector('header .autobox'), $('phoneOk'));
-    h.insertAdjacentHTML('beforeend', '<div class="sub signrow" id="shFor"></div><div class="signrow"><span>Signed in as <b></b></span><button class="btn" type="button">Sign out</button></div>');
+    h.insertAdjacentHTML('beforeend', '<div class="lookrow"><span>Look</span>' + window.__look.html + '</div><div class="sub signrow" id="shFor"></div><div class="signrow"><span>Signed in as <b></b></span><button class="btn" type="button">Sign out</button></div>');
     h.querySelector('.signrow b').textContent = store('webName') || ''; h.querySelector('.signrow .btn').onclick = function () { $('signOut').click(); };
+    $('whoLook').innerHTML = window.__look.html;
+    D.querySelector('.ctlpane[data-pane=sending]').insertAdjacentHTML('afterbegin', '<div class="card" id="lookCard"><div class="lookrow"><div><h3>Light or dark</h3><p class="help">Only on this device. Auto follows its own setting.</p></div>' + window.__look.html + '</div></div>');
+    window.__look.show();
     wrap('shToday', 'Today: show', $('tContact'), $('tDate')); wrap('shClients', 'Clients', $('filterBtn'), $('dupBtn')); wrap('shOrders', 'Order list', $('oWeek').closest('label.row'), $('oPrint'));
     D.querySelector('header').insertAdjacentHTML('beforeend', '<div id="pgTitle"></div><div id="hdBtns"><button type="button" id="textsBtn"><span></span></button>' +
       '<button type="button" id="findBtn" aria-label="Search" aria-pressed="false">' + ICON('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>') + '</button>' +
