@@ -459,6 +459,19 @@
   /* toast + busy */
   .toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 9px 14px; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.2); z-index: 40; display: none; max-width: 80%; }
   .toast.show { display: block; }
+  .toast button { margin-left: 12px; border: 0; border-radius: 6px; padding: 4px 10px; background: rgba(255,255,255,.2); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .todo { display: flex; align-items: center; gap: 6px; padding: 8px 12px; overflow-x: auto; scrollbar-width: none; } .todo:empty { display: none; }
+  .todo > span { color: var(--muted); font-weight: 600; font-size: 12px; } .todo button { flex: none; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
+  .todo button:hover { border-color: var(--accent); color: var(--accent); } .todo button b { color: var(--wait); } .todo .tofind { display: none; }
+  #todayTable tr.cur td { background: var(--accent-soft); } #todayTable tr.cur td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+  button.runtag { border: 0; font-family: inherit; cursor: pointer; } button.runtag:hover, .orow .nl > b[data-ocard]:hover { text-decoration: underline; } .orow .nl > b[data-ocard] { cursor: pointer; }
+  .gapday .btn { margin-left: 8px; }
+  #findPop { left: 50%; top: 70px; transform: translateX(-50%); width: min(560px, calc(100vw - 16px)); z-index: 62; padding: 10px; } #findPop input { width: 100%; font-size: 16px; padding: 10px 12px; }
+  #findList { max-height: min(56vh, 460px); overflow: auto; margin-top: 6px; } #findList button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; background: none; border-radius: 8px; padding: 9px 10px; font: inherit; color: var(--ink); cursor: pointer; }
+  #findList button > span:first-child { flex: 1; min-width: 0; } #findList button.on, #findList button:hover { background: var(--accent-soft); } #findKeys { padding: 8px 10px 2px; }
+  #findAll kbd { font: inherit; font-weight: 400; font-size: 11px; color: var(--faint); margin-left: 8px; }
+  .wkacts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; } .wkacts:empty { display: none; } #wkMore h4 { margin: 18px 0 4px; font-size: 13px; } #wkMore .wkspot { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--line-soft); background: none; padding: 9px 0; font: inherit; color: var(--ink); cursor: pointer; }
+  #wkMore .wkspot > span:first-child { flex: 1; min-width: 0; } #wkMore .wkspot:hover b { text-decoration: underline; }
   .toast.bad { background: var(--wait); }
   .busy { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50; overflow: hidden; display: none; }
   .busy.show { display: block; }
@@ -470,6 +483,7 @@ html, body { height: 100%; }
 body { height: 100dvh; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
 #tab-messages iframe { flex: 1; width: 100%; border: 0; display: block; }
 [hidden] { display: none !important; }
+body:has(#tab-messages.active) .toast { bottom: 100px; }   /* clear of the box where a text is typed */
 #whoBtn { white-space: nowrap; }
 #offbar { display: none; align-items: center; gap: 10px; padding: 7px 16px; background: #fff4cc; color: #6b4a00; border-bottom: 1px solid #ecd58a; font-weight: 600; }
 #offbar.show { display: flex; } #offbar button { margin-left: auto; flex: none; }
@@ -494,7 +508,9 @@ body { height: 100dvh; overscroll-behavior: none; -webkit-tap-highlight-color: t
   input, select, textarea { font-size: 16px !important; }   /* smaller text makes iPhones zoom in on every tap */
   /* top bar: one line. Everything that isn't needed all the time is in a sheet that comes up from the bottom */
   header { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 0 8px; padding: calc(4px + env(safe-area-inset-top)) 8px 4px 14px; }
-  header > .brand, header > .spacer, header > #popOut, header > #whoBtn, .phoneok { display: none !important; }
+  header > .brand, header > .spacer, header > #popOut, header > #whoBtn, header > #findAll, .phoneok, #findKeys { display: none !important; }
+  .todo { padding: 6px 10px 2px; } .todo > span { display: none; } .todo .tofind { display: block; } .todo button { padding: 8px 13px; }
+  #findPop.show { top: calc(8px + env(safe-area-inset-top)) !important; bottom: auto !important; transform: none; animation: none; }
   #pgTitle { display: block; grid-column: 1; grid-row: 1; font-size: 17px; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #refresh { grid-column: 1; grid-row: 2; justify-self: start; padding: 1px 12px 3px 0; line-height: 1.2; } .loaded { min-width: 0; }
   #hdBtns { display: flex; align-items: center; gap: 4px; grid-column: 2; grid-row: 1 / span 2; }
@@ -579,7 +595,7 @@ body { height: 100dvh; overscroll-behavior: none; -webkit-tap-highlight-color: t
   .choice button { padding: 11px 4px; font-size: 13px; }
   .pop, .msgpop { left: 8px !important; right: 8px !important; top: auto !important; bottom: calc(8px + env(safe-area-inset-bottom)) !important; width: auto !important; max-height: 82dvh; overflow: auto; border-radius: 16px; z-index: 61; }
   .omenu button, #oMenu > button { min-height: 46px; font-size: 15px; } #oMenu .omseg button { min-height: 44px; }
-  .toast { bottom: calc(76px + env(safe-area-inset-bottom)); width: max-content; max-width: 92%; z-index: 70; }
+  .toast { bottom: calc(76px + env(safe-area-inset-bottom)); width: max-content; max-width: 92%; z-index: 70; } body:has(#tab-messages.active) .toast { bottom: calc(150px + env(safe-area-inset-bottom)); }
 }
 @media (max-height: 500px) and (pointer: coarse) {   /* phone on its side */
   header { padding-top: 0; padding-bottom: 0; } #hdBtns button { height: 38px; }
@@ -684,6 +700,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
 <header>
   <div class="brand">Order Chaser<small id="nextDelivery">Loading…</small></div>
   <div class="spacer"></div>
+  <button class="btn small" id="findAll" title="Find any customer, from any screen">Find customer<kbd>Ctrl K</kbd></button>
   <div class="autobox" title="Turns automatic texting from your phone on or off">
     <label class="switch"><input type="checkbox" id="hdrAuto" aria-label="Automatic sending"><span></span></label>
     <span>Automatic texts <b id="hdrAutoTxt">–</b></span>
@@ -736,7 +753,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
       <div class="spacer"></div>
       <button class="btn small" id="tClear">Clear selection</button>
     </div>
-    <div class="tablewrap"><div id="todayTable" class="loading">Loading…</div></div>
+    <div class="tablewrap"><div class="todo" id="todo"></div><div id="todayTable" class="loading">Loading…</div></div>
   </section>
 
   <!-- CLIENTS -->
@@ -797,7 +814,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
         <button data-pane="messages" aria-selected="false">Messages<small>What the texts say</small></button>
         <button data-pane="special" aria-selected="false">Special orders<small>Weekly &amp; one-off texts</small></button>
         <button data-pane="clients" aria-selected="false">Clients<small>Every X days</small></button>
-        <button data-pane="tools" aria-selected="false">Tools<small>Chase early · lists</small></button>
+        <button data-pane="tools" aria-selected="false">Tools<small>Lists</small></button>
       </nav>
       <div class="ctlpane active" data-pane="sending">
         <div class="card">
@@ -889,11 +906,9 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
       </div>
       <div class="ctlpane" data-pane="tools">
         <div class="card">
-        <h3>Chase days early</h3>
-        <p class="help">Add the clients due on these delivery days to today's list, e.g. on Friday pick Mon and Tue.</p>
-        <div class="days" id="earlyDays"></div>
-        <div class="row" style="margin-top:12px">
-          <button class="btn primary" id="earlyAdd" disabled>Add to today's list</button>
+        <h3>Today's list</h3>
+        <p class="help">It builds itself at about 5am and when you save Text times. To ask for orders further ahead, tick more delivery days on a line in Controls → Sending → Text times.</p>
+        <div class="row">
           <button class="btn" id="rebuild" title="Rebuild the list for the next delivery day">Rebuild today's list</button>
         </div>
       </div>
@@ -1012,8 +1027,10 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
 <aside class="drawer" id="weekDrawer" aria-label="This week">
   <div class="hd"><span id="wkTitle">This week</span><div class="sub" id="wkSub" style="font-weight:400"></div></div>
   <div class="bd">
+    <div class="wkacts" id="wkActs"></div>
     <p class="wkhelp">Their delivery days for the next 7 days. Choose for each day – days not on today's list yet are remembered and applied when they're added, so no texts go out for them.</p>
     <div id="wkDays"><div class="loading">Loading…</div></div>
+    <div id="wkMore"></div>
   </div>
   <div class="ft">
     <button class="btn primary" id="wkSave">Save</button>
@@ -1035,6 +1052,11 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   <div class="row" style="margin:14px 0 0"><button class="btn small" id="filterClear">Clear filters</button><div class="spacer"></div><button class="btn small primary" id="filterDone">Done</button></div>
 </div>
 
+<div class="pop" id="findPop" role="dialog" aria-label="Find customer">
+  <input class="t" id="findIn" type="search" placeholder="Name, customer number, phone or address" autocomplete="off">
+  <div id="findList"></div>
+  <div class="sub" id="findKeys">Keys: 1 to 5 change screen · on Today, ↑ ↓ pick a row, then O ordered, N no order, T text, Enter open</div>
+</div>
 <div class="pop omenu" id="dayPick" style="width:300px"></div>
 <div class="pop omenu" id="aheadPop" style="width:320px"></div>
 <div class="pop omenu" id="oMenu">
@@ -1118,6 +1140,11 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   var SCHEDULES = ['Set days', 'Every X days', 'Daily', 'Specials only', 'Paused'];
   window.__panel = { clients: function () { return S ? S.clients : []; }, route: routeByRef, fmt: fmtMobile,   // for the Call and Text buttons, and Mark as ordered in Messages
     today: function (name) { return S ? S.today.filter(function (t) { return !t.type && t.name === name; }) : []; },
+    card: function (key) { openWeek(key); }, key: panelKey,
+    mark: function (name, date, status, undone) {   // Ordered / No order from Messages, same as the buttons on Today
+      var t = S.today.filter(function (x) { return !x.type && x.name === name && x.date === date; })[0]; if (!t) return false;
+      markToday([{ row: t.row, name: t.name, mobile: t.mobile, date: t.date, type: '' }], status, undone); return true;
+    }, day: dayName,
     ordered: function (name, date, status) { localStatus([{ name: name, date: date }], status); localGen++; renderHeader(); renderVisible(); refreshSoon(); },
     spots: function (mobile, names) {             // this customer's Order list stops, today and the next 7 days, with each day's note
       if (!S || !S.routes) return [];
@@ -1564,9 +1591,10 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
 
   function errText(e) { return (e && e.message ? e.message : String(e)).replace(/^Exception:\s*/, ''); }
   var toastTimer;
-  function toast(msg, bad) {
-    var t = $('toast'); t.textContent = msg; t.className = 'toast show' + (bad ? ' bad' : '');
-    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.className = 'toast'; }, bad ? 6000 : 3000);
+  function toast(msg, bad, label, fn) {       // label + fn: a button in the message, such as Undo
+    var t = $('toast'); t.textContent = msg;
+    if (label) { var b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = function () { t.className = 'toast'; fn(); }; t.appendChild(b); } t.className = 'toast show' + (bad ? ' bad' : '');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.className = 'toast'; }, label ? 8000 : bad ? 6000 : 3000);
   }
   function load() {
     return call('uiGetStateIf', {}).then(apply).catch(function (e) {
@@ -1646,7 +1674,157 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     var waiting = S.today.filter(function (t) { return t.status === 'Waiting'; }).length;
     $('cntWaiting').textContent = waiting;
     $('cntClients').textContent = S.clients.length;
+    renderTodo();
   }
+
+  /* ---------- getting from one screen to another ---------- */
+  function goTab(t) { document.querySelector('nav button[data-tab="' + t + '"]').click(); }
+  function goControls(pane, card) { goTab('controls'); document.querySelector('button[data-pane="' + pane + '"]').click(); if (card && $(card).scrollIntoView) $(card).scrollIntoView(); }
+  function goToday(status, contact) { ui.tStatus = status; ui.tContact = contact || ''; ui.tDate = ''; ui.tSearch = $('tSearch').value = ''; goTab('today'); renderToday(); }
+  function clearOFilters() { ui.oVeh = ''; ui.oSearch = $('oSearch').value = ''; ui.oWeek = ui.oDupOnly = ui.oMissOnly = ui.oGapOnly = ui.oAheadView = false; }
+  function flashORow(ref) {
+    var row = document.querySelector('.orow[data-ref="' + ref.replace(/"/g, '\\"') + '"]');
+    if (row) { row.scrollIntoView({ block: 'center' }); row.classList.add('flash'); setTimeout(function () { row.classList.remove('flash'); }, 1600); }
+  }
+  function goOrder(ref, date) {                // the Order list, on that day, at that customer
+    var r = routeByRef(ref); if (!r) return;
+    clearOFilters(); ui.oDate = date; if (r.oo) { ui.oHideOO = false; $('oHideOO').checked = false; }
+    goTab('orders'); renderOrders(); flashORow(ref);
+  }
+  function goGaps() {                          // the first day with someone who won't be texted
+    var rows = routeRows(), d = weekDates().filter(function (x) { return !x.past && rows.some(function (r) { return r.day === x.day && (needsClient(r) || textGap(r, x.date)); }); })[0];
+    clearOFilters();
+    if (d) { ui.oDate = d.date; if (rows.some(function (r) { return r.day === d.day && textGap(r, d.date); })) ui.oGapOnly = true; else ui.oMissOnly = true; }
+    goTab('orders'); renderOrders();
+  }
+  function renderTodo() {                      // what needs a person now, each one click away
+    var n = function (f) { return S.today.filter(f).length; }, by = function (c) { return function (t) { return t.contact === c && t.status === 'Waiting' && !t.paused; }; };
+    var list = [['replied', n(function (t) { return t.status === 'Replied - check'; }), 'reply to check', 'replies to check'], ['call', n(by('Call')), 'to call', 'to call'],
+      ['wa', n(by('WhatsApp')), 'WhatsApp to send', 'WhatsApps to send'], ['gaps', routeRows().length ? gapTotal() : 0, 'won\'t be texted', 'won\'t be texted']].filter(function (x) { return x[1]; });
+    $('todo').innerHTML = '<button type="button" class="tofind" data-todo="find">🔍 Find customer</button>' + (list.length ? '<span>To do</span>' : '') + list.map(function (x) {
+      return '<button type="button" data-todo="' + x[0] + '"><b>' + x[1] + '</b> ' + x[x[1] === 1 ? 2 : 3] + '</button>';
+    }).join('');
+  }
+  $('todo').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-todo]'), v = b && b.dataset.todo; if (!v) return;
+    if (v === 'find') openFind(); else if (v === 'gaps') goGaps(); else if (v === 'replied') goToday('Replied - check'); else goToday('Waiting', v === 'call' ? 'Call' : 'WhatsApp');
+  });
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]'); if (!g) return;
+    var v = g.dataset.go;
+    if (v === 'texttimes') goControls('sending', 'ttCard');
+    else if (v === 'rebuild') act('uiRebuild');
+    else if (v.indexOf('today|') === 0) goToday(v.slice(6));
+    else if (v.indexOf('order|') === 0) { var p = v.split('|'); if (!leaveWeek()) return; goOrder(p.slice(2).join('|'), p[1]); }
+  });
+
+  /* Ordered / No order on Today, with an Undo in the message (the row usually leaves the list you're looking at) */
+  function markToday(items, st, undone) {
+    var was = {}, keys = items.map(function (it) { return shopKey(it.name, it.date, it.type); });
+    S.today.forEach(function (t) { var i = t.row, k = items.filter(function (it) { return it.row === i; })[0]; if (k) was[shopKey(k.name, k.date, k.type)] = { status: t.status, guess: t.guess }; });
+    var saved = quick(function () { localStatus(items, st); }, 'uiSetStatus', items, st, LIGHT);
+    if (st !== 'Ordered' && st !== 'No order') return saved;
+    var one = items[0];
+    toast((items.length === 1 ? one.name + ', ' + dayName(one.date) : items.length + ' rows') + ': ' + st, false, 'Undo', function () {
+      saved.then(function () {                 // never overtakes the save it undoes
+        var groups = {}; items.forEach(function (it, i) { var w = was[keys[i]]; if (w && w.status !== st) (groups[w.status] = groups[w.status] || []).push(it); });
+        return Object.keys(groups).reduce(function (p, old) {
+          return p.then(function () { return quick(function () {
+            localStatus(groups[old], old);
+            groups[old].forEach(function (it) { S.today.forEach(function (t) { if (t.row === it.row) t.guess = was[shopKey(it.name, it.date, it.type)].guess; }); });
+          }, 'uiSetStatus', groups[old], old, LIGHT); });
+        }, Promise.resolve());
+      }).then(function () { refreshSoon(); if (undone) undone(); });
+    });
+    return saved;
+  }
+
+  /* ---------- Find customer (any screen) ---------- */
+  var findHits = [], findAt = 0;
+  function findRows(q) {
+    var words = q.toLowerCase().split(/\s+/).filter(Boolean), by = {}, out = [];
+    if (!words.length) return out;
+    S.clients.forEach(function (c) {
+      var k = c.name.trim().toLowerCase(), x = by[k];
+      if (!x) { x = by[k] = { name: c.name, id: c.id || '', key: cKey(c), mob: [], text: '', spots: [] }; out.push(x); }
+      if (c.mobile) x.mob.push(c.mobile);
+      x.text += ' ' + [c.name, c.id, c.mobile, fmtMobile(c.mobile), c.notes].join(' ');
+    });
+    routeRows().forEach(function (r) {
+      var k = r.shop || 'row ' + normN(r.name) + r.id, x = by[k];
+      if (!x) { x = by[k] = { name: r.name, id: r.id, ref: r.ref, day: r.day, mob: r.phone ? [String(r.phone)] : [], text: '', spots: [] }; out.push(x); }
+      x.spots.push(r.day + ' ' + r.vehicle); x.text += ' ' + [r.name, r.id, r.phone, r.address, r.suburb].join(' ');
+    });
+    out.forEach(function (x) { x.text = x.text.toLowerCase(); x.score = x.name.toLowerCase().indexOf(q.toLowerCase().trim()) === 0 || String(x.id) === q.trim() ? 0 : words.every(function (w) { return x.name.toLowerCase().indexOf(w) !== -1; }) ? 1 : 2; });
+    var digits = q.replace(/\D/g, '');
+    return out.filter(function (x) { return words.every(function (w) { return x.text.indexOf(w) !== -1; }) || (digits.length > 5 && x.text.replace(/\s/g, '').indexOf(digits) !== -1); })
+      .sort(function (a, b) { return a.score - b.score || a.name.localeCompare(b.name); }).slice(0, 12);
+  }
+  function renderFind() {
+    var q = $('findIn').value; findHits = findRows(q); findAt = Math.max(0, Math.min(findAt, findHits.length - 1));
+    $('findList').innerHTML = findHits.map(function (x, i) {
+      var t = S.today.filter(function (y) { return !y.type && x.key && y.name.trim().toLowerCase() === x.name.trim().toLowerCase(); })[0];
+      return '<button type="button" data-find="' + i + '" class="' + (i === findAt ? 'on' : '') + '"><span><b>' + esc(x.name) + '</b>' + (x.key ? '' : ' <span class="tag">not in clients</span>') +
+        '<span class="sub" style="display:block">' + esc([x.id ? '#' + x.id : '', x.mob[0] ? fmtMobile(x.mob[0]) : '', x.spots.slice(0, 4).join(', ')].filter(Boolean).join(' · ')) + '</span></span>' +
+        (t ? '<span class="pill p-' + statusClass(t.status) + '">' + esc(dayName(t.date) + ' ' + statusLabel(t.status)) + '</span>' : '') + '</button>';
+    }).join('') || (q.trim() ? '<div class="empty" style="padding:16px">No customer matches. <button type="button" class="btn small" id="findNew" style="display:inline-block;width:auto;border:1px solid var(--line);margin-left:6px">+ Add client</button></div>' : '');
+  }
+  function openFind() {
+    if (!S || document.querySelector('.drawer.show')) return;
+    document.querySelectorAll('.pop.show, .msgpop.show').forEach(function (p) { p.classList.remove('show'); });
+    $('findIn').value = ''; findAt = 0; renderFind(); $('findPop').classList.add('show'); $('findIn').focus();
+  }
+  function closeFind() { $('findPop').classList.remove('show'); $('findIn').blur(); }
+  function pickFind(i) {
+    var x = findHits[i]; if (!x) return; closeFind();
+    if (x.key) { openWeek(x.key); return; }
+    var d = weekDates().filter(function (w) { return !w.past && w.day === x.day; })[0]; if (d) goOrder(x.ref, d.date);
+  }
+  $('findAll').onclick = openFind;
+  $('findIn').oninput = function () { findAt = 0; renderFind(); };
+  $('findIn').onkeydown = function (e) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); findAt += e.key === 'ArrowDown' ? 1 : -1; renderFind(); var on = document.querySelector('#findList .on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest' }); }
+    else if (e.key === 'Enter') { e.preventDefault(); pickFind(findAt); }
+  };
+  $('findList').addEventListener('click', function (e) {
+    if (e.target.closest('#findNew')) { var v = $('findIn').value.trim(); closeFind(); openEditor(null); if (/^[\d\s+]+$/.test(v)) $('fMobile').value = v; else $('fName').value = v; return; }
+    var b = e.target.closest('[data-find]'); if (b) pickFind(+b.dataset.find);
+  });
+  document.addEventListener('mousedown', function (e) { if ($('findPop').classList.contains('show') && !$('findPop').contains(e.target)) closeFind(); });
+
+  /* ---------- keys ---------- */
+  var curKey = '', curAt = -1, curMarked = false;     // the row picked with the arrow keys on Today
+  function curRow() { return document.querySelector('#todayTable tr.cur'); }
+  function showCur() {                         // after the list is redrawn: stay on that customer, or on the next one after marking it. Never slides to someone else by itself
+    var rows = document.querySelectorAll('#todayTable tbody tr'), i = -1;
+    if (!curKey) return;
+    Array.prototype.forEach.call(rows, function (r, n) { if (r.querySelector('[data-tsel]').dataset.tsel === curKey) i = n; });
+    if (i === -1 && curMarked) i = Math.min(curAt, rows.length - 1);
+    curMarked = false; setCur(rows, i);
+  }
+  function setCur(rows, i) {
+    Array.prototype.forEach.call(rows, function (r, n) { r.classList.toggle('cur', n === i); });
+    curAt = i; curKey = i === -1 || !rows[i] ? '' : rows[i].querySelector('[data-tsel]').dataset.tsel;
+    if (curKey && rows[i].scrollIntoView) rows[i].scrollIntoView({ block: 'nearest' });
+  }
+  function panelKey(e) {
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && String(e.key).toLowerCase() === 'k') { e.preventDefault(); openFind(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat && !/^Arrow/.test(e.key) || !S) return;
+    var t = e.target;
+    if (t && t.closest && t.closest('[data-ocard]') && e.key === 'Enter') { t.click(); return; }
+    if (t && t.closest && t.closest('input:not([type=checkbox]), select, textarea, [contenteditable]') && t.getClientRects().length) return;   // typing (not in a form that was just closed)
+    if (document.querySelector('.pop.show, .msgpop.show, .drawer.show, .sheet.show')) return;
+    if (/^[1-5]$/.test(e.key)) { var nb = document.querySelectorAll('nav[role=tablist] button[data-tab]')[+e.key - 1]; if (nb) nb.click(); return; }
+    if (activeTab() !== 'today') return;
+    var rows = document.querySelectorAll('#todayTable tbody tr');
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (!rows.length) return; e.preventDefault(); setCur(rows, Math.max(0, Math.min(rows.length - 1, curAt + (e.key === 'ArrowDown' ? 1 : -1)))); if (t && t.blur && t !== document.body) t.blur(); return; }
+    var row = curRow(); if (!row || (t && t.closest && t.closest('button, a'))) return;
+    var b = { o: 'button[data-tone="Ordered"]', n: 'button[data-tone="No order"]', t: '.textto', enter: '.linkname' }[String(e.key).toLowerCase()], hit = b && row.querySelector(b);
+    if (!hit) return;
+    e.preventDefault(); curMarked = /^[on]$/i.test(e.key); hit.click();
+    var dp = document.querySelector('#dayPick.show [data-dp]'); if (dp) dp.focus();
+  }
+  document.addEventListener('keydown', panelKey);
 
   /* ---------- Today ---------- */
   function renderToday() {
@@ -1676,7 +1854,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     var runMap = {};
     routeRows().forEach(function (r) {
       if (!r.shop) return; var k = r.day + '|' + r.shop;
-      (runMap[k] = runMap[k] || []).push(r.vehicle + (r.seq ? ' #' + r.seq : '') + (r.oo ? ' · order only' : ''));
+      (runMap[k] = runMap[k] || []).push(['order|', r.ref, r.vehicle + (r.seq ? ' #' + r.seq : '') + (r.oo ? ' · order only' : '')]);
     });
 
     var q = ui.tSearch.toLowerCase().replace(/\s/g, ''), ids = {};
@@ -1697,8 +1875,9 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     $('tShowing').textContent = 'Showing ' + rows.length + ' of ' + S.today.length;
     $('todayTable').className = '';
     if (!rows.length) {
-      $('todayTable').innerHTML = '<div class="empty">' + (S.today.length ? 'Nothing matches these filters.' :
-        'The list is empty. It builds itself at about 5am, or use Controls → Rebuild today\'s list.') + '</div>';
+      $('todayTable').innerHTML = '<div class="empty">' + (S.today.length ? (ui.tStatus === 'Replied - check' && !q && !ui.tContact && !ui.tDate ? 'No replies left to check. ✓' : ui.tStatus === 'Waiting' && !q && !ui.tContact && !ui.tDate ? 'Nobody left to chase. ✓' : 'Nothing matches these filters.') + '<div style="margin-top:12px">' +
+          [['Replied - check', 'Show replies'], ['Waiting', 'Show waiting'], ['', 'Show everyone']].filter(function (x) { return x[0] !== ui.tStatus && (!x[0] || cnt(function (t) { return t.status === x[0]; })) || (!x[0] && (q || ui.tContact || ui.tDate)); }).map(function (x) { return '<button type="button" class="btn" data-go="today|' + x[0] + '" style="margin:0 4px">' + x[1] + '</button>'; }).join('') + '</div>' :
+        'The list is empty. It builds itself at about 5am.<div style="margin-top:12px"><button type="button" class="btn" data-go="rebuild">Build today\'s list now</button></div>') + '</div>';
     } else {
       var allSel = rows.every(function (t) { return tSel[tKey(t)]; });
       $('todayTable').innerHTML = '<table><thead><tr>' +
@@ -1717,7 +1896,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
           else if (t.status === 'Ordered' || t.status === 'No order') btns += '<button class="btn small" data-tone="Waiting" data-k="' + esc(k) + '" title="Undo – back to Waiting">Undo</button>';
           return '<tr class="' + (s ? 'sel' : '') + '"><td class="cb"><input type="checkbox" data-tsel="' + esc(k) + '"' + (s ? ' checked' : '') + ' aria-label="Select ' + esc(t.name) + '"></td>' +
             '<td class="num">' + (t.type ? '<span class="tag special" style="margin:0 0 2px" title="Special order text – sent ' + esc(dayName(t.date)) + '">' + esc(t.list || 'special') + '</span><div class="sub">' : '') + esc(dayName(t.date)) + ' ' + esc(t.date.slice(0, 5)) + (t.type ? '</div>' : '') +
-              (!t.type && runMap[dayName(t.date) + '|' + t.name.trim().toLowerCase()] ? '<div><span class="runtag" title="Order list: vehicle and SEQ">' + esc(runMap[dayName(t.date) + '|' + t.name.trim().toLowerCase()].join(', ')) + '</span></div>' : '') + '</td>' +
+              (!t.type && runMap[dayName(t.date) + '|' + t.name.trim().toLowerCase()] ? '<div>' + runMap[dayName(t.date) + '|' + t.name.trim().toLowerCase()].map(function (x) { return '<button type="button" class="runtag" data-go="' + esc(x[0] + t.date + '|' + x[1]) + '" title="Show on the Order list">' + esc(x[2]) + '</button>'; }).join(' ') + '</div>' : '') + '</td>' +
             '<td><div class="name"><button class="linkname" data-week="' + esc(t.mobile + '|' + t.name) + '" title="Open this week for ' + esc(t.name) + '">' + esc(t.name) + '</button>' + (t.paused ? (function () { var c = cMap[t.mobile + '|' + t.name]; return c && c.until && c.schedule !== 'Paused'
                 ? '<span class="tag away" title="Paused ' + (c.from ? 'from ' + esc(c.from) + ' ' : '') + 'until ' + esc(c.until) + '">paused ' + (c.from ? esc(c.from.slice(0, 5)) + '–' : 'till ') + esc(c.until.slice(0, 5)) + '</span>'
                 : '<span class="tag" title="Paused – never texted">paused</span>'; })() : '') + (t.contact === 'Call' ? '<span class="tag call">call</span>' : t.contact === 'WhatsApp' ? '<span class="tag wa">WhatsApp</span>' : '') + '</div>' +
@@ -1732,6 +1911,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     var n = Object.keys(tSel).length;
     $('tBulk').classList.toggle('show', n > 0);
     $('tSelCount').textContent = n + ' selected';
+    showCur();
   }
   function triesLine(t) {
     if (!t.texts) return '';
@@ -1790,7 +1970,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   function applyDayPick(list, st, it) {
     var onList = list.filter(function (o) { return o.row; }).map(function (o) { return { row: o.row.row, name: o.row.name, mobile: o.row.mobile, date: o.row.date, type: '' }; });
     var ahead = list.filter(function (o) { return !o.row; }).map(function (o) { return { date: o.date, status: st }; });
-    if (onList.length) quick(function () { localStatus(onList, st); }, 'uiSetStatus', onList, st, LIGHT);
+    if (onList.length) markToday(onList, st);
     if (ahead.length) quick(function () {}, 'uiSetClientWeek', { name: it.name, mobile: it.mobile }, ahead, LOUD);
   }
   $('dayPick').addEventListener('click', function (e) {
@@ -1985,7 +2165,6 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   }
 
   /* ---------- Controls ---------- */
-  var earlyPicked = [];
   function renderControls() {
     if (!ttIsDirty) { ttReset(); renderTT(); }
     var st = S.settings;
@@ -2098,7 +2277,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     $('prevFirst').textContent = f($('setFirst').value);
     $('prevFollow').textContent = f($('setFollow').value);
   }
-  function dayButtons(container, picked, onChange) {
+  function dayButtons(container, picked) {
     container.innerHTML = DAYS.map(function (d) {
       return '<button type="button" data-day="' + d + '" aria-pressed="' + (picked.indexOf(d) !== -1) + '">' + d + '</button>';
     }).join('');
@@ -2108,7 +2287,6 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
       if (i === -1) picked.push(d); else picked.splice(i, 1);
       picked.sort(function (a, b) { return DAYS.indexOf(a) - DAYS.indexOf(b); });
       b.setAttribute('aria-pressed', i === -1);
-      if (onChange) onChange(picked);
     };
   }
 
@@ -2377,7 +2555,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   }
   function addDayFor(r) {
     var g = textGap(r, ui.oDate); if (!g) return;
-    if (g.tt) { document.querySelector('nav button[data-tab="controls"]').click(); var sp = document.querySelector('button[data-pane="sending"]'); if (sp) sp.click(); if ($('ttCard').scrollIntoView) $('ttCard').scrollIntoView(); return; }
+    if (g.tt) { goControls('sending', 'ttCard'); return; }
     if (!g.add) { openEditor(g.c); return; }
     var days = DAYORDER.filter(function (d) { return clientDays(g.c).indexOf(d) !== -1 || d === r.day; }).join(',');
     quick(function () { localDays([cKey(g.c)], days); }, 'uiBulkClients', clientItems([cKey(g.c)]), 'setDays', days, LIGHT, LOUD);
@@ -2578,7 +2756,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     if (ui.oAheadView) { renderAheadList(later); return; }
     if (ui.oWeek && q) { renderWeekSearch(rows, q, vehicles); return; }
     var noTT = day && !ttCovers(day) && dayRows.some(function (r) { return !r.oo && !noText(r); });
-    $('oBody').innerHTML = (noTT ? '<div class="gapday">✉ <b>Nobody on ' + esc(day) + ' gets the order text:</b> no line in Controls → Sending → Text times has <b>' + esc(day) + '</b> ticked under “Clients delivering on”. Tick ' + esc(day) + ' on a text time and save.</div>' : '') + showVeh.map(function (v) {
+    $('oBody').innerHTML = (noTT ? '<div class="gapday">✉ <b>Nobody on ' + esc(day) + ' gets the order text:</b> no line in Controls → Sending → Text times has <b>' + esc(day) + '</b> ticked under “Clients delivering on”. Tick ' + esc(day) + ' on a text time and save.<button type="button" class="btn small" data-go="texttimes">Open Text times</button></div>' : '') + showVeh.map(function (v) {
       var list = dayRows.filter(function (r) { return r.vehicle === v; });
       var eff = list.map(function (r) { return { r: r, e: effMark(r, ui.oDate, tm, mm) }; });
       var ticked = eff.filter(function (x) { return x.e.m === 'P' || x.e.m === 'W' || x.e.m === 'WT' || x.e.m === 'M'; }).length;
@@ -2614,7 +2792,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
           return '<div class="orow' + (done ? ' done' : '') + (r.oo ? ' oo' : '') + (others ? ' dup' : '') + (e.off ? ' moff' : '') + (away || e.m === 'NO' || e.m === 'S' ? ' paused' : (e.m === 'P' || e.m === 'W' || e.m === 'WT' || e.m === 'M' ? ' m-' + e.m : '')) + '" data-ref="' + esc(r.ref) + '">' +
             '<button class="tick" data-otick="' + esc(r.ref) + '"' + (r.w ? (e.m === 'S' || e.m === 'NO' ? ' title="Back to standing order (' + (r.wt ? 'WT' : 'W') + ')"' : e.m === 'P' ? ' title="Next: no order this run"' : ' title="Next: adjusted order confirmed (P)"') : ' title="' + (e.m === 'P' ? 'Next: no order (NO)' : e.m === 'NO' || e.m === 'S' ? 'Next: clear' : 'Next: ordered (P)') + '"') + '>' + (done ? '✓' : '') + '</button>' +
             '<span class="sq">' + esc(r.seq || '–') + '</span>' +
-            '<div class="nm"><div class="nl"><b title="' + esc(r.name) + '">' + esc(r.name) + '</b>' +
+            '<div class="nm"><div class="nl"><b data-ocard="' + esc(r.ref) + '" role="button" tabindex="0" title="Open ' + esc(r.name) + '">' + esc(r.name) + '</b>' +
                 (pz ? '<span class="ptag' + (away ? '' : ' soft') + '" title="' + (away ? 'Client is away on this day – no order needed' : 'Texts paused – still orders') + '">⏸ ' + esc(pz) + '</span>' : '') +
                 (r.oo ? '<span class="tag" style="margin:0">order only</span>' : '') +
                 (r.m && !r.w ? '<button class="mtag" data-omonth="' + esc(r.ref) + '" title="Monthly order – click to change the next date (e.g. after a holiday)">🗓 ' + (!r.m.from ? 'monthly – set date' : e.off ? 'monthly · next ' + esc(mNext(r, ui.oDate).slice(0, 5)) : 'monthly · every ' + r.m.wk + ' wks') + '</button>' : '') +
@@ -2772,6 +2950,8 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   $('oHideOO').onchange = function () { ui.oHideOO = this.checked; renderOrders(); };
   $('oWeek').onchange = function () { ui.oWeek = this.checked; if (ui.oWeek && !ui.oSearch.trim()) $('oSearch').focus(); renderOrders(); };
   $('oBody').addEventListener('click', function (e) {
+    var oc = e.target.closest('[data-ocard]');
+    if (oc) { var cr = routeByRef(oc.dataset.ocard), cc = cr && cr.shop && S.clients.filter(function (c) { return c.name.trim().toLowerCase() === cr.shop; })[0]; if (cc) openWeek(cKey(cc)); else if (cr) openRoute(cr); return; }
     var ar = e.target.closest('[data-ahrm]');
     if (ar) { var ap = ar.dataset.ahrm.split('|'); saveAhead({ shop: ap[1] }, ap[0], 'Waiting'); return; }
     var wt = e.target.closest('[data-wtick]');
@@ -2785,8 +2965,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     var b = e.target.closest('[data-ojump]'); if (!b) return;
     var d = b.dataset.ojump.split('|');
     ui.oDate = d[0]; ui.oVeh = d[1]; ui.oWeek = false; $('oWeek').checked = false; renderOrders();
-    var row = document.querySelector('.orow[data-ref="' + d[2].replace(/"/g, '\\"') + '"]');
-    if (row) { row.scrollIntoView({ block: 'center' }); row.classList.add('flash'); setTimeout(function () { row.classList.remove('flash'); }, 1600); }
+    flashORow(d[2]);
   });
   $('oDupBtn').onclick = function () { ui.oDupOnly = !ui.oDupOnly; renderOrders(); };
   $('oMissBtn').onclick = function () { ui.oMissOnly = !ui.oMissOnly; renderOrders(); };
@@ -3190,7 +3369,8 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
             S.clients.filter(function (x) { return x.name === item.name; })[0];
     if (!c) { toast(item.name + ' isn\'t in the client list', true); return; }
     wk = null; wkChoice = {};
-    $('wkTitle').textContent = 'This week – ' + c.name;
+    $('wkTitle').textContent = c.name;
+    renderCard(c);
     $('wkSub').textContent = fmtMobile(c.mobile);
     $('wkDays').innerHTML = '<div class="loading">Loading…</div>';
     $('scrim').classList.add('show'); $('weekDrawer').classList.add('show');
@@ -3201,6 +3381,33 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
       renderWeek();
     }).catch(function (e) { $('wkDays').innerHTML = '<div class="empty">' + esc(errText(e)) + '</div>'; });
   }
+  /* The rest of the customer card: what else there is to do with them, and where they are on the Order list */
+  function renderCard(c) {
+    wkCard = c; var away = c.schedule === 'Paused' || !!c.until, shop = c.name.trim().toLowerCase(), ds = weekDates().filter(function (d) { return !d.past; });
+    $('wkActs').innerHTML = '<button type="button" class="btn small" data-wk="edit">Edit client</button><button type="button" class="btn small" data-wk="pause">' + (away ? 'Resume' : 'Pause…') + '</button>';
+    var spots = routeRows().filter(function (r) { return r.shop === shop || (c.id && r.id === c.id); }).map(function (r) { return { r: r, d: ds.filter(function (d) { return d.day === r.day; })[0] }; })
+      .filter(function (x) { return x.d; }).sort(function (a, b) { return dmyNum(a.d.date) - dmyNum(b.d.date); });
+    $('wkMore').innerHTML = (c.notes ? '<h4>Notes</h4><div>' + esc(c.notes) + '</div>' : '') + '<h4>On the Order list</h4>' + (spots.length ? spots.map(function (x) {
+      var note = runNote(x.r.ref, x.d.date);
+      return '<button type="button" class="wkspot" data-go="' + esc('order|' + x.d.date + '|' + x.r.ref) + '"><span><b>' + esc(x.r.day + ' ' + x.d.date.slice(0, 5) + ' · ' + x.r.vehicle + (x.r.seq ? ' #' + x.r.seq : '')) + '</b>' + (x.r.w || x.r.m || x.r.oo ? ' <span class="tag">' + (x.r.w ? (x.r.wt ? 'WT' : 'W') : x.r.m ? 'M' : 'order only') + '</span>' : '') +
+        '<span class="sub" style="display:block">' + esc(fullAddr(x.r)) + '</span>' + (x.r.notes ? '<span class="sub" style="display:block">📌 ' + esc(x.r.notes) + '</span>' : '') + (note ? '<span class="sub" style="display:block">📝 ' + esc(note) + '</span>' : '') + '</span><span class="sub">Show ›</span></button>';
+    }).join('') : '<div class="sub">Not on any run.</div>');
+  }
+  var wkCard = null;
+  function weekChanges() { return wk ? wk.days.filter(function (d) { return wkChoice[d.date] && wkChoice[d.date] !== choiceFor(d.status); }) : []; }
+  function leaveWeek() {                       // a link in the card: not while there are choices that aren't saved
+    if (!$('weekDrawer').classList.contains('show')) return true;
+    if (weekChanges().length) { toast('Save or cancel your changes first', true); return false; }
+    closeWeek(); return true;
+  }
+  $('wkActs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-wk]'), c = wkCard; if (!b || !c) return;
+    if (weekChanges().length) { leaveWeek(); return; }
+    var k = cKey(c);
+    if (b.dataset.wk === 'edit') { closeWeek(); openEditor(clientByKey(k) || c); }
+    else if (c.schedule === 'Paused' || c.until) { var items = clientItems([k]); closeWeek(); quick(function () { localPause([k], false); }, 'uiBulkClients', items, 'resume', '', LIGHT, LOUD); }
+    else { openPausePop([k], b); closeWeek(); }
+  });
   function renderWeek() {
     if (!wk.days.length) { $('wkDays').innerHTML = '<div class="empty">No delivery days for this client in the next 7 days' + (wk.schedule === 'Paused' ? ' (they\'re paused)' : '') + '.</div>'; return; }
     $('wkDays').innerHTML = wk.days.map(function (d) {
@@ -3278,8 +3485,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   $('wkCancel').onclick = closeWeek;
   $('wkSave').onclick = function () {
     if (!wk) return;
-    var changes = wk.days.filter(function (d) { return wkChoice[d.date] && wkChoice[d.date] !== choiceFor(d.status); })
-      .map(function (d) { return { date: d.date, status: wkChoice[d.date] }; });
+    var changes = weekChanges().map(function (d) { return { date: d.date, status: wkChoice[d.date] }; });
     if (!changes.length) { closeWeek(); return; }
     var who = { name: wk.name, mobile: wk.mobile };
     closeWeek();
@@ -3291,7 +3497,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     if (b) {
       var items = todayItems([b.dataset.k]), st = b.dataset.tone;
       if ((st === 'Ordered' || st === 'No order') && items.length === 1 && !items[0].type && openDayPick(items[0], st, b)) return;
-      quick(function () { localStatus(items, st); }, 'uiSetStatus', items, st, LIGHT);
+      markToday(items, st);
     }
   });
   $('todayTable').addEventListener('change', function (e) {
@@ -3306,7 +3512,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     var b = e.target.closest('[data-tset]'); if (!b) return;
     var items = todayItems(Object.keys(tSel)), st = b.dataset.tset;
     tSel = {};
-    quick(function () { localStatus(items, st); }, 'uiSetStatus', items, st, LIGHT, LOUD);
+    markToday(items, st).then(function () { if (st === 'Waiting') toast(items.length + ' back to Waiting'); });
   });
   $('tClear').onclick = function () { tSel = {}; renderToday(); };
 
@@ -3610,6 +3816,8 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   };
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
+      if ($('findPop').classList.contains('show')) { closeFind(); return; }
+      closeDayPick();
       if ($('weekDrawer').classList.contains('show')) closeWeek();
       else if ($('drawer').classList.contains('show')) closeEditor();
       else if ($('dupDrawer').classList.contains('show')) closeDup();
@@ -3686,13 +3894,6 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   };
 
   // controls
-  dayButtons($('earlyDays'), earlyPicked, function (p) { $('earlyAdd').disabled = !p.length; });
-  $('earlyAdd').onclick = function () {
-    act('uiAddDeliveryDays', earlyPicked.slice()).then(function () {
-      earlyPicked.length = 0; dayButtons($('earlyDays'), earlyPicked, function (p) { $('earlyAdd').disabled = !p.length; });
-      $('earlyAdd').disabled = true;
-    });
-  };
   $('rebuild').onclick = function () { act('uiRebuild'); };
   $('ttBody').addEventListener('input', function (e) {
     var t = e.target, i = +t.dataset.i; if (!t.dataset.tt) return;
@@ -3787,7 +3988,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
       if (!canRefresh() || g !== localGen) return; // something changed while we were loading - keep what's on screen
       var after = replyKeys(st), fresh = Object.keys(after).filter(function (k) { return !before[k]; }).length;
       apply(st);
-      if (fresh) toast(fresh + ' new repl' + (fresh === 1 ? 'y' : 'ies') + ' – see Replied');
+      if (fresh) toast(fresh + ' new repl' + (fresh === 1 ? 'y' : 'ies') + ' to check', false, 'Show', function () { goToday('Replied - check'); });
     }).catch(function () { /* quiet: try again next minute */ });
   }
   setInterval(autoRefresh, REFRESH_MS);
@@ -4028,6 +4229,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
     if (f.week) { $('scrim').classList.add('show'); $('weekDrawer').classList.add('show'); }
   };
   window.__messages.stay = function () { from = null; };
+  window.__messages.label = function () { return from ? D.querySelector('body > nav [data-tab=' + from.tab + ']').firstChild.textContent : ''; };
   function callButtons() {                       // Today and Clients: the number under the name becomes the button
     D.querySelectorAll('#todayTable [data-week], #clientTable [data-week]').forEach(function (b) {
       var cell = b.closest('td'), k = b.dataset.week, i = k.indexOf('|'), m = k.slice(0, i), old = cell.querySelector('.name + .sub, .name + a.phone');
@@ -4044,6 +4246,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   window.__messages.canCall = function (m) { return !!dial(m); };
   window.__messages.call = function (m) { var a = callLink(m, ''); a.hidden = true; D.body.appendChild(a); a.click(); a.remove(); };
   function calls() {
+    D.querySelector('body > nav').addEventListener('click', function () { var w = msgWin(); if (w && w.cameFrom) w.cameFrom(''); });
     $('omDay').insertAdjacentHTML('beforebegin', '<div id="omCall"></div>');
     D.addEventListener('click', function (e) { var b = e.target.closest('[data-omenu]'); if (b) menuCalls(b.dataset.omenu); }, true);
     D.addEventListener('click', function (e) { if (e.target.closest('a[href^="tel:"]')) { leaving = true; setTimeout(function () { leaving = false; }, 1500); } }, true);   // dialling isn't leaving the page
