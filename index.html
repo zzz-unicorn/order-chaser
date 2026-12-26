@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Order Chaser</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-iM10khNKl/0jIeivIdYK5P51oloI46EJSx5g2BU+x9w=' 'sha256-Lmdpt6EFuXovaLu5ehX4ghTx/ksDOY+TwNUyc986Y4E='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-iM10khNKl/0jIeivIdYK5P51oloI46EJSx5g2BU+x9w=' 'sha256-5aAGR549OyXglpxAZQ2rXYVyapZKxk4GI2i8/Jt5IyM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d2f29">
@@ -1475,7 +1475,13 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       var t = S.today.filter(function (x) { return !x.type && x.name === name && x.date === date; })[0]; if (!t) return false;
       markToday([{ row: t.row, name: t.name, mobile: t.mobile, date: t.date, type: '' }], status, undone); return true;
     }, day: dayName,
-    ordered: function (name, date, status) { localStatus([{ name: name, date: date }], status); localGen++; renderHeader(); renderVisible(); refreshSoon(); },
+    ordered: function (name, date, status) { localStatus([{ name: name, date: date }], status);
+      if (S.routes && !S.today.some(function (t) { return !t.type && t.date === date && t.name.trim().toLowerCase() === name.trim().toLowerCase(); })) {   // a day not on the list yet: booked ahead, shown at once
+        var shop = name.trim().toLowerCase(), l = (S.routes.ahead || []).filter(function (x) { return !(x[0] === date && x[1] === shop); });
+        if (status === 'Ordered' || status === 'No order') l.push([date, shop, status]);
+        S.routes = Object.assign({}, S.routes, { ahead: l });
+      }
+      localGen++; renderHeader(); renderVisible(); refreshSoon(); },
     spots: function (mobile, names) {             // this customer's Order list stops, today and the next 7 days, with each day's note
       if (!S || !S.routes) return [];
       var k9 = function (v) { return String(v || '').replace(/\D/g, '').slice(-9); }, k = k9(mobile), shop = {}, ids = {}, out = [], tm = todayStatusMap(), mm = marksMap(), now = new Date();
@@ -1488,7 +1494,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
           if (r.day !== dayName(date)) return;
           var pz = pausedOn(r, date), e = effMark(r, date, tm, mm);
           out.push({ ref: r.ref, date: date, label: dayName(date) + ' ' + date.slice(0, 5), vehicle: r.vehicle, name: r.name, addr: fullAddr(r), kind: r.w ? (r.wt ? 'WT' : 'W') : r.m ? 'M' : '',
-            mark: e.m, away: !!pz && pz !== 'Paused', off: !!e.off, note: runNote(r.ref, date), keep: r.notes });
+            mark: e.m, away: !!pz && pz !== 'Paused', off: !!e.off, oo: r.oo, note: runNote(r.ref, date), keep: r.notes });
         });
       }
       return out;
