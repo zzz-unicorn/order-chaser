@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Order Chaser</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-dfdJx3vXC+W/0a65lmYmCwh+4kJ2yvI/3+8GAEfH+kg=' 'sha256-gP7o3L9gyeDNFRZ2rH9Jnl6Ivyebc/ajTIhIi5PSPhI='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-iM10khNKl/0jIeivIdYK5P51oloI46EJSx5g2BU+x9w=' 'sha256-osjss2viFqWWAi89jjf8+vCTx3WZkJ0CClbIBJt9WHE='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d2f29">
@@ -927,6 +927,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   .cmrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .cmrow > div { min-width: 0; overflow-wrap: anywhere; } .cmrow .acacts { flex: none; max-width: 50%; justify-content: flex-end; margin-top: 0; }
   .cmwhy { margin-top: 3px; color: var(--wait); } .cmrow { flex-wrap: wrap; } .cmrow > div:first-child { flex: 1 1 0; } .cmpic { flex: 1 0 100%; overflow-x: auto; margin-top: 7px; } .cmpic img { display: block; border-radius: 4px; }
   .cmok { text-align: center; padding: 26px 12px; color: var(--ord); font-size: 16px; } .cmlate { margin: 16px 0; } .cmlate summary { cursor: pointer; }
+  .cmsame { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 4px; } .cmsame input.t { flex: 1 1 170px; width: auto; min-width: 0; } .cmlink { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -1047,7 +1048,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       <div class="spacer"></div>
       <span class="sub" id="oShowing"></span>
       <button class="btn" id="oMap" title="The run on a map, stop by stop, for any day this week or the last few days. Change the order or check the route there">Map</button>
-      <button class="btn" id="cmBtn" title="Compare this day with a screenshot of the other system">Check screenshot</button>
+      <button class="btn" id="cmBtn" title="Compare this day with a screenshot or HTML file from the other system">Find missing orders</button>
       <div class="tmenu right"><button type="button" class="btn tmb" aria-expanded="false">+ Add</button><div class="tmp">
         <button class="btn" id="oAdd">+ Add customer</button>
         <button class="btn" id="oExtra" title="A delivery on a day that isn't their usual one: shows where it fits best">+ Extra delivery</button>
@@ -1278,10 +1279,10 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   <div class="ft"><button class="btn primary" id="rtSave">Save</button><button class="btn" id="rtCancel">Cancel</button><div class="spacer"></div><button class="btn" id="rtDelete" style="display:none">Remove</button></div>
 </aside>
 
-<aside class="drawer wide" id="cmDrawer" aria-label="Check against a screenshot">
-  <div class="hd">Check against the other system<div class="sub" id="cmSub" style="font-weight:400"></div></div>
+<aside class="drawer wide" id="cmDrawer" aria-label="Find missing orders">
+  <div class="hd">Find missing orders<div class="sub" id="cmSub" style="font-weight:400"></div></div>
   <div class="bd" id="cmBody" aria-live="polite"></div>
-  <div class="ft"><button class="btn" id="cmClose">Close</button><div class="spacer"></div><button class="btn" id="cmMore">Add next part</button><button class="btn" id="cmNew">New screenshot</button><input type="file" id="cmFile" accept="image/*" multiple hidden></div>
+  <div class="ft"><button class="btn" id="cmClose">Close</button><div class="spacer"></div><button class="btn" id="cmMore">Add next part</button><button class="btn" id="cmNew">Start again</button><input type="file" id="cmFile" accept="image/*,.htm,.html" multiple hidden></div>
 </aside>
 
 <aside class="drawer" id="xDrawer" aria-label="Extra delivery">
@@ -5561,9 +5562,9 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   document.addEventListener('visibilitychange', function () { if (!document.hidden) autoRefresh(); });
   $('autoRef').onchange = function () { if (this.checked) autoRefresh(); };
 
-  /* ---------- Check against a screenshot of the other system (web app only) ----------
-     The picture is read on this device by read-tool.js and never sent anywhere. Nothing changes until Tick is pressed. */
-  var cm = { rows: [], bad: [], date: '', van: '', busy: '', err: '', more: false, tok: 0 }, cmWorker = null;
+  /* ---------- Check against a screenshot or HTML report from the other system (web app only) ----------
+     The picture (read by read-tool.js) or file is read on this device and never sent anywhere. Nothing changes until Tick is pressed. */
+  var cm = { rows: [], bad: [], date: '', van: '', busy: '', err: '', from: 'screenshot', left: [], more: false, tok: 0 }, cmWorker = null;
   function cmReader() {                          // started once, when the screen is first opened
     if (cmWorker) return cmWorker;
     var at = function (f) { return new URL(f, location.href.split('#')[0]).href; };
@@ -5629,6 +5630,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   }
   /* Which customer is it? The number decides, unless it isn't one of ours or the name clearly belongs to someone else */
   function cmWho(o) {
+    if (!o.id) return cmByName(o);
     var names = {}, list = [];
     var add = function (id, name) { list.push({ id: id, name: name }); if (id) (names[id] = names[id] || []).push(name); };
     S.clients.forEach(function (c) { add(String(c.id || '').trim(), c.name); }); routeRows().concat(extraRows()).forEach(function (r) { add(String(r.id || '').trim(), r.name); });
@@ -5639,6 +5641,72 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     if (best && top >= (own === undefined ? 0.8 : 0.9)) return { id: best.id, name: best.name, byName: best.id !== o.id };
     return own === undefined ? { id: o.id, name: o.name, unknown: true } : { id: o.id, name: names[o.id][0] };
   }
+  /* The HTML report has no customer numbers: the name decides. Full names, so nothing is matched on its first words
+     alone (Cesar's Pizza House and Cesars Pizza House - Northmead are two customers). A name that's written differently
+     here is matched by a person once, and remembered on this device. */
+  function cmLinks() { try { return JSON.parse(localStorage.getItem('cmNames_v1') || '{}') || {}; } catch (e) { return {}; } }
+  function cmLink(name, to) { var l = cmLinks(); if (to) l[normN(name)] = { id: to.id || '', name: to.name, was: name }; else delete l[normN(name)]; try { localStorage.setItem('cmNames_v1', JSON.stringify(l)); } catch (e) {} }
+  var cmPeopleKept = { a: null, b: null, c: null, list: [] };
+  function cmPeople() {                          // everyone on the client list and Order list, once each
+    var k = cmPeopleKept, rows = routeRows(), ex = extraRows(); if (k.a === S.clients && k.b === rows && k.c === ex) return k.list;
+    var seen = {}, list = [], add = function (id, name, phone) { id = String(id || '').trim(); var key = id + '|' + normN(name), p = cmPhones(phone); if (seen[key]) { seen[key].phones = seen[key].phones.concat(p); return; } list.push(seen[key] = { id: id, name: name, phones: p }); };
+    S.clients.forEach(function (c) { add(c.id, c.name, c.mobile); }); rows.concat(ex).forEach(function (r) { add(r.id, r.name, r.phone); });
+    cmPeopleKept = { a: S.clients, b: rows, c: ex, list: list }; return list;
+  }
+  function cmPhones(t) { return (String(t || '').replace(/[^\d+A-Za-z]/g, '').match(/\+?\d{8,12}/g) || []).map(function (n) { return n.replace(/\D/g, '').slice(-8); }); }
+  function cmClose2(a, b) {                      // how alike two whole names are; different numbers in them never match
+    a = normN(a); b = normN(b); if (a.replace(/\D/g, '') !== b.replace(/\D/g, '')) return 0;
+    var g = {}, hit = 0, i, k; if (a.length < 2 || b.length < 2) return 0;
+    for (i = 0; i < a.length - 1; i++) { k = a.substr(i, 2); g[k] = (g[k] || 0) + 1; } for (i = 0; i < b.length - 1; i++) { k = b.substr(i, 2); if (g[k] > 0) { g[k]--; hit++; } }
+    return 2 * hit / (a.length + b.length - 2);
+  }
+  function cmByName(o) {
+    var n = normN(o.name), link = cmLinks()[n], all = cmPeople(), only = function (l) { var ids = {}; l.forEach(function (x) { ids[x.id || normN(x.name)] = x; }); var k = Object.keys(ids); return k.length === 1 ? ids[k[0]] : null; };
+    if (link) return { id: link.id, name: link.name };
+    var same = all.filter(function (x) { return normN(x.name) === n; });
+    if (same.length) { var withId = same.filter(function (x) { return x.id; }), one = only(withId); return { id: one ? one.id : '', name: same[0].name }; }
+    var tel = o.phones && o.phones.length ? only(all.filter(function (x) { return x.phones.some(function (p) { return o.phones.indexOf(p) !== -1; }) && cmClose2(x.name, o.name) >= 0.5; })) : null;
+    if (tel) return { id: tel.id, name: tel.name, byName: true, how: 'phone number' };
+    var near = only(all.filter(function (x) { return cmClose2(x.name, o.name) >= 0.92; }));
+    if (near) return { id: near.id, name: near.name, byName: true, how: 'a nearly identical name' };
+    return { id: '', name: o.name, unknown: true };
+  }
+  function cmGuess(o) {                          // the likeliest customer, only offered as a button
+    var best = null, top = 0.6; cmPeople().forEach(function (x) { var a = normN(x.name), b = normN(o.name), v = cmClose2(a, b), short = Math.min(a.length, b.length); if (short >= 8 && (a.indexOf(b) === 0 || b.indexOf(a) === 0)) v = Math.max(v, 0.8); if (v > top) { top = v; best = x; } });
+    return best;
+  }
+  var CM_MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+  function cmDay8(t) {                           // 28 DEC 2026 or 28/12/2026
+    var m = String(t).match(/^(\d{1,2})[ \/.-]+([A-Za-z]{3}|\d{1,2})[A-Za-z]*[ \/.-]+(\d{4}|\d{2})\b/); if (!m) return '';
+    var mo = CM_MON[m[2].toLowerCase()] || +m[2], y = m[3].length === 2 ? '20' + m[3] : m[3], s = ('0' + m[1]).slice(-2) + '/' + ('0' + mo).slice(-2) + '/' + y, d = dmy(s);
+    return d && d.getDate() === +m[1] && d.getMonth() + 1 === mo ? s : '';
+  }
+  /* The report: columns are found by their headings. DOMParser only reads the text, it never runs or loads anything in the file */
+  function cmReport(html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html'), col = null, out = [], group = [], left = {}, total = 0, count = 0;
+    var pick = function (h) { var f = function () { for (var i = 0; i < arguments.length; i++) { var k = h.indexOf(arguments[i]); if (k !== -1) return k; } return -1; };
+      var c = { ref: f('refno', 'ref'), date: f('date', 'refdate'), due: f('deliverydate', 'delivdate'), name: f('customername', 'name', 'customer'), id: f('custsupp', 'customerno', 'custno', 'customernumber'), run: f('runno', 'run'), suburb: f('suburb'), phone: f('phone'), contact: f('contact'), qty: f('qty') };
+      return c.ref !== -1 && c.name !== -1 && (c.date !== -1 || c.due !== -1) ? c : null; };
+    Array.prototype.forEach.call(doc.querySelectorAll('tr'), function (tr) {
+      if (tr.querySelector('tr')) return;        // a table used only for layout
+      var t = Array.prototype.map.call(tr.cells, function (c) { return c.textContent.replace(/[\s\u00a0]+/g, ' ').trim(); }), all = t.join(' ').trim(), h = pick(t.map(normN));
+      if (h) { col = h; return; } if (!col || !all) return;
+      var at = function (k) { return col[k] === -1 ? '' : t[col[k]] || ''; }, sum = all.match(/\b(sub ?total|grand total)\b\s*([A-Za-z ]*)/i);
+      if (sum) {                                 // the line under each kind of entry says what it was; quotes and purchases aren't deliveries
+        if (/^grand/i.test(sum[1])) { total = +at('ref') || 0; return; }
+        var kind = /quote|purchase/i.exec(sum[2]); if (kind) { kind = kind[0].toLowerCase() + 's'; left[kind] = (left[kind] || 0) + group.length; } else out = out.concat(group);
+        group = []; return;
+      }
+      if (!/^\d{3,8}$/.test(at('ref'))) { if (at('name') && (at('date') || at('due'))) { count++; group.push({ ok: false, text: t.filter(Boolean).join(' · ') }); } return; }
+      count++; var date = cmDay8(at('due')) || cmDay8(at('date'));
+      group.push(date && at('name') ? { ok: true, file: true, ref: at('ref'), id: /^\d{2,8}$/.test(at('id')) ? at('id') : '', name: at('name'), date: date, run: at('run'), suburb: at('suburb'), qty: at('qty'), phones: cmPhones(at('phone')).concat(cmPhones(at('contact'))) } : { ok: false, text: t.filter(Boolean).join(' · ') });
+    });
+    out = out.concat(group); if (total && total > count) out.push({ ok: false, text: 'The file says it has ' + total + ' entries, but ' + count + ' were found.' });
+    return { rows: out, left: Object.keys(left).map(function (k) { return left[k] + ' ' + (left[k] === 1 ? k.slice(0, -1) : k); }) };
+  }
+  function cmFileText(f) { return f.arrayBuffer().then(function (b) { try { return new TextDecoder('utf-8', { fatal: true }).decode(b); } catch (e) { return new TextDecoder('windows-1252').decode(b); } }); }
+  function cmIsReport(f) { return /\.html?$/i.test(f.name || '') || f.type === 'text/html'; }
+  function cmIsPic(f) { return /^image\//.test(f.type); }
   function cmParse(lines) {
     var got = lines.map(function (l) { var r = cmLine(l.text); if (r) { r.y0 = l.bbox.y0; r.y1 = l.bbox.y1; } return r; }).filter(Boolean).sort(function (a, b) { return a.y0 - b.y0; });
     var ok = got.filter(function (r) { return r.ok; }), gaps = ok.slice(1).map(function (r, i) { return r.y0 - ok[i].y0; }).sort(function (a, b) { return a - b; }), step = gaps[Math.floor(gaps.length / 2)] || 0;
@@ -5672,20 +5740,24 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     }).then(function (rows) { rows.forEach(function (r) { if (!r.ok || cmWho(r).unknown || cmWho(r).byName) r.pic = cmCrop(bmp, r, s); }); return rows; });
   }
   function cmRead(files) {
-    files = Array.prototype.filter.call(files || [], function (f) { return /^image\//.test(f.type); });
-    if (!files.length) { toast('That isn\'t a picture', true); return; }
-    var tok = ++cm.tok, keep = cm.more ? { rows: cm.rows, bad: cm.bad } : { rows: [], bad: [] }, all = [];
-    cm.busy = 'Reading the screenshot…'; cm.err = ''; renderCm();
-    files.reduce(function (p, f) { return p.then(function () { return cmReadOne(f); }).then(function (r) { all = all.concat(r); }); }, Promise.resolve()).then(function () {
+    files = Array.prototype.filter.call(files || [], function (f) { return cmIsPic(f) || cmIsReport(f); });
+    if (!files.length) { toast('Use a screenshot, or the HTML file from the other system', true); return; }
+    var tok = ++cm.tok, pics = files.some(cmIsPic), left = cm.more ? cm.left : [], keep = cm.more ? { rows: cm.rows, bad: cm.bad } : { rows: [], bad: [] }, all = [];
+    cm.busy = pics ? 'Reading the screenshot…' : 'Reading the file…'; cm.err = ''; renderCm();
+    files.reduce(function (p, f) { return p.then(function () { return cmIsPic(f) ? cmReadOne(f) : cmFileText(f).then(function (t) { var r = cmReport(t); left = left.concat(r.left); return r.rows; }); }).then(function (r) { all = all.concat(r); }); }, Promise.resolve()).then(function () {
       if (tok !== cm.tok) return;
       cm.busy = ''; var ok = all.filter(function (r) { return r.ok; });
-      if (!ok.length) { cm.err = 'No orders found in that picture. It needs to show the Ref No, Cust/Supp, Name and Deliv Date columns, and be a screenshot rather than a photo of the screen.'; renderCm(); return; }
-      var refs = {}; cm.rows = keep.rows.concat(ok).filter(function (r) { if (refs[r.ref]) return false; return refs[r.ref] = true; });       // the same order in two screenshots counts once
+      if (!ok.length) { cm.err = !pics ? 'No orders found in that file. It needs the Ref No, Date and Customer Name columns, like the Enquiries & Sales Actions Report.' : 'No orders found in that picture. It needs to show the Ref No, Cust/Supp, Name and Deliv Date columns, and be a screenshot rather than a photo of the screen.'; renderCm(); return; }
+      var refs = {}; cm.rows = keep.rows.concat(ok).filter(function (r) {       // the same order twice counts once; a screenshot adds the customer number the file doesn't have
+        var a = refs[r.ref]; if (!a) { refs[r.ref] = r; return true; }
+        if (a.file !== r.file) { a.both = true; var f = a.file ? a : r, p = a.file ? r : a; if (!f.id && !cmWho(p).unknown) { a.id = p.id; a.name = f.name; a.suburb = p.suburb; } }
+        return false; });
+      cm.left = left; cm.from = cm.rows.some(function (r) { return !r.file || r.both; }) ? cm.rows.some(function (r) { return r.file || r.both; }) ? 'screenshot and file' : 'screenshot' : 'file';
       cm.bad = keep.bad.concat(all.filter(function (r) { return !r.ok; })); cm.more = false;
       var ds = cmDates(); if (!ds.some(function (d) { return d.date === cm.date; })) cm.date = '';
       if (!cm.date) { var on = ds.filter(function (d) { return d.date === ui.oDate && d.n; })[0] || ds.filter(function (d) { return !d.past && d.n; })[0] || ds[0]; cm.date = on ? on.date : ''; }
       renderCm();
-    }).catch(function () { if (tok !== cm.tok) return; cm.busy = ''; cm.err = 'The screenshot couldn\'t be read. Check the internet and try again. If it keeps happening, the four “read-” and “eng” files may be missing from GitHub.'; renderCm(); });
+    }).catch(function () { if (tok !== cm.tok) return; cm.busy = ''; cm.err = !pics ? 'That file couldn\'t be read. Save it again from the other system and try once more.' : 'The screenshot couldn\'t be read. Check the internet and try again. If it keeps happening, the four “read-” and “eng” files may be missing from GitHub.'; renderCm(); });
   }
   function cmVan(a, b) { a = normN(a); b = normN(b); return !!a && !!b && (a === b || (Math.min(a.length, b.length) >= 3 && (a.indexOf(b) === 0 || b.indexOf(a) === 0))); }
   function cmTicked(date) { var tm = todayStatusMap(), mm = marksMap(); return dayList(dayName(date), date).filter(function (r) { return ticks(effMark(r, date, tm, mm).m); }); }
@@ -5701,7 +5773,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     var orders = cm.rows.filter(function (o) { return o.date === date; }).map(function (o) { return { o: o, who: cmWho(o) }; });
     orders.forEach(function (x) {
       x.key = x.who.id || normN(x.who.name); (group[x.key] = group[x.key] || []).push(x);
-      x.spots = spots.filter(function (s) { var id = String(s.r.id || '').trim(); return x.who.id && id ? id === x.who.id : cmLike(s.r.name, x.who.name) >= 0.9; });
+      x.spots = spots.filter(function (s) { var id = String(s.r.id || '').trim(); return x.who.id && id ? id === x.who.id : x.o.file ? normN(s.r.name) === normN(x.who.name) : cmLike(s.r.name, x.who.name) >= 0.9; });
     });
     var take = function (x, f) { var s = x.spots.filter(function (s) { return !used[s.r.ref] && f(s); })[0]; if (s) { used[s.r.ref] = x; x.spot = s; } return !!s; };
     orders.forEach(function (x) { take(x, function (s) { return s.on && cmVan(s.r.vehicle, x.o.run); }); });
@@ -5721,20 +5793,23 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   function cmEasy(x) { return x.can.length === 1 && x.can[0].m === '' && !pausedOn(x.can[0].r, cm.date) && cmVan(x.can[0].r.vehicle, x.o.run) && !x.who.byName; }
   function renderCm() {
     if (!$('cmDrawer').classList.contains('show')) return;
-    var has = cm.rows.length, drop = '<div class="cmdrop"><b>' + (cm.more ? 'Now add the next part of the list' : 'Press Ctrl+V to paste a screenshot') + '</b><div class="sub">' + (cm.more ? 'Paste it, or choose the picture. Orders showing in both are counted once.' : 'Or drop the picture here. If the list scrolls, add each part.') + '</div><button class="btn" data-cm="file">Choose picture</button></div>';
+    var typing = document.activeElement; if (typing && typing.dataset.cmsame && typing.value && $('cmBody').contains(typing)) return;      // don't wipe a name being typed
+    var has = cm.rows.length, drop = '<div class="cmdrop"><b>' + (cm.more ? 'Now add the next part of the list' : 'Paste a screenshot, or choose the HTML file') + '</b><div class="sub">' + (cm.more ? 'Paste it, or choose the picture or file. Orders showing in both are counted once.' : 'Ctrl+V for a screenshot, or drop either one here. If a screenshot can\'t show the whole list, add each part.') + '</div><button class="btn" data-cm="file">Choose picture or file</button></div>';
     var h = cm.err ? '<p class="acerr" role="alert">' + esc(cm.err) + '</p>' : '';
     if (cm.busy) h += '<div class="cmdrop"><b>' + esc(cm.busy) + '</b><div class="sub">The first one on each device takes a little longer.</div></div>';
     else if (!has || cm.more || cm.err) h += drop;
     if (has && !cm.busy) {
       var ds = cmDates(), late = cm.rows.filter(function (r) { return !weekDates().some(function (d) { return d.date === r.date; }); });
       h += '<div class="tabs cmdays" role="group" aria-label="Delivery day">' + ds.map(function (d) { return '<button data-cmd="' + d.date + '" aria-pressed="' + (d.date === cm.date) + '">' + d.day + ' ' + d.date.slice(0, 5) + '</button>'; }).join('') + '</div>';
-      if (cm.bad.length) h += '<div class="accard cmwarn"><b>' + cm.bad.length + (cm.bad.length === 1 ? ' line' : ' lines') + ' couldn\'t be read – check ' + (cm.bad.length === 1 ? 'it' : 'them') + ' yourself</b>' + cm.bad.map(function (b) { return b.pic ? '<div class="cmpic"><img alt="' + esc(b.text || 'Unread line') + '" src="' + b.pic + '"></div>' : ''; }).join('') + '</div>';
+      if (cm.bad.length) h += '<div class="accard cmwarn"><b>' + cm.bad.length + (cm.bad.length === 1 ? ' line' : ' lines') + ' couldn\'t be read – check ' + (cm.bad.length === 1 ? 'it' : 'them') + ' yourself</b>' + cm.bad.map(function (b) { return b.pic ? '<div class="cmpic"><img alt="' + esc(b.text || 'Unread line') + '" src="' + b.pic + '"></div>' : cm.from !== 'screenshot' && b.text ? '<div class="sub">' + esc(b.text) + '</div>' : ''; }).join('') + '</div>';
       if (cm.date) h += cmDay();
       else h += '<p class="help">None of these orders are for this week or next week, which is all the Order list shows.</p>';
+      if (cm.left.length) h += '<p class="help">Left out, because they aren\'t deliveries: ' + esc(cm.left.join(', ')) + '.</p>';
+      var links = cmLinks(), lk = Object.keys(links); if (lk.length) h += '<details class="cmlate"><summary>' + lk.length + (lk.length === 1 ? ' name' : ' names') + ' you\'ve matched on this device</summary>' + lk.map(function (k) { return '<div class="cmlink"><span class="sub">' + esc(links[k].was) + ' = ' + esc(links[k].name) + '</span><button class="btn small" data-cmun="' + esc(k) + '">Remove</button></div>'; }).join('') + '</details>';
       if (late.length) h += '<details class="cmlate"><summary>' + late.length + (late.length === 1 ? ' order is' : ' orders are') + ' for dates the Order list doesn\'t show yet</summary>' + late.map(function (r) { return '<div class="sub">' + r.date.slice(0, 5) + ' · ' + esc(r.name) + ' · ' + esc(r.run) + ' · ref ' + esc(r.ref) + '</div>'; }).join('') + '</details>';
     }
     $('cmBody').innerHTML = h; $('cmMore').style.display = has && !cm.more && !cm.busy ? '' : 'none'; $('cmNew').style.display = has && !cm.busy ? '' : 'none';
-    $('cmSub').textContent = has && !cm.busy ? cm.rows.length + (cm.rows.length === 1 ? ' order' : ' orders') + ' read from the screenshot' : 'Finds orders missing from either side. The picture stays on this device.';
+    $('cmSub').textContent = has && !cm.busy ? cm.rows.length + (cm.rows.length === 1 ? ' order' : ' orders') + ' read from the ' + cm.from : 'Compares the Order list with a screenshot or file from the other system. It stays on this device.';
   }
   function cmDay() {
     var c = cmCompare(cm.date), vans = [], van = function (v) { if (v && !vans.some(function (x) { return cmVan(x, v); })) vans.push(v); };
@@ -5745,14 +5820,17 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     var orders = cm.van ? cm.rows.filter(function (r) { return r.date === cm.date && on(r.run); }).length : c.orders, ticked = cm.van ? cmTicked(cm.date).filter(function (r) { return on(r.vehicle); }).length : c.ticked;
     var h = '<div class="cmsum"><div><b>' + orders + '</b><span>in the other system</span></div><div><b>' + ticked + '</b><span>ticked on the Order list</span></div>' +
       '<select class="t" id="cmVan" aria-label="Run"><option value="">All runs</option>' + vans.map(function (v) { return '<option value="' + esc(v) + '"' + (v === cm.van ? ' selected' : '') + '>' + esc(v) + '</option>'; }).join('') + '</select></div>';
-    var sub = function (x) { return '<div class="sub">' + esc([x.who.id || x.o.id, x.o.run, x.o.suburb, 'ref ' + x.o.ref].filter(Boolean).join(' · ')) + '</div>' + (x.who.byName ? '<div class="sub">The number read as ' + esc(x.o.id) + ', matched by name to ' + esc(x.who.id || 'no number') + '</div>' : ''); };
+    var sub = function (x) { return '<div class="sub">' + esc([x.who.id || x.o.id, x.o.run, x.o.suburb, 'ref ' + x.o.ref, x.o.qty ? 'qty ' + x.o.qty : ''].filter(Boolean).join(' · ')) + '</div>' + (x.who.how ? '<div class="sub">Written as ' + esc(x.o.name) + ', matched by ' + x.who.how + '</div>' : x.who.byName ? '<div class="sub">The number read as ' + esc(x.o.id) + ', matched by name to ' + esc(x.who.id || 'no number') + '</div>' : ''); };
     var pic = function (x) { return x.o.pic ? '<div class="cmpic"><img alt="This line in the screenshot" src="' + x.o.pic + '"></div>' : ''; };
     var card = function (name, more, acts, under) { return '<div class="accard cmrow"><div><b>' + esc(name) + '</b>' + more + '</div><div class="acacts">' + acts + '</div>' + (under || '') + '</div>'; };
     var head = function (t, n, extra) { return '<div class="cmh"><h3>' + t + ' <span class="count">' + n + '</span></h3>' + (extra || '') + '</div>'; };
+    var same = function (x, i) {                 // only for the file: say once who it is
+      if (!x.who.unknown || x.o.id) return ''; var g = cmGuess(x.o);
+      return '<div class="cmsame"><span class="sub">Same customer under another name?</span>' + (g ? '<button class="btn small" data-cmyes="' + i + '">Yes, ' + esc(g.name) + '</button>' : '') + '<input class="t" list="cmNames" data-cmsame="' + i + '" placeholder="' + (g ? 'Or type' : 'Type') + ' their name here" aria-label="Same customer as"></div>'; };
     var easy = off.filter(cmEasy);
     if (off.length) h += head('Not ticked on the Order list', off.length, easy.length > 1 ? '<button class="btn small" data-cm="all">Tick ' + easy.length + ' on their usual run</button>' : '') + off.map(function (x) {
-      var i = c.off.indexOf(x), away = x.can.length && pausedOn(x.can[0].r, cm.date), why = !x.can.length ? 'Not on ' + dayName(cm.date) + '\'s list' + (x.who.unknown ? ', and not a customer number we know' : '') : x.none ? 'On the list for another run, not ticked' : x.can[0].m === 'NO' || x.can[0].m === 'S' ? 'Marked No order here' : away && away !== 'Paused' ? 'Away that day' : 'On the list, not ticked';
-      return card(x.who.name, sub(x) + '<div class="cmwhy">' + why + '</div>', x.can.map(function (s, k) { return '<button class="btn small" data-cmt="' + i + '|' + k + '">Tick ' + cmPlace(s.r) + '</button>'; }).join('') + (x.none ? '<button class="btn small" data-cmx="' + i + '">Add extra delivery</button>' : ''), pic(x));
+      var i = c.off.indexOf(x), away = x.can.length && pausedOn(x.can[0].r, cm.date), why = !x.can.length ? 'Not on ' + dayName(cm.date) + '\'s list' + (x.who.unknown ? (x.o.id ? ', and not a customer number we know' : ', and no customer here has this name') : '') : x.none ? 'On the list for another run, not ticked' : x.can[0].m === 'NO' || x.can[0].m === 'S' ? 'Marked No order here' : away && away !== 'Paused' ? 'Away that day' : 'On the list, not ticked';
+      return card(x.who.name, sub(x) + '<div class="cmwhy">' + why + '</div>', x.can.map(function (s, k) { return '<button class="btn small" data-cmt="' + i + '|' + k + '">Tick ' + cmPlace(s.r) + '</button>'; }).join('') + (x.none ? '<button class="btn small" data-cmx="' + i + '">Add extra delivery</button>' : ''), pic(x) + same(x, i));
     }).join('');
     if (miss.length) h += head('Not in the other system', miss.length) + miss.map(function (x) {
       var r = x.s.r, kind = x.s.m === 'W' || x.s.m === 'WT' ? 'Standing order' : x.s.m === 'M' ? 'Monthly order' : r.x ? 'Extra delivery' : '';
@@ -5760,8 +5838,9 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     }).join('');
     if (twice.length) h += head('More than one order for the same customer', twice.length) + twice.map(function (x) { return card(x.who.name, sub(x) + '<div class="cmwhy">Entered twice, or a second order?</div>', ''); }).join('');
     if (run.length) h += head('On a different run', run.length) + run.map(function (x) { return card(x.who.name, sub(x) + '<div class="cmwhy">' + esc(x.o.run) + ' in the other system, ' + cmPlace(x.spot.r) + ' here</div>', '<button class="btn small" data-cmgo="' + esc(x.spot.r.ref) + '">Show on list</button>'); }).join('');
+    if (off.some(function (x) { return x.who.unknown && !x.o.id; })) h += '<datalist id="cmNames">' + cmPeople().map(function (x) { return x.name; }).filter(function (n, i, a) { return a.indexOf(n) === i; }).sort().map(function (n) { return '<option value="' + esc(n) + '">'; }).join('') + '</datalist>';
     if (!off.length && !miss.length && !twice.length && !run.length) h += '<div class="cmok"><b>' + (cm.bad.length ? 'Everything that was read matches' : 'Everything matches') + '</b></div>';
-    else if (miss.length) h += '<p class="help">“Not in the other system” is only right if the screenshots show the whole list for this day.</p>';
+    else if (miss.length) h += '<p class="help">“Not in the other system” is only right if the ' + (cm.from === 'file' ? 'file has' : 'screenshots show') + ' the whole list for this day.</p>';
     return h;
   }
   function cmMarkItem(r) { return effMark(r, cm.date, todayStatusMap(), marksMap()).m; }
@@ -5781,12 +5860,19 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   function cmTop() { return $('cmDrawer').classList.contains('show') && document.querySelectorAll('.drawer.show').length === 1; }
   $('cmBtn').onclick = openCm; $('cmClose').onclick = closeCm;
   $('cmMore').onclick = function () { cm.more = true; renderCm(); $('cmBody').scrollTop = 0; };
-  $('cmNew').onclick = function () { cm.tok++; cm.rows = []; cm.bad = []; cm.more = false; cm.err = ''; cm.van = ''; cm.date = ''; renderCm(); };
+  $('cmNew').onclick = function () { cm.tok++; cm.rows = []; cm.bad = []; cm.more = false; cm.err = ''; cm.van = ''; cm.date = ''; cm.left = []; renderCm(); };
   $('cmFile').onchange = function () { if (this.files.length) cmRead(this.files); this.value = ''; };
-  $('cmDrawer').addEventListener('change', function (e) { if (e.target.id === 'cmVan') { cm.van = e.target.value; renderCm(); } });
+  function cmSame(o, to) {
+    if (!to) { toast('Pick a name from the list', true); return; }
+    if (document.activeElement) document.activeElement.blur();
+    cmLink(o.name, to); renderCm(); toast(o.name + ' is ' + to.name + ', remembered on this device', false, 'Undo', function () { cmLink(o.name); renderCm(); });
+  }
+  $('cmDrawer').addEventListener('change', function (e) { var i = e.target.dataset.cmsame; if (i) { var o = cmCompare(cm.date).off[+i], n = normN(e.target.value); if (o && n) cmSame(o.o, cmPeople().filter(function (x) { return normN(x.name) === n; }).sort(function (a, b) { return (b.id ? 1 : 0) - (a.id ? 1 : 0); })[0]); return; } if (e.target.id === 'cmVan') { cm.van = e.target.value; renderCm(); } });
   $('cmDrawer').addEventListener('click', function (e) {
     var b = e.target.closest('button'), d; if (!b || !(d = b.dataset)) return;
     if (d.cm === 'file') { $('cmFile').click(); return; }
+    if (d.cmyes) { var u = cmCompare(cm.date).off[+d.cmyes]; if (u) cmSame(u.o, cmGuess(u.o)); return; }
+    if (d.cmun) { var l = cmLinks()[d.cmun]; if (l) cmLink(l.was); renderCm(); return; }
     if (d.cmd) { cm.date = d.cmd; renderCm(); return; }
     if (d.cmgo) { var r = routeByRef(d.cmgo); if (!r) return; closeCm(); goOrder(r.ref, cm.date); return; }
     if (d.cm === 'all') { cmTick(cmCompare(cm.date).off.filter(function (x) { return cmEasy(x) && (!cm.van || cmVan(x.o.run, cm.van)); }).map(function (x) { return x.can[0].r; })); return; }
@@ -5798,8 +5884,8 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     }
   });
   ['dragover', 'drop'].forEach(function (n) { $('cmDrawer').addEventListener(n, function (e) { e.preventDefault(); if (n === 'drop' && e.dataTransfer) cmRead(e.dataTransfer.files); }); });
-  document.addEventListener('paste', function (e) {        // Ctrl+V on the Order list opens the check with the picture
-    var f = Array.prototype.filter.call((e.clipboardData && e.clipboardData.files) || [], function (x) { return /^image\//.test(x.type); });
+  document.addEventListener('paste', function (e) {        // Ctrl+V on the Order list opens the check with the picture or copied file
+    var f = Array.prototype.filter.call((e.clipboardData && e.clipboardData.files) || [], function (x) { return cmIsPic(x) || cmIsReport(x); });
     if (!f.length || !S || !(cmTop() || (activeTab() === 'orders' && !document.querySelector('.drawer.show')))) return;
     e.preventDefault(); openCm(); cmRead(f);
   });
@@ -6086,7 +6172,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   D.addEventListener('click', function (e) { if (!$('whoPop').contains(e.target)) $('whoPop').classList.remove('show'); });
   $('signOut').onclick = function () {
     if (writing && !confirm('A change is still being saved. Sign out anyway?')) return;
-    leaving = true; forget(); location.reload();
+    leaving = true; forget(); store('cmNames_v1', null); location.reload();
   };
   window.addEventListener('beforeunload', function (e) { if (writing && !leaving) { e.preventDefault(); e.returnValue = ''; } });
   /* The phone's Back button closes what's open, then goes to Today, and only then leaves the app */
