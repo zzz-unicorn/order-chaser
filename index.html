@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Order Chaser</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-F2g0K38pxMw1Iv/25SCeYW9+DUM5rowG0iI7G1QJ8GE=' 'sha256-GOSyhXY5PNChoPr2KWdsEyoDH26s4p0/c0QYqDV8ClA='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-F2g0K38pxMw1Iv/25SCeYW9+DUM5rowG0iI7G1QJ8GE=' 'sha256-TFZZcVrJMH5jR0yp/5a03qMevkNvek5/zqzRKvHm6eo='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d2f29">
@@ -166,7 +166,7 @@
   .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .btn.primary:hover:not(:disabled) { filter: brightness(1.08); background: var(--accent); }
   .btn.small { padding: 3px 9px; font-size: 12px; }
-  .addrpick { margin: 6px 0 2px; }
+  .addrpick { margin: 6px 0 2px; } .parkhint { font-size: 12px; margin-top: 4px; } .parkhint:empty { display: none; }
   .addrpick .lbl { font-size: 12px; color: var(--faint); margin-bottom: 4px; }
   .addrpick button { display: block; width: 100%; text-align: left; margin: 0 0 4px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
   .addrpick button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
@@ -1189,7 +1189,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
 
     <div class="fsec">More <span>click to open</span></div>
     <details class="fold" id="foldAddr"><summary>Delivery addresses<span class="fs" id="fsAddr"></span></summary><div class="fb">
-      <p class="fhelp">Add more than one if they get deliveries at two places. The Order list's Add form offers these.</p>
+      <p class="fhelp">Add more than one if they get deliveries at two places. The Order list's Add form offers these. If a shop is hard to park at, add a parking spot: the driver's Directions go there instead.</p>
       <div id="fAddrs"></div>
       <button type="button" class="btn small" id="fAddrAdd" style="margin-top:2px">+ Add another address</button>
     </div></details>
@@ -1251,6 +1251,9 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       <div style="flex:1"><label class="f" for="rtSuburb">Suburb</label><input class="t" id="rtSuburb" list="rtSuburbs" autocomplete="off"><datalist id="rtSuburbs"></datalist></div>
     </div>
     <div id="rtAddrPick" class="addrpick" style="display:none"></div>
+    <label class="f" for="rtPark">Parking spot <span>optional – the driver's Directions go here instead</span></label>
+    <input class="t" id="rtPark" autocomplete="off" placeholder="Google Maps link or street address">
+    <div class="sub parkhint" id="rtParkHint"></div>
     <label class="f" for="rtNotes">Notes <span>delivery notes, codes, anything the driver should know</span></label>
     <textarea class="t" id="rtNotes" maxlength="500" style="min-height:64px"></textarea>
     <div class="row" style="margin-top:14px"><label class="switch"><input type="checkbox" id="rtOO"><span></span></label><label for="rtOO">Order only <span class="sub">– not a regular; only delivered when they order</span></label></div>
@@ -2696,7 +2699,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     fPauses = (c && c.pauses ? c.pauses : []).map(function (p) { return { from: p.from ? p.from.split('/').reverse().join('-') : '', until: p.until.split('/').reverse().join('-') }; });
     if (!fPauses.length) fPauses.push({ from: '', until: '' });
     renderFPauses();
-    fAddrs = (c && c.addresses ? c.addresses : []).map(function (a) { return { address: a.address, suburb: a.suburb }; });
+    fAddrs = (c && c.addresses ? c.addresses : []).map(function (a) { return { address: a.address, suburb: a.suburb, park: parkFor({ address: a.address, suburb: a.suburb, id: c.id, name: c.name }) }; });
     if (!fAddrs.length) fAddrs.push({ address: '', suburb: '' });
     renderFAddrs();
     ['foldAddr', 'foldSpecial', 'foldPause', 'fAheadWrap'].forEach(function (k) { $(k).open = false; });
@@ -4221,6 +4224,51 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     if (p.classList.contains('show') && !p.contains(e.target) && !e.target.closest('[data-omonth],#oMenu')) closeMonthly();
   });
   /* add / edit a spot */
+  /* Parking spots (tab "Parking spots"): S.routes.parks = [address, suburb, spot, customer no, name]. parkRead and parkFor are the sheet's
+     parkSpot_ and parkFind_: change both. */
+  function parkRead(v) {          // { v: what is kept } or { err: why not }
+    var s = String(v || '').replace(/[\r\n|]+/g, ' ').replace(/\s+/g, ' ').trim(); if (!s) return { v: '' };
+    var u = (s.match(/https?:\/\/\S+/i) || [])[0] || (/^(maps\.app\.goo\.gl|goo\.gl|maps\.google\.|(www\.)?google\.)\S*\/\S+$/i.test(s) ? 'https://' + s : '');
+    if (u) {
+      if (u.length > 1500 || !/^https?:\/\/(maps\.app\.goo\.gl\/|goo\.gl\/maps\/|maps\.google\.com(\.au)?\/|(www\.)?google\.com(\.au)?\/maps)[^\s"'<>\\]*$/i.test(u)) return { err: 'That link isn’t from Google Maps. In Google Maps, hold your finger on the parking spot, then Share > Copy link.' };
+      var p = u.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || u.match(/[?&](?:q|query|destination)=(-?\d+\.\d+)(?:,|%2C)(?:\+|%20)?(-?\d+\.\d+)/i);
+      if (!p) return { v: u.replace(/^http:/i, 'https:') };
+      s = p[1] + ', ' + p[2];
+    }
+    var c = s.match(/^\(?\s*(-?\d{1,3}\.\d+)\s*[, ]\s*(-?\d{1,3}\.\d+)\s*\)?$/);
+    if (c) return +c[1] > -45 && +c[1] < -9 && +c[2] > 110 && +c[2] < 155 ? { v: c[1] + ', ' + c[2] } : { err: 'That spot isn’t in Australia. Copy it from Google Maps again.' };
+    s = s.replace(/^[=+\s]+/, '').slice(0, 200);
+    return acStreet(s) && /[a-z]/i.test(s) && !/[:<>]/.test(s) ? { v: s } : { err: 'For the parking spot, paste a Google Maps link or type a street address, for example 5 Smith Lane, Chatswood.' };
+  }
+  function parkRow(x) {
+    var A = normN(x.address), S1 = normN(x.suburb), id = String(x.id || '').trim(), nm = normN(x.name); if (!A && !S1) return null;
+    var at = ((S.routes && S.routes.parks) || []).filter(function (p) { return normN(p[0]) === A; });
+    var cust = function (p) { return (id && p[3] === id) || (nm && normN(p[4]) === nm); }, same = function (p) { return normN(p[1]) === S1; };
+    return at.filter(function (p) { return same(p) && cust(p); })[0] || (acStreet(x.address) && S1 ? at.filter(same)[0] : null) || (A ? at.filter(function (p) { return cust(p) && (!S1 || !normN(p[1])); })[0] : null) || null;
+  }
+  function parkFor(x) { var p = parkRow(x); return p ? p[2] : ''; }
+  function parkLocal(x, spot) {    // on screen at once; the sheet does the same
+    var l = (S.routes.parks || []).slice(), cur = parkRow(x), row = [x.address, x.suburb, spot, String(x.id || '').trim(), x.name], i = l.indexOf(cur);
+    if (i !== -1) { if (spot) l[i] = row; else l.splice(i, 1); } else if (spot) l.push(row);
+    S.routes = Object.assign({}, S.routes, { parks: l });
+  }
+  function parkHint(v, lost, i) {  // a link to see the spot; or, after the address changed, the way to keep the old one
+    if (lost && !String(v || '').trim()) return 'Taken off, because it was for the old address. <button type="button" class="xlink" data-parkkeep="' + (i || 0) + '">Keep it</button>';
+    var p = parkRead(v); if (!p.v) return '';
+    return '<a class="xlink" target="_blank" rel="noopener noreferrer" href="' + esc(/^https:/.test(p.v) ? p.v : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(/^-?\d+\.\d+, -?\d/.test(p.v) ? p.v.replace(' ', '') : p.v + ', NSW')) + '">Check it on the map ↗</a>';
+  }
+  var rtPk = { mine: false, lost: '' };       // mine: typed or kept by the person, so it isn't swapped when the address changes
+  function rtParkSync(fresh) {
+    if (fresh) rtPk = { mine: false, lost: '' };
+    if (!rtPk.mine) {
+      var was = fresh ? '' : $('rtPark').value.trim() || rtPk.lost, now = parkFor({ address: $('rtAddr').value, suburb: $('rtSuburb').value, id: $('rtId').value, name: $('rtName').value });
+      $('rtPark').value = now; rtPk.lost = now ? '' : was;
+    }
+    $('rtParkHint').innerHTML = parkHint($('rtPark').value, rtPk.lost);
+  }
+  $('rtPark').addEventListener('input', function () { rtPk = { mine: true, lost: '' }; $('rtParkHint').innerHTML = parkHint(this.value); });
+  $('rtParkHint').addEventListener('click', function (e) { if (!e.target.closest('[data-parkkeep]')) return; $('rtPark').value = rtPk.lost; rtPk = { mine: true, lost: '' }; rtParkSync(); });
+  ['rtAddr', 'rtSuburb'].forEach(function (k) { $(k).addEventListener('change', function () { rtParkSync(); }); });
   var rtRef = '', rtM = null;
   function openRoute(r, prefill) {
     rtRef = r ? r.ref : '';
@@ -4241,7 +4289,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     var vs = []; routeRows().forEach(function (x) { if (vs.indexOf(x.vehicle) === -1) vs.push(x.vehicle); });
     $('rtVehicles').innerHTML = vs.map(function (v) { return '<option value="' + esc(v) + '">'; }).join('');
     $('rtClients').innerHTML = S.clients.map(function (c) { return '<option value="' + esc(c.name) + '">'; }).join('');
-    rtAutoNotes = null; addrPick();
+    rtAutoNotes = null; rtParkSync(true); addrPick();
     $('scrim').classList.add('show'); $('routeDrawer').classList.add('show');
     setTimeout(function () { $(newRun ? 'rtVeh' : 'rtName').focus(); }, 50);
   }
@@ -4284,6 +4332,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   function addrPick(fill) {
     var list = addrChoices(), box = $('rtAddrPick');
     if (fill && list.length === 1 && !$('rtAddr').value.trim()) useAddr(list[0]);
+    rtParkSync();
     if (list.length < 2) { box.style.display = 'none'; box.innerHTML = ''; return; }
     var cur = normN($('rtAddr').value) + '|' + normN($('rtSuburb').value);
     box.innerHTML = '<div class="lbl">This customer has ' + list.length + ' delivery addresses – pick one:</div>' + list.map(function (a, i) {
@@ -4310,6 +4359,12 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     r.m = r.w ? null : rtM;   // a monthly order stays unless W / WT is ticked
     if (r.m && dayName(r.m.from) !== String(r.day || '').slice(0, 3)) { $('rtErr').textContent = 'This customer has a monthly order on ' + dayName(r.m.from) + 's – change it from the ⋯ menu first, or remove it.'; return; }
     $('rtErr').textContent = '';
+    rtParkSync();
+    if (rtPk.mine) {
+      var pk = parkRead($('rtPark').value), noAd = pk.v && !r.address.trim() && !r.suburb.trim();
+      if (pk.err || noAd) { $('rtErr').textContent = pk.err || 'Add the shop’s address as well as the parking spot.'; $('rtPark').focus(); return; }
+      r.parking = pk.v;
+    }
     // quick checks here, then the list updates at once and the sheet saves behind it
     var day = String(r.day || '').slice(0, 3), veh = String(r.vehicle || '').trim().toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); }), nm = String(r.name || '').replace(/\s+/g, ' ').trim();
     if (!veh) { $('rtErr').textContent = 'Pick or type a vehicle.'; return; }
@@ -4334,6 +4389,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       var rows = S.routes.rows || [], i = -1; rows.forEach(function (x, j) { if (x[0] === r.ref) i = j; });
       if (i === -1) rows.push(row); else rows[i] = row;
       S.routes = Object.assign({}, S.routes, { rows: rows }); ROUTE_CACHE.src = null;
+      if ('parking' in r) parkLocal({ address: row[10], suburb: row[12], id: row[4], name: nm }, r.parking);
       var ad = String(r.address || '').replace(/\s+/g, ' ').trim();   // the client gets this address too (the sheet does the same)
       if (c && ad) S.clients.forEach(function (x) {
         if (x.name.trim().toLowerCase() !== c.name.trim().toLowerCase()) return;
@@ -4932,11 +4988,23 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     $('fAddrs').innerHTML = '<datalist id="fAddrSubs">' + subs.sort().map(function (v) { return '<option value="' + esc(v) + '">'; }).join('') + '</datalist>' + fAddrs.map(function (a, i) {
       return '<div class="row" style="margin:0 0 6px;gap:5px;flex-wrap:nowrap"><input class="t" style="flex:2;min-width:0" placeholder="Address" data-fa="address" data-i="' + i + '" value="' + esc(a.address) + '">' +
         '<input class="t" style="flex:1;min-width:0" placeholder="Suburb" list="fAddrSubs" autocomplete="off" data-fa="suburb" data-i="' + i + '" value="' + esc(a.suburb) + '">' +
-        '<button type="button" class="btn small" data-fadel="' + i + '" title="Remove this address">' + (fAddrs.length > 1 ? '✕' : 'Clear') + '</button></div>';
+        '<button type="button" class="btn small" data-fadel="' + i + '" title="Remove this address">' + (fAddrs.length > 1 ? '✕' : 'Clear') + '</button></div>' +
+        '<div style="margin:0 0 14px"><input class="t" placeholder="Parking spot (optional): Google Maps link or street address" aria-label="Parking spot" autocomplete="off" data-fa="park" data-i="' + i + '" value="' + esc(a.park || '') + '"><div class="sub parkhint" data-fph="' + i + '">' + parkHint(a.park, a.lost, i) + '</div></div>';
     }).join('');
   }
-  $('fAddrs').addEventListener('input', function (e) { var t = e.target; if (t.dataset.fa) { fAddrs[+t.dataset.i][t.dataset.fa] = t.value; fFolds(); } });
+  function fParkShow(i) {
+    var a = fAddrs[i], box = $('fAddrs').querySelector('[data-fph="' + i + '"]'), inp = $('fAddrs').querySelector('[data-fa="park"][data-i="' + i + '"]');
+    if (inp.value !== (a.park || '')) inp.value = a.park || '';
+    box.innerHTML = parkHint(a.park, a.lost, i);
+  }
+  $('fAddrs').addEventListener('change', function (e) {      // another address: its own parking spot, not the old one's
+    var t = e.target, i = +t.dataset.i, a = fAddrs[i]; if (!t.dataset.fa || t.dataset.fa === 'park' || a.mine) return;
+    var was = a.park || a.lost || '', now = parkFor({ address: a.address, suburb: a.suburb, id: $('fId').value, name: $('fName').value });
+    a.park = now; a.lost = now ? '' : was; fParkShow(i);
+  });
+  $('fAddrs').addEventListener('input', function (e) { var t = e.target; if (t.dataset.fa) { fAddrs[+t.dataset.i][t.dataset.fa] = t.value; fFolds(); if (t.dataset.fa === 'park') { var a = fAddrs[+t.dataset.i]; a.mine = true; a.lost = ''; fParkShow(+t.dataset.i); } } });
   $('fAddrs').addEventListener('click', function (e) {
+    var k = e.target.closest('[data-parkkeep]'); if (k) { var ka = fAddrs[+k.dataset.parkkeep]; ka.park = ka.lost; ka.lost = ''; ka.mine = true; fParkShow(+k.dataset.parkkeep); return; }
     var b = e.target.closest('[data-fadel]'); if (!b) return;
     if (fAddrs.length > 1) fAddrs.splice(+b.dataset.fadel, 1); else fAddrs = [{ address: '', suburb: '' }];
     renderFAddrs();
@@ -5016,9 +5084,11 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       days: fDaysPicked.join(','), every: $('fEvery').value, last: $('fLast').value,
       notes: $('fNotes').value, contact: fContact,
       pauses: fPauses.filter(function (p) { return p.from || p.until; }), special: fSpecialPicked.slice(), id: $('fId').value.trim(),
-      addresses: fAddrs.filter(function (a) { return String(a.address).trim() || String(a.suburb).trim(); })
+      addresses: fAddrs.filter(function (a) { return String(a.address).trim() || String(a.suburb).trim(); }).map(function (a) { var o = { address: a.address, suburb: a.suburb }; if (a.mine) o.parking = String(a.park || '').trim(); return o; })
     };
     $('fErr').textContent = '';
+    var pkBad = fAddrs.map(function (a) { return !a.mine || !String(a.park || '').trim() ? '' : parkRead(a.park).err || (String(a.address).trim() || String(a.suburb).trim() ? '' : 'Add the shop’s address as well as the parking spot.'); }).filter(Boolean)[0];
+    if (pkBad) { $('foldAddr').open = true; $('fErr').textContent = pkBad; return; }
     var mob = String(c.mobile).replace(/\D/g, ''); if (/^61\d{9}$/.test(mob)) mob = '0' + mob.slice(2); if (/^4\d{8}$/.test(mob)) mob = '0' + mob;
     var hits = DUP.matchesFor({ name: String(c.name).replace(/\s+/g, ' ').trim(), mobile: mob }, S.clients, editing ? editing.row : null, S.notDuplicates);
     var sig = c.name + '|' + mob;
@@ -5041,6 +5111,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       if (gone.length) { S.routes.rows.forEach(function (x) { if (x[9] === shop && gone.indexOf(normN(x[10])) !== -1) { x[10] = String(to.address).trim(); x[12] = String(to.suburb || '').trim(); } }); ROUTE_CACHE.src = null; }
     }
     callRetry('uiSaveClient', [c, LIGHT], 0).then(function (state) {
+      if (S.routes) c.addresses.forEach(function (a) { if ('parking' in a) parkLocal({ address: String(a.address).trim(), suburb: String(a.suburb).trim(), id: c.id, name: String(c.name).trim() }, parkRead(a.parking).v); });
       $('fSave').disabled = false; $('fSave').textContent = 'Save'; closeEditor();
       if (state.light && state.result.clients) { mergeClients(state.result.clients); refreshSoon(); }
       else if (state.light) load(); else apply(state);
