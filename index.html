@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Order Chaser</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-F2g0K38pxMw1Iv/25SCeYW9+DUM5rowG0iI7G1QJ8GE=' 'sha256-TFZZcVrJMH5jR0yp/5a03qMevkNvek5/zqzRKvHm6eo='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-zj7xwkUz0J+4rXDzRjIYtBqNDzZ3qjof3RN6TeN/37A=' 'sha256-hcKdDKmUG3xicQke6ykwcZMrP1AA3S11OctVbzWk38U='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d2f29">
@@ -425,19 +425,25 @@
   .xfit[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); } .xfit small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
   .xfit .xv, .xfit .xc { font-weight: 700; } .xfit .xc { text-align: right; white-space: nowrap; } .xoth button { font: inherit; font-size: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--accent); padding: 1px 8px; cursor: pointer; }
   #xHave .note { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  /* small menus in the Order list's top row */
+  .tmenu { position: relative; } .tmb::after { content: '▾'; margin-left: 6px; opacity: .65; } .tmb .count { margin-left: 6px; } .tmenu > .tmp { display: none; } .tmenu.open > .tmp { display: flex; flex-direction: column; gap: 6px; position: absolute; top: calc(100% + 6px); left: 0; z-index: 12; min-width: 210px; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.18); } .tmenu.right.open > .tmp { left: auto; right: 0; }
+  .tmp .btn { width: 100%; text-align: left; } .tmp label.row { padding: 5px 2px; white-space: nowrap; } #oFix .count { background: var(--wait-bg); color: var(--wait); } .tmenu:has([aria-pressed=true], input:checked) > .tmb { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
   /* route map */
   #mpDrawer { width: min(1500px, 97vw); } #mpDrawer .bd { display: flex; flex-direction: column; gap: 10px; padding: 10px 18px 14px; overflow: hidden; }
   .mptop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; } #mpDays { max-width: 100%; } #mpSum { font-size: 13px; } #mpSum b { font-size: 15px; } #mpMsg { font-size: 12.5px; color: var(--muted); } #mpMsg:empty { display: none; } #mpMsg .bad { color: var(--wait); }
-  .mpmain { flex: 1; min-height: 0; display: flex; gap: 14px; } #mpList { width: 290px; overflow: auto; flex: none; }
+  .mpmain { flex: 1; min-height: 0; display: flex; gap: 14px; } #mpSide { width: 320px; flex: none; display: flex; flex-direction: column; min-height: 0; } #mpList { flex: 1; min-height: 0; overflow: auto; } #mpOrd { display: none; }
   #mpMap { flex: 1; min-width: 0; position: relative; overflow: hidden; border-radius: 12px; background: #e8eaed; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; } #mpMap.drag { cursor: grabbing; }
   #mpPics, #mpLines, #mpPins { position: absolute; inset: 0; } #mpPics img { position: absolute; display: block; max-width: none; pointer-events: none; } #mpLines { width: 100%; height: 100%; pointer-events: none; }
   .mpin { position: absolute; transform: translate(-50%, -50%); min-width: 26px; height: 26px; padding: 0 6px; border: 2px solid #fff; border-radius: 14px; background: #1c2321; color: #fff; font: 700 12px/20px inherit; font-family: inherit; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.45); cursor: pointer; }
   .mpin.wait { background: #fff; color: #1c2321; border-color: #1c2321; border-style: dashed; } .mpin.dep { border-radius: 6px; } .mpin.on { z-index: 5; outline: 3px solid #ffb300; } .mpin i { font-style: normal; font-weight: 600; opacity: .85; margin-left: 3px; }
   .mpzoom { position: absolute; right: 10px; top: 10px; z-index: 6; display: flex; flex-direction: column; gap: 6px; } .mpzoom button { min-width: 38px; height: 38px; border: 0; border-radius: 8px; background: #fff; color: #1c2321; font: 600 18px/1 inherit; font-family: inherit; box-shadow: 0 1px 4px rgba(0,0,0,.35); cursor: pointer; } .mpzoom button:last-child { font-size: 12px; }
   #mpPop { position: absolute; z-index: 7; left: 10px; bottom: 34px; width: 300px; max-width: calc(100% - 20px); max-height: 60%; overflow: auto; background: var(--surface); color: var(--ink); border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.3); padding: 4px 12px; cursor: auto; } #mpPop[hidden] { display: none; }
-  .mprow { display: flex; gap: 10px; align-items: baseline; width: 100%; padding: 7px 4px; border: 0; border-top: 1px solid var(--line-soft); background: none; color: var(--ink); font: inherit; font-size: 13px; text-align: left; cursor: pointer; } .mprow:first-child, .mpvh + .mprow { border-top: 0; } .mprow > b { min-width: 28px; text-align: right; } .mprow span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .mprow small { display: block; color: var(--muted); } .mprow em { font-style: normal; font-size: 12px; color: var(--muted); white-space: nowrap; } .mprow.on { background: var(--accent-soft); }
+  .mpr { display: flex; align-items: stretch; border-top: 1px solid var(--line-soft); background: var(--surface); position: relative; } .mpr:first-child, .mpvh + .mpr { border-top: 0; } .mpr.on { background: var(--accent-soft); } .mpr.drag { z-index: 3; box-shadow: 0 4px 16px rgba(0,0,0,.3); border-radius: 8px; border-top-color: transparent; }
+  .mpgrip { flex: none; width: 34px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 17px; line-height: 1; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; } .mpgrip:hover { color: var(--ink); } .mpr.drag .mpgrip { cursor: grabbing; }
+  #mpBar { border: 1px solid var(--accent); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; font-size: 13px; max-height: 45%; overflow: auto; flex: none; } #mpBar[hidden] { display: none; } .mphead { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; } .mpacts { display: flex; gap: 6px; } #mpOrd[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--accent); border-color: var(--accent); } #mpBar ul { margin: 6px 0 0; padding: 0; list-style: none; font-size: 12.5px; } #mpBar li { padding: 1px 0; } #mpBar .less { color: var(--ord); font-weight: 700; } #mpBar .more { color: var(--wait); font-weight: 700; }
+  .mprow { display: flex; flex: 1; min-width: 0; gap: 10px; align-items: baseline; padding: 7px 4px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 13px; text-align: left; cursor: pointer; } .mprow > b { min-width: 28px; text-align: right; } .mprow > b.new { color: var(--accent); } .mprow s { display: block; font-weight: 400; font-size: 11px; color: var(--muted); } .mprow span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .mprow small { display: block; color: var(--muted); } .mprow em { font-style: normal; font-size: 12px; color: var(--muted); white-space: nowrap; }
   .mpvh { font-weight: 700; padding: 10px 4px 4px; } .mpdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
-  @media (max-width: 820px) { #mpDrawer { width: 100%; } #mpDrawer .bd { padding: 8px 10px 10px; gap: 7px; } #mpList { display: none; } .mptop { gap: 7px 10px; } #mpDays { flex-wrap: nowrap; overflow-x: auto; } #mpDrawer .hd { padding: 9px 14px; } }
+  @media (max-width: 820px) { #mpDrawer { width: 100%; } #mpDrawer .bd { padding: 8px 10px 10px; gap: 7px; } #mpSide { display: none; width: auto; } #mpOrd { display: inline-block; } .mpmain.split { flex-direction: column; gap: 8px; } .mpmain.split #mpMap { flex: 0 0 34%; } .mpmain.split #mpBar { max-height: 118px; padding: 8px 10px; margin-bottom: 4px; } #mpDrawer .hd .sub { display: none; } #mpDrawer:has(.split) .ft { display: none; } .mpmain.split #mpSide { display: flex; flex: 1; } .mpmain.split .mpzoom { flex-direction: row; } .mpgrip { width: 46px; font-size: 20px; } .mprow { padding: 10px 4px; } .mptop { gap: 7px 10px; } #mpDays { flex-wrap: nowrap; overflow-x: auto; } #mpDrawer .hd { padding: 9px 14px; } }
   .rcs { display: flex; flex-wrap: wrap; gap: 10px; } .rcc { flex: 1; min-width: 150px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; } .rcc b { display: block; font-size: 20px; } .rcc span, .rcc small { color: var(--muted); font-size: 12px; }
   .rct { display: flex; gap: 12px; justify-content: space-between; align-items: center; border-top: 1px solid var(--line-soft); padding: 8px 0; font-size: 13px; } .rct > b { white-space: nowrap; color: var(--accent); }
   .rco { margin: 0; padding-left: 28px; font-size: 13px; line-height: 1.7; } .rco .mv { background: var(--accent-soft); }
@@ -644,7 +650,8 @@ body:has(#tab-messages.active) .toast { bottom: 100px; }   /* clear of the box w
   .sheet.show { display: flex; flex-direction: column; align-items: stretch; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; max-height: 80dvh; overflow: auto; padding: 4px 16px calc(16px + env(safe-area-inset-bottom)); background: var(--surface); border-radius: 18px 18px 0 0; }
   .sheet > .shd { display: flex; align-items: center; justify-content: space-between; font-size: 17px; font-weight: 700; } .sheet > .shd button { border: 0; background: none; font-size: 15px; font-weight: 700; color: var(--accent); padding: 12px 0 12px 20px; }
   .sheet .btn, .sheet select, .sheet .qbadge { width: 100%; min-height: 48px; margin: 0; font-size: 16px; } .sheet .btn { display: flex; align-items: center; justify-content: space-between; } .sheet .qbadge { display: flex; align-items: center; justify-content: space-between; padding: 4px 14px; }
-  .sheet > label.row { justify-content: space-between; flex-direction: row-reverse; min-height: 44px; font-size: 16px; flex-wrap: nowrap; }
+  .tmenu, .tmenu > .tmp { display: contents !important; } .tmb { display: none !important; }      /* the sheet shows everything in one list */
+  :is(.sheet, .sheet .tmp) > label.row { justify-content: space-between; flex-direction: row-reverse; min-height: 44px; font-size: 16px; flex-wrap: nowrap; }
   .sheet .autobox { border: 0; padding: 6px 0; font-size: 16px; justify-content: space-between; flex-direction: row-reverse; } .sheet .sub { font-size: 14px; }
   .sheet .switch { width: 48px; height: 28px; } .sheet .switch span::after { width: 24px; height: 24px; } .sheet .switch input:checked + span::after { transform: translateX(20px); }
   .sheet .signrow { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; } .sheet .signrow span { flex: 1; } .sheet .signrow .btn { width: auto; }
@@ -1025,20 +1032,25 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     <div class="otb">
       <div class="tabs" id="oVeh" role="group" aria-label="Vehicle"></div>
       <input class="t search" id="oSearch" placeholder="Search name, number, address, suburb, notes, paused" style="width:270px">
-      <label class="row" style="margin:0;gap:6px" title="Search every day of the week, not just the day picked"><label class="switch"><input type="checkbox" id="oWeek"><span></span></label><span>Whole week</span></label>
-      <label class="row" style="margin:0;gap:6px"><label class="switch"><input type="checkbox" id="oHideOO"><span></span></label><span>Hide order only</span></label>
-      <button class="btn countbtn" id="oAheadBtn" aria-pressed="false" title="Orders booked ahead for dates further out than the Order list shows yet">Booked ahead<span class="count" id="oAheadCount">0</span></button>
-      <button class="btn countbtn" id="oMissBtn" aria-pressed="false" title="Normal-order customers on this day who aren't on the client list, so they won't be texted">Not on client list<span class="count" id="oMissCount">0</span></button>
-      <button class="btn countbtn" id="oGapBtn" aria-pressed="false" title="Customers on this day (normal orders and WT) who won't get the order text for this day, because of how they're set up in Clients">Won't be texted<span class="count" id="oGapCount">0</span></button>
-      <button class="btn countbtn" id="oDupBtn" aria-pressed="false" title="Customers listed more than once on this day, not counting order only spots">Duplicates<span class="count" id="oDupCount">0</span></button>
+      <div class="tmenu" id="oShow"><button type="button" class="btn tmb" aria-expanded="false">Show</button><div class="tmp">
+        <label class="row" style="margin:0;gap:6px" title="Search every day of the week, not just the day picked"><label class="switch"><input type="checkbox" id="oWeek"><span></span></label><span>Whole week</span></label>
+        <label class="row" style="margin:0;gap:6px"><label class="switch"><input type="checkbox" id="oHideOO"><span></span></label><span>Hide order only</span></label>
+        <button class="btn countbtn" id="oAheadBtn" aria-pressed="false" title="Orders booked ahead for dates further out than the Order list shows yet">Booked ahead<span class="count" id="oAheadCount">0</span></button>
+      </div></div>
+      <div class="tmenu" id="oFix"><button type="button" class="btn tmb" aria-expanded="false" title="Things on this day that may need fixing">To check<span class="count" id="oFixCount">0</span></button><div class="tmp">
+        <button class="btn countbtn" id="oMissBtn" aria-pressed="false" title="Normal-order customers on this day who aren't on the client list, so they won't be texted">Not on client list<span class="count" id="oMissCount">0</span></button>
+        <button class="btn countbtn" id="oGapBtn" aria-pressed="false" title="Customers on this day (normal orders and WT) who won't get the order text for this day, because of how they're set up in Clients">Won't be texted<span class="count" id="oGapCount">0</span></button>
+        <button class="btn countbtn" id="oDupBtn" aria-pressed="false" title="Customers listed more than once on this day, not counting order only spots">Duplicates<span class="count" id="oDupCount">0</span></button>
+      </div></div>
       <div class="spacer"></div>
       <span class="sub" id="oShowing"></span>
-      <button class="btn" id="oMap" title="The run on a map, stop by stop, for any day this week or the last few days">Map</button>
-      <button class="btn" id="oCheck" title="Is there a shorter way round? Advice only, nothing on the list changes">Route check</button>
+      <button class="btn" id="oMap" title="The run on a map, stop by stop, for any day this week or the last few days. Change the order or check the route there">Map</button>
       <button class="btn" id="cmBtn" title="Compare this day with a screenshot of the other system">Check screenshot</button>
-      <button class="btn" id="oExtra" title="A delivery on a day that isn't their usual one: shows where it fits best">+ Extra delivery</button>
-      <button class="btn" id="oAddRun" title="Add another vehicle on a day">+ Add run</button>
-      <button class="btn" id="oAdd">+ Add customer</button>
+      <div class="tmenu right"><button type="button" class="btn tmb" aria-expanded="false">+ Add</button><div class="tmp">
+        <button class="btn" id="oAdd">+ Add customer</button>
+        <button class="btn" id="oExtra" title="A delivery on a day that isn't their usual one: shows where it fits best">+ Extra delivery</button>
+        <button class="btn" id="oAddRun" title="Add another vehicle on a day">+ Add run</button>
+      </div></div>
       <button class="btn primary" id="oPrint">Print</button>
     </div>
     <div class="ocols" id="oBody"></div>
@@ -1301,15 +1313,16 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
 </aside>
 
 <aside class="drawer wide" id="mpDrawer" aria-label="Route map">
-  <div class="hd">Route map<div class="sub" style="font-weight:400">Only for looking: nothing on the Order list changes</div></div>
+  <div class="hd">Route map<div class="sub" style="font-weight:400">Drag stops to try another order. Nothing changes until you press Save</div></div>
   <div class="bd">
     <div class="odays" id="mpDays" role="group" aria-label="Day"></div>
     <div class="mptop"><div class="tabs" id="mpVans" role="group" aria-label="Run"></div>
-      <label class="row" style="margin:0;gap:6px"><label class="switch"><input type="checkbox" id="mpTicked"><span></span></label><span>Ticked only</span></label><div id="mpSum" aria-live="polite"></div></div>
+      <label class="row" style="margin:0;gap:6px"><label class="switch"><input type="checkbox" id="mpTicked"><span></span></label><span>Ticked only</span></label>
+      <label class="row" style="margin:0;gap:6px"><label class="switch"><input type="checkbox" id="mpNoToll"><span></span></label><span>No tolls</span></label><button type="button" class="btn small" id="mpOrd" aria-pressed="false">Change order</button><div id="mpSum" aria-live="polite"></div></div>
     <div id="mpMsg"></div>
     <div class="mpmain"><div id="mpMap"><div id="mpPics"></div><svg id="mpLines" aria-hidden="true"></svg><div id="mpPins"></div>
       <div class="mpzoom"><button type="button" data-mz="1" aria-label="Zoom in">+</button><button type="button" data-mz="-1" aria-label="Zoom out">−</button><button type="button" data-mz="0">Fit</button></div><div id="mpPop" hidden></div></div>
-      <div id="mpList"></div></div>
+      <div id="mpSide"><div id="mpBar" aria-live="polite" hidden></div><div id="mpList"></div></div></div>
   </div>
   <div class="ft"><button class="btn" id="mpClose">Close</button><div class="spacer"></div><button class="btn" id="mpCheck">Route check</button></div>
 </aside>
@@ -3284,6 +3297,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     $('oDupBtn').style.display = dups.count || ui.oDupOnly ? '' : 'none';
     if (!dups.count) ui.oDupOnly = false;
     $('oDupBtn').setAttribute('aria-pressed', ui.oDupOnly);
+    $('oFixCount').textContent = nMiss + nGap + dups.count; $('oFix').style.display = nMiss + nGap + dups.count || ui.oMissOnly || ui.oGapOnly || ui.oDupOnly ? '' : 'none';
     var vehicles = []; rows.forEach(function (r) { if (vehicles.indexOf(r.vehicle) === -1) vehicles.push(r.vehicle); });
     if (ui.oVeh && vehicles.indexOf(ui.oVeh) === -1) ui.oVeh = '';
     $('oVeh').innerHTML = '<button data-ov="" aria-pressed="' + (!ui.oVeh) + '">All<span class="n">' + dayRows.length + '</span></button>' + vehicles.map(function (v) {
@@ -3395,6 +3409,14 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     return c ? fullAddr(c.addresses[0]) : '';
   }
   function ptOf(a) { var p = PTS[normN(a)]; return p && p[2] !== 'none' ? p : null; }
+  /* Where the van really stops: the parking spot saved for that shop, like the driver app's Directions, else the shop's address */
+  function parkOf(r) {
+    if (r.address || r.suburb) return parkFor(r);
+    var c = r.shop && S.clients.filter(function (x) { return x.name.trim().toLowerCase() === r.shop && (x.addresses || []).length; })[0];
+    return c ? parkFor({ address: c.addresses[0].address, suburb: c.addresses[0].suburb, id: r.id, name: r.name }) : '';
+  }
+  function stopPt(r) { var k = parkOf(r); return (k && ptOf(k)) || ptOf(addrOf(r)); }
+  function spots(l) { return l.reduce(function (o, r) { return o.concat([parkOf(r), addrOf(r)]); }, []).filter(Boolean); }
   function mapErr(e) { return /unknown request|not a function|not defined/i.test(e) ? 'This needs the new scripts: paste them into the sheet and deploy a new version.' : /too many|limit|quota/i.test(e) ? 'Google’s daily limit for looking up addresses is used up. It opens again tomorrow; what’s already found still works.' : 'Google Maps didn’t answer (' + e + '). Try again in a minute.'; }
   function needPoints(list, step) {      // step(left): called as answers come in, 0 = finished
     var seen = {}, want = list.filter(function (a) { var k = normN(a); if (!k || PTS[k] || PT_TRIED[k] || seen[k]) return false; seen[k] = 1; return true; });
@@ -3440,13 +3462,13 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   function fitRun(date, v, pt, skip) {
     var go = goingOn(date, v, skip), used = {}, out = [], dp = depotPt();
     dayList(dayName(date), date).forEach(function (r) { if (r.vehicle === v && !skip[r.ref]) used[seqN(r.seq)] = 1; });
-    var P = go.map(function (r) { return ptOf(addrOf(r)); });
+    var P = go.map(stopPt), Q = go.map(function (r) { return ptOf(addrOf(r)); });      // P: where the van stops, Q: the shops themselves
     if (!P.some(Boolean)) return out;
     // right beside a stop: that stop's own number, so the two are delivered together. Needs both street addresses, not just suburbs.
     var beside = {};
     go.forEach(function (r, i) {
-      if (pt[2] !== 'ok' || !P[i] || P[i][2] !== 'ok') return;
-      var d = kmBetween(P[i], pt), n = seqN(r.seq); if (d > NEXT_DOOR || (beside[n] && beside[n].d <= d)) return;
+      if (pt[2] !== 'ok' || !Q[i] || Q[i][2] !== 'ok') return;
+      var d = kmBetween(Q[i], pt), n = seqN(r.seq); if (d > NEXT_DOOR || (beside[n] && beside[n].d <= d)) return;
       var k = i + 1; while (k < go.length && (!P[k] || seqN(go[k].seq) === n)) k++;
       var pb = k < go.length ? P[k] : dp;
       beside[n] = { d: d, date: date, v: v, seq: String(r.seq), near: true, a: r, pa: P[i], pb: pb, km: pb ? Math.max(0, d + kmBetween(pt, pb) - kmBetween(P[i], pb)) : d };
@@ -3590,7 +3612,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
         xDraw();
       });
       var others = weekDates().filter(function (d) { return !d.past && d.date !== xs.date; });      // then, quietly, would another day be closer?
-      needPoints(others.reduce(function (l, d) { return l.concat(dayList(d.day, d.date).map(addrOf)); }, []), function (left2) {
+      needPoints(others.reduce(function (l, d) { return l.concat(spots(dayList(d.day, d.date))); }, []), function (left2) {
         if (left2 || !live()) return;
         var now = xs.list.length ? Math.min.apply(null, xs.list.map(function (f) { return f.km; })) : Infinity;
         xs.other = others.map(function (d) { return fits(d.date, pt, xSkip())[0]; }).filter(function (f) { return f && f.km < now - 1.5; }).sort(function (x, y) { return x.km - y.km; }).slice(0, 2);
@@ -3695,10 +3717,10 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     $('rcVans').innerHTML = vans.map(function (v) { return '<button type="button" data-rcv="' + esc(v) + '" aria-pressed="' + (v === rc.v) + '">' + esc(v) + '</button>'; }).join('');
     if (!rc.v) { $('rcBody').innerHTML = '<div class="empty">No runs on this day.</div>'; return; }
     var go = goingOn(date, rc.v, {}), depot = (S.routes && S.routes.depot) || '';
-    needPoints([depot].concat(go.map(addrOf)), function (left) {
+    needPoints([depot].concat(spots(go)), function (left) {
       if (!live()) return;
       if (left) { $('rcBody').innerHTML = '<div class="empty">Finding addresses on the map – ' + left + ' to go. This is slow the first time only.</div>'; return; }
-      var L = go.map(function (r) { return { r: r, p: ptOf(addrOf(r)) }; }), lost = L.filter(function (s) { return !s.p; }), dp = depotPt(); L = L.filter(function (s) { return s.p; });
+      var L = go.map(function (r) { return { r: r, p: stopPt(r) }; }), lost = L.filter(function (s) { return !s.p; }), dp = depotPt(); L = L.filter(function (s) { return s.p; });
       if (L.length < 3) { $('rcBody').innerHTML = '<div class="empty">' + esc(ptErr || 'Not enough stops with an address on this run to check.') + '</div>'; return; }
       var B = shorter(L, dp), odd = strays(L, dp), ends = function (l) { return [dp].concat(l.map(function (s) { return s.p; }), [dp]).filter(Boolean).map(xy); };
       var ask = [ends(L), ends(B)].concat(odd.map(function (o) { return ends(o.l); }));
@@ -3714,21 +3736,21 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
           (tips.length ? '<h4>Stops that look out of the way</h4>' + tips.map(function (x) { var o = x.o; return '<div class="rct"><div>' + name(o.s) + '<br>would sit better ' + (o.a && o.b ? 'between ' + name(o.a) + ' and ' + name(o.b) : o.a ? 'last, after ' + name(o.a) : 'first, before ' + name(o.b)) + '</div><b>' + (x.min !== null ? 'saves ' + Math.round(x.min) + ' min' : '~' + o.save.toFixed(1) + ' km') + '</b></div>'; }).join('') + '<p class="sub">Each one is worked out on its own, so the savings don’t add up.</p>' : '') +
           (t !== null && !same ? '<details class="fold"><summary>The whole shortest order</summary><div class="fb"><ol class="rco">' + B.map(function (s, i) { return '<li' + (L[i] !== s ? ' class="mv"' : '') + '>' + name(s) + '</li>'; }).join('') + '</ol></div></details>' : '') +
           (lost.length ? '<p class="sub">Left out, no address found: ' + lost.map(function (s) { return '#' + esc(s.r.seq) + ' ' + esc(s.r.name); }).join(', ') + '</p>' : '') +
-          '<p class="sub">Driving only: it doesn’t know opening times, unloading or today’s traffic.' + (dp ? '' : ' Add where the runs start for a better answer.') + '</p>';
+          '<p class="sub">Driving only, without toll roads: it doesn’t know opening times, unloading or today’s traffic.' + (dp ? '' : ' Add where the runs start for a better answer.') + '</p>';
       };
       show(null);
       callQuiet('uiRunTimes', ask).then(function (res) { if (live()) show(res.routes || [], res.error); }).catch(function (e) { if (live()) show([], errText(e)); });
     });
   }
-  $('oCheck').onclick = openCheck; $('rcClose').onclick = closeCheck;
+  $('rcClose').onclick = closeCheck;
   $('rcVans').onclick = function (e) { var b = e.target.closest('[data-rcv]'); if (b) { rc.v = b.dataset.rcv; runCheck(); } };
   $('rcDepotSave').onclick = function () {
     var a = $('rcDepot').value.trim();
     call('uiSaveDepot', a).then(function (res) { S.routes = Object.assign({}, S.routes, { depot: res.depot }); toast(a ? 'Start address saved' : 'Start address removed'); runCheck(); }).catch(function (e) { toast(errText(e), true); });
   };
 
-  /* ---------- Route map: every stop in its order on Google's map. Only for looking, like Route check. ---------- */
-  var MP_COL = ['#1a3fd6', '#c2202c', '#11763a', '#7a2fb5', '#a34b00', '#00697a', '#a8106e', '#4d5a00'], mp = { date: '', v: '', tok: 0, c: null, z: 11, pics: [], runs: [], keep: {}, ptok: 0, timer: 0, auto: true, on: '', fit: true };
+  /* ---------- Route map: every stop in its order on Google's map. Dragging a stop is only a try-out: SEQ numbers change when a person presses Save, never by themselves. ---------- */
+  var MP_COL = ['#1a3fd6', '#c2202c', '#11763a', '#7a2fb5', '#a34b00', '#00697a', '#a8106e', '#4d5a00'], mp = { date: '', v: '', tok: 0, c: null, z: 11, pics: [], runs: [], keep: {}, moved: {}, ptok: 0, timer: 0, auto: true, on: '', fit: true };
   function mpX(p) { var s = Math.sin(p[0] * Math.PI / 180); return [256 * (p[1] + 180) / 360, 256 * (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI))]; }   // place -> spot on the world map at zoom 0
   function mpLL(x) { return [Math.atan(Math.sinh(Math.PI * (1 - 2 * x[1] / 256))) * 180 / Math.PI, x[0] / 256 * 360 - 180]; }
   function mpPoly(t) {                     // Google's packed road line -> places
@@ -3747,40 +3769,111 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     $('scrim').classList.add('show'); $('mpDrawer').classList.add('show'); runMap();
     var b = $('mpDays').querySelector('[aria-pressed=true]'); if (b) $('mpDays').scrollLeft = b.offsetLeft - $('mpDays').offsetLeft - 60;
   }
-  function closeMap() { mp.tok++; mp.ptok++; clearTimeout(mp.timer); $('mpDrawer').classList.remove('show'); if (!document.querySelector('.drawer.show')) $('scrim').classList.remove('show'); }
+  function closeMap() { if (mpHold()) return; mp.tok++; mp.ptok++; clearTimeout(mp.timer); $('mpDrawer').classList.remove('show'); if (!document.querySelector('.drawer.show')) $('scrim').classList.remove('show'); }
   function mpHm(m) { m = Math.round(m); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + ('0' + m % 60).slice(-2); }
   function runMap() {
     var tok = ++mp.tok, date = mp.date, vans = date ? vansOn(date) : [], live = function () { return tok === mp.tok; };
     if (vans.indexOf(mp.v) === -1) mp.v = vans.length === 1 ? vans[0] : '';
+    mp.moved = {}; clearTimeout(mp.askT);
     if (mp.auto) $('mpTicked').checked = !!date && mpPast(date);       // a day that's over: where the vans went. Today and later: everyone who may still order
     var ticked = $('mpTicked').checked, tm = todayStatusMap(), mm = marksMap(), depot = (S.routes && S.routes.depot) || '', today = fmtDmy(new Date());
     $('mpDays').innerHTML = mpDays().map(function (d) { return '<button type="button" data-mpd="' + d + '" aria-pressed="' + (d === date) + '">' + dayName(d) + ' ' + d.slice(0, 5) + '<small>' + (d === today ? 'today' : mpPast(d) ? 'done' : 'coming up') + '</small></button>'; }).join('');
     $('mpVans').innerHTML = (vans.length > 1 ? [''] : []).concat(vans).map(function (v) { return '<button type="button" data-mpv="' + esc(v) + '" aria-pressed="' + (v === mp.v) + '">' + (v && !mp.v ? '<span class="mpdot" style="background:' + MP_COL[vans.indexOf(v) % MP_COL.length] + '"></span>' : '') + esc(v || 'All runs') + '</button>'; }).join('');
     mp.runs = vans.filter(function (v) { return !mp.v || v === mp.v; }).map(function (v) {
       var go = goingOn(date, v, {}).map(function (r) { return { r: r, ok: ticks(effMark(r, date, tm, mm).m) }; });
-      return { v: v, col: MP_COL[mp.v ? 0 : vans.indexOf(v) % MP_COL.length], go: go.filter(function (s) { return s.ok || !ticked; }), L: [], lost: [], line: null, t: null };
+      return { v: v, col: MP_COL[mp.v ? 0 : vans.indexOf(v) % MP_COL.length], go: go.filter(function (s) { return s.ok || !ticked; }), L: [], L0: [], lost: [], line: null, t: null, t0: null };
     });
     $('mpPop').hidden = true; $('mpSum').textContent = ''; $('mpMsg').textContent = '';
     var all = []; mp.runs.forEach(function (R) { all = all.concat(R.go); });
-    var none = function (t) { mp.runs.forEach(function (R) { R.L = []; }); $('mpList').innerHTML = ''; $('mpPins').innerHTML = $('mpLines').innerHTML = $('mpPics').innerHTML = ''; mp.pics = []; mp.c = null; mp.fit = true; $('mpMsg').textContent = t; };
+    var none = function (t) { mp.runs.forEach(function (R) { R.L = []; }); $('mpList').innerHTML = ''; $('mpPins').innerHTML = $('mpLines').innerHTML = $('mpPics').innerHTML = ''; $('mpBar').hidden = true; mp.pics = []; mp.c = null; mp.fit = true; $('mpMsg').textContent = t; };
     if (!all.length) { none(!vans.length ? 'No runs on this day.' : ticked ? 'Nothing is ticked on this day. Turn off “Ticked only” to see everyone on the run.' : 'No stops on this run.'); return; }
-    needPoints([depot].concat(all.map(function (s) { return addrOf(s.r); })), function (left) {
+    needPoints([depot].concat(spots(all.map(function (s) { return s.r; }))), function (left) {
       if (!live()) return;
       if (left) { $('mpMsg').textContent = 'Finding addresses on the map – ' + left + ' to go. This is slow the first time only.'; return; }
-      var dp = depotPt(), ask = [], who = [];
       mp.runs.forEach(function (R) {
-        R.go.forEach(function (s) { s.p = ptOf(addrOf(s.r)); }); R.L = R.go.filter(function (s) { return s.p; }); R.lost = R.go.filter(function (s) { return !s.p; });
-        R.path = [dp].concat(R.L.map(function (s) { return s.p; }), [dp]).filter(Boolean).map(xy);
-        if (R.L.length && R.path.length > 1) { ask.push(R.path); who.push(R); }
+        R.go.forEach(function (s) { s.p = stopPt(s.r); }); R.L = R.go.filter(function (s) { return s.p; }); R.L0 = R.L.slice(); R.lost = R.go.filter(function (s) { return !s.p; });
+        R.path = mpPath(R.L);
       });
       if (!mp.runs.some(function (R) { return R.L.length; })) { none(ptErr || 'None of these stops has an address the map can find.'); return; }
-      if (mp.fit || !mp.c) mpFit(); mpText(false); mpDraw(); mpFetch();
-      if (ask.length) callQuiet('uiRunTimes', ask, true).then(function (res) {
-        if (!live()) return;
-        (res.routes || []).forEach(function (t, i) { if (!t) return; who[i].t = t; if (t.line) { who[i].line = []; t.line.forEach(function (x) { who[i].line = who[i].line.concat(mpPoly(x)); }); } });
-        mpText(true, res.error); mpDraw();
-      }).catch(function (e) { if (live()) mpText(true, errText(e)); });
+      if (mp.fit || !mp.c) mpFit(); mpList(); mpText(false); mpDraw(); mpFetch(); mpRoads();
     });
+  }
+  function mpPath(l) { var dp = depotPt(); return [dp].concat(l.map(function (s) { return s.p; }), [dp]).filter(Boolean).map(xy); }
+  /* Roads and driving time for the order on screen */
+  function mpRoads() {
+    var rt = mp.rtok = (mp.rtok || 0) + 1, tok = mp.tok, who = mp.runs.filter(function (R) { return R.L.length && R.path.length > 1; }), tolls = !$('mpNoToll').checked, ok = function () { return tok === mp.tok && rt === mp.rtok; };
+    if (!who.length) return;
+    callQuiet('uiRunTimes', who.map(function (R) { return R.path; }).concat(who.filter(function (R) { return !R.t0 && mpChanged(R); }).map(function (R) { return mpPath(R.L0); })), true, tolls).then(function (res) {
+      if (!ok()) return; var all = res.routes || [], n = who.length;
+      who.forEach(function (R, i) {
+        var t = all[i], was = mpChanged(R); if (!R.t0) R.t0 = was ? all[n++] || null : t;
+        if (!t) return; R.t = t; if (t.line) { R.line = []; t.line.forEach(function (x) { R.line = R.line.concat(mpPoly(x)); }); }
+      });
+      mpText(true, res.error); mpDraw();
+    }).catch(function (e) { if (ok()) mpText(true, errText(e)); });
+  }
+  function mpChanged(R) { return R.L.some(function (s, i) { return s !== R.L0[i]; }); }
+  /* Which stops need a new number: as few as possible, those dragged first. The rest keep theirs. New numbers are spare ones in between;
+     where there's no room, a neighbour gets a new number as well, because stops that share a number don't stay in the order you put them. */
+  function mpNums(R) {
+    if (!mpChanged(R)) return [];
+    var first = mpSolve(R, {}); if (!first.stuck) return first.out;
+    var best = null;
+    ['a', 'b'].forEach(function (side) {     // make room upwards only, or downwards only: whichever changes less
+      var ban = {}, r = first;
+      for (var k = 0; k < R.L.length && r.stuck; k++) { var x = r.stuck[side] || r.stuck.a || r.stuck.b; if (!x) return; ban[x.r.ref] = 1; r = mpSolve(R, ban); }
+      if (!r.stuck && (!best || r.out.length < best.out.length)) best = r;
+    });
+    return (best || first).out;
+  }
+  function mpSolve(R, ban) {
+    var L = R.L, n = L.length, best = [], from = [], top = -1, keep = {}, used = {}, out = [], stuck = null, i, j;
+    for (i = 0; i < n; i++) {
+      best[i] = 0; from[i] = -1; if (ban[L[i].r.ref]) continue; var own = best[i] = mp.moved[L[i].r.ref] ? 1 : 1.01;
+      for (j = 0; j < i; j++) { var a = seqN(L[j].r.seq), b = seqN(L[i].r.seq); if (best[j] && (a < b || (a === b && R.L0.indexOf(L[j]) < R.L0.indexOf(L[i]))) && best[j] + own > best[i]) { best[i] = best[j] + own; from[i] = j; } }
+      if (top === -1 || best[i] > best[top]) top = i;
+    }
+    for (; top !== -1; top = from[top]) keep[L[top].r.ref] = 1;
+    dayList(dayName(mp.date), mp.date).forEach(function (r) { if (r.vehicle === R.v && (keep[r.ref] || !L.some(function (s) { return s.r.ref === r.ref; }))) used[seqN(r.seq)] = 1; });
+    for (i = 0; i < n; i = j) {
+      j = i + 1; if (keep[L[i].r.ref]) continue;
+      while (j < n && !keep[L[j].r.ref]) j++;
+      var pa = i ? L[i - 1] : null, pb = L[j] || null, lo = pa ? seqN(pa.r.seq) : 0, hi = pb ? seqN(pb.r.seq) : lo + 1000, m = j - i, free = [];
+      for (var q = Math.floor(lo) + 1; q < hi && free.length < 2000; q++) if (!used[q]) free.push(q);
+      if (free.length < m && !stuck) stuck = { a: pa, b: pb };
+      for (var k = 0; k < m; k++) out.push({ s: L[i + k], seq: String(free.length < m ? (pa || pb).r.seq : !pb ? free[k] : free[Math.floor((k + 0.5) * free.length / m - 0.5)]), shared: free.length < m });
+    }
+    return { out: out.filter(function (x) { return x.seq !== x.s.r.seq; }), stuck: stuck };
+  }
+  function mpHold() {                      // an order that isn't saved yet is never dropped by accident
+    if (!mp.runs.some(mpChanged)) return false;
+    toast('Save or undo the new order first.', true); $('mpDrawer').querySelector('.mpmain').classList.add('split'); $('mpOrd').setAttribute('aria-pressed', 'true'); return true;
+  }
+  function mpTry() {                       // after a stop has moved
+    var R = mp.runs[0]; R.path = mpPath(R.L); R.line = null; R.t = null; $('mpPop').hidden = true; mpList(); mpText(false); mpDraw();
+    clearTimeout(mp.askT); mp.rtok = (mp.rtok || 0) + 1; mp.askT = setTimeout(mpRoads, 500);
+  }
+  function mpBar(done) {
+    var R = mp.runs.length === 1 ? mp.runs[0] : null, ch = R && mpChanged(R), n = ch ? mpNums(R) : [], b = $('mpBar'); b.hidden = !ch; if (!ch) return;
+    var day = dayName(mp.date), weekly = n.some(function (x) { return !x.s.r.x; }), d = R.t && R.t0 ? Math.round(R.t.min - R.t0.min) : null, full = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' }[day];
+    b.innerHTML = '<div class="mphead"><div><b>New order, not saved yet</b><div>' + (d === null ? (done ? 'No driving time from Google for this order.' : 'Working out the driving time…') : mpHm(R.t.min) + ', was ' + mpHm(R.t0.min) + ' · ' + (d < 0 ? '<span class="less">' + mpHm(-d) + ' less</span>' : d > 0 ? '<span class="more">' + mpHm(d) + ' more</span>' : 'about the same')) + '</div></div>' +
+      '<div class="mpacts">' + (n.length ? '<button type="button" class="btn primary small" data-mpb="save">Save</button>' : '') + '<button type="button" class="btn small" data-mpb="undo">Undo</button></div></div>' +
+      (n.length ? '<ul>' + n.map(function (x) { return '<li>' + esc(x.s.r.name) + ': #' + esc(x.s.r.seq) + ' → <b>#' + esc(x.seq) + '</b>' + (x.shared ? ' (no spare number, so it shares one)' : '') + '</li>'; }).join('') + '</ul><div class="sub" style="margin-top:6px">' + (weekly ? 'Saving changes ' + (n.length === 1 ? 'this number' : 'these numbers') + ' for every ' + full + '. ' : '') + 'Change ' + (n.length === 1 ? 'it' : 'them') + ' in your other system too.</div>' : '<div class="sub">These stops share one number, so there is no number to change.</div>');
+  }
+  /* items: [{ref, seq, was}]. The list on screen changes at once, the sheet follows */
+  function mpSave(items, after) {
+    var to = {}; items.forEach(function (i) { to[i.ref] = i.seq; }); $('toast').className = 'toast';      // so a red message below is about this save
+    quick(function () {
+      var rows = S.routes.rows.map(function (r) { if (to[r[0]] === undefined) return r; r = r.slice(); r[3] = to[r[0]]; return r; }), groups = {};
+      rows.forEach(function (r, i) { var k = r[1] + '|' + r[2]; (groups[k] = groups[k] || []).push(i); });      // each run back in number order, as the sheet sends it
+      Object.keys(groups).forEach(function (k) { var l = groups[k].map(function (i) { return rows[i]; }).sort(function (a, b) { return seqN(a[3]) - seqN(b[3]) || a[5].localeCompare(b[5]); }); groups[k].forEach(function (i, j) { groups[k][j] = [i, l[j]]; }); });
+      Object.keys(groups).forEach(function (k) { groups[k].forEach(function (p) { rows[p[0]] = p[1]; }); });
+      S.routes = Object.assign({}, S.routes, { rows: rows, extras: (S.routes.extras || []).map(function (e) { if (to[e[0]] === undefined) return e; e = e.slice(); e[3] = to[e[0]]; return e; }) }); ROUTE_CACHE.src = null;
+    }, 'uiSetSeqs', items, LIGHT).then(function () {
+      if (!$('toast').classList.contains('bad') || !$('toast').classList.contains('show')) { after(); return; }
+      load().then(function () { if ($('mpDrawer').classList.contains('show') && !mp.runs.some(mpChanged)) runMap(); });      // not saved, the message says why: back to what the sheet has
+    });
+    if ($('mpDrawer').classList.contains('show')) runMap();
   }
   function mpText(done, err) {
     var n = 0, w = 0, min = 0, km = 0, all = true, lost = [], rough = [];
@@ -3792,11 +3885,16 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     if (done && !all) m.push('<span class="bad">' + esc(err ? mapErr(err) : 'Google gave no roads for part of this, so the lines are straight.') + '</span>');
     if (mp.noPic) m.push('<span class="bad">' + esc(mp.noPic) + '</span> ' + mpLinks());
     $('mpMsg').innerHTML = m.join('<br>');
-    $('mpList').innerHTML = mp.runs.map(function (R) {
-      return (mp.v ? '' : '<div class="mpvh"><span class="mpdot" style="background:' + R.col + '"></span>' + esc(R.v) + '</div>') + R.L.map(function (s, i) { var a = i ? R.L[i - 1].p : depotPt(); return mpRow(s, a ? kmBetween(a, s.p).toFixed(1) + ' km' : ''); }).join('');
-    }).join('');
+    mpBar(done);
   }
-  function mpRow(s, km) { return '<button type="button" class="mprow' + (mp.on === s.r.ref ? ' on' : '') + '" data-mps="' + esc(s.r.ref) + '"><b>' + esc(s.r.seq) + '</b><span>' + esc(s.r.name) + '<small>' + esc(s.r.suburb || fullAddr(s.r)) + (s.ok ? '' : ' · not ticked yet') + '</small></span><em title="From the stop before, roughly">' + km + '</em></button>'; }
+  function mpList() {
+    var one = mp.runs.length === 1, nums = {}; if (one) mpNums(mp.runs[0]).forEach(function (x) { nums[x.s.r.ref] = x.seq; });
+    var top = $('mpList').scrollTop;
+    $('mpList').innerHTML = (one ? '' : '<div class="sub" style="padding:4px">Pick one run above to change its order.</div>') + mp.runs.map(function (R) {
+      return (one ? '' : '<div class="mpvh"><span class="mpdot" style="background:' + R.col + '"></span>' + esc(R.v) + '</div>') + R.L.map(function (s, i) { var a = i ? R.L[i - 1].p : depotPt(); return mpRow(s, a ? kmBetween(a, s.p).toFixed(1) + ' km' : '', one, nums[s.r.ref]); }).join('');
+    }).join(''); $('mpList').scrollTop = top;
+  }
+  function mpRow(s, km, grip, num) { return '<div class="mpr' + (mp.on === s.r.ref ? ' on' : '') + '" data-mpr="' + esc(s.r.ref) + '">' + (grip ? '<button type="button" class="mpgrip" aria-label="Move ' + esc(s.r.name) + ': drag, or arrow up and down" title="Drag up or down">≡</button>' : '') + '<button type="button" class="mprow" data-mps="' + esc(s.r.ref) + '"><b' + (num ? ' class="new"' : '') + '>' + esc(num || s.r.seq) + (num ? '<s>' + esc(s.r.seq) + '</s>' : '') + '</b><span>' + esc(s.r.name) + '<small>' + esc(s.r.suburb || fullAddr(s.r)) + (s.ok ? '' : ' · not ticked yet') + '</small></span><em title="From the stop before, roughly">' + km + '</em></button></div>'; }
   /* No map picture: the same run in Google Maps itself, 11 places at a time (its limit) */
   function mpLinks() {
     return mp.runs.map(function (R) {
@@ -3818,7 +3916,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   }
   function mpDraw() {
     if (!mp.c) return; mpPicAt();
-    var svg = '', groups = [], depot = depotPt(), size = mpSize();
+    var svg = '', groups = [], depot = depotPt(), size = mpSize(), nums = {}, num = function (s) { return nums[s.r.ref] || s.r.seq; }; if (mp.runs.length === 1) mpNums(mp.runs[0]).forEach(function (x) { nums[x.s.r.ref] = x.seq; });
     mp.runs.forEach(function (R) {
       if (!R.L.length) return;
       var pts = (R.line && R.line.length ? R.line : R.path).map(mpAt), d = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L'), far = 45;
@@ -3837,7 +3935,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     $('mpLines').innerHTML = svg; mp.groups = groups;
     $('mpPins').innerHTML = (depot ? (function () { var q = mpAt(depot); return '<span class="mpin dep" style="left:' + q[0].toFixed(1) + 'px;top:' + q[1].toFixed(1) + 'px" title="Where the runs start and finish">Start</span>'; })() : '') + groups.map(function (g, i) {
       var on = g.l.some(function (s) { return s.r.ref === mp.on; }), ok = g.l.some(function (s) { return s.ok; });
-      return '<button type="button" class="mpin' + (ok ? '' : ' wait') + (on ? ' on' : '') + '" data-mpg="' + i + '" style="left:' + g.q[0].toFixed(1) + 'px;top:' + g.q[1].toFixed(1) + 'px' + (ok && !mp.v ? ';background:' + g.R.col : '') + '" title="' + esc(g.l.map(function (s) { return '#' + s.r.seq + ' ' + s.r.name; }).join(', ')) + '">' + esc(g.l[0].r.seq) + (g.l.length > 1 ? '<i>+' + (g.l.length - 1) + '</i>' : '') + '</button>';
+      return '<button type="button" class="mpin' + (ok ? '' : ' wait') + (on ? ' on' : '') + '" data-mpg="' + i + '" style="left:' + g.q[0].toFixed(1) + 'px;top:' + g.q[1].toFixed(1) + 'px' + (ok && !mp.v ? ';background:' + g.R.col : '') + '" title="' + esc(g.l.map(function (s) { return '#' + num(s) + ' ' + s.r.name; }).join(', ')) + '">' + esc(num(g.l[0])) + (g.l.length > 1 ? '<i>+' + (g.l.length - 1) + '</i>' : '') + '</button>';
     }).join('');
   }
   /* Google's map in whole pieces that cover the view: at most 640 px each, asked for once things stop moving */
@@ -3867,12 +3965,16 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     mp.c = [mp.c[0] + (a[0] - s[0] / 2) * (1 / k0 - 1 / k1), mp.c[1] + (a[1] - s[1] / 2) * (1 / k0 - 1 / k1)]; mp.z = z; mp.fit = false; mpDraw(); mpFetch();
   }
   function mpStop(ref) { var hit = null; mp.runs.forEach(function (R) { R.L.forEach(function (s) { if (s.r.ref === ref) hit = s; }); }); return hit; }
+  function mpPark(r) {
+    var k = parkOf(r); if (!k) return '';
+    return '<div class="sub">' + (ptOf(k) ? '<b>Pin is on the parking spot</b>' + (/^https:/.test(k) || !/[a-z]/i.test(k) ? '' : ': ' + esc(k)) : 'The parking spot couldn’t be found on the map, so the pin is on the shop’s address') + '</div>';
+  }
   function mpShow(l) {
     mp.on = l[0].r.ref; $('mpPop').hidden = false;
     $('mpPop').innerHTML = l.map(function (s) {
-      return '<div style="padding:8px 0"><b>#' + esc(s.r.seq) + ' ' + esc(s.r.name) + '</b> <span class="sub">' + esc(s.r.vehicle) + (s.ok ? '' : ' · not ticked yet') + '</span><div class="sub">' + esc(addrOf(s.r)) + (s.p[2] === 'area' ? ' (only the suburb is known)' : '') + '</div>' +
+      return '<div style="padding:8px 0"><b>#' + esc(s.r.seq) + ' ' + esc(s.r.name) + '</b> <span class="sub">' + esc(s.r.vehicle) + (s.ok ? '' : ' · not ticked yet') + '</span><div class="sub">' + esc(addrOf(s.r)) + (s.p[2] === 'area' ? ' (only the suburb is known)' : '') + '</div>' + mpPark(s.r) +
         (weekDates().some(function (d) { return d.date === mp.date; }) ? '<button type="button" class="btn small" data-mpgo="' + esc(s.r.ref) + '" style="margin-top:6px">Show on the Order list</button>' : '') + '</div>';
-    }).join(''); mpDraw(); $('mpList').querySelectorAll('.mprow').forEach(function (b) { b.classList.toggle('on', b.dataset.mps === mp.on); });
+    }).join(''); mpDraw(); $('mpList').querySelectorAll('.mpr').forEach(function (b) { b.classList.toggle('on', b.dataset.mpr === mp.on); });
   }
   (function () {
     var m = $('mpMap'), fingers = {}, moved = 0, gap = 0, spot = function (e) { var b = m.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
@@ -3891,15 +3993,58 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       var z = e.target.closest('[data-mz]'), g = e.target.closest('[data-mpgo]'), pin = e.detail === 0 && e.target.closest('[data-mpg]');
       if (pin) mpShow(mp.groups[+pin.dataset.mpg].l);             // Enter on the keyboard
       if (z) { if (z.dataset.mz === '0') { mpFit(); mpDraw(); mpFetch(); } else mpZoom(+z.dataset.mz); }
-      if (g) { var ref = g.dataset.mpgo, date = mp.date; closeMap(); goOrder(ref, date); }
+      if (g && !mpHold()) { var ref = g.dataset.mpgo, date = mp.date; closeMap(); goOrder(ref, date); }
     });
     window.addEventListener('resize', function () { if (!$('mpDrawer').classList.contains('show') || !mp.c) return; if (mp.fit) mpFit(); mpDraw(); mpFetch(); });
   })();
   $('oMap').onclick = openMap; $('mpClose').onclick = closeMap;
-  $('mpCheck').onclick = function () { var v = mp.v, d = mp.date; closeMap(); if (weekDates().some(function (x) { return x.date === d; })) { ui.oDate = d; renderOrders(); } openCheck(); if (v) { rc.v = v; runCheck(); } };
-  $('mpDays').onclick = function (e) { var b = e.target.closest('[data-mpd]'); if (b) { var left = this.scrollLeft; mp.date = b.dataset.mpd; mp.auto = mp.fit = true; runMap(); this.scrollLeft = left; } };
-  $('mpVans').onclick = function (e) { var b = e.target.closest('[data-mpv]'); if (b) { mp.v = b.dataset.mpv; mp.fit = true; runMap(); } };
-  $('mpTicked').onchange = function () { mp.auto = false; mp.fit = true; runMap(); };
+  $('mpCheck').onclick = function () { if (mpHold()) return; var v = mp.v, d = mp.date; closeMap(); if (weekDates().some(function (x) { return x.date === d; })) { ui.oDate = d; renderOrders(); } openCheck(); if (v) { rc.v = v; runCheck(); } };
+  $('mpDays').onclick = function (e) { var b = e.target.closest('[data-mpd]'); if (b && !mpHold()) { var left = this.scrollLeft; mp.date = b.dataset.mpd; mp.auto = mp.fit = true; runMap(); this.scrollLeft = left; } };
+  $('mpVans').onclick = function (e) { var b = e.target.closest('[data-mpv]'); if (b && !mpHold()) { mp.v = b.dataset.mpv; mp.fit = true; runMap(); } };
+  $('mpNoToll').checked = (function () { try { return localStorage.getItem('mapTolls') !== '1'; } catch (e) { return true; } })();
+  $('mpNoToll').onchange = function () { try { localStorage.setItem('mapTolls', this.checked ? '0' : '1'); } catch (e) {} mp.runs.forEach(function (R) { R.t = R.t0 = R.line = null; }); if (mp.c) { mpText(false); mpDraw(); mpRoads(); } };
+  $('mpOrd').onclick = function () {       // phone: map on top, stops below
+    var m = $('mpDrawer').querySelector('.mpmain'), on = !m.classList.contains('split'); if (!on && mpHold()) return;
+    m.classList.toggle('split', on); this.setAttribute('aria-pressed', on); if (mp.c) { mpFit(); mpDraw(); mpFetch(); }
+  };
+  $('mpBar').onclick = function (e) {
+    var b = e.target.closest('[data-mpb]'), R = mp.runs[0]; if (!b) return;
+    if (b.dataset.mpb === 'undo') { R.L = R.L0.slice(); mp.moved = {}; mpTry(); return; }
+    var nums = {}; mpNums(R).forEach(function (x) { nums[x.s.r.ref] = x.seq; });
+    var items = R.L.map(function (s) { return { ref: s.r.ref, seq: nums[s.r.ref] || s.r.seq, was: s.r.seq }; });
+    mpSave(items, function () {
+      toast('New order saved', false, 'Undo', function () { mpSave(items.map(function (i) { return { ref: i.ref, seq: i.was, was: i.seq }; }), function () {}); });
+    });
+  };
+  (function () {                           // dragging a stop: the others slide out of its way, the map follows at each step
+    var box = $('mpList'), row = null, id = null, y0 = 0, y = 0, tick = 0;
+    var order = function (ref) {
+      var R = mp.runs[0], by = {}; R.L.forEach(function (s) { by[s.r.ref] = s; }); R.L = [].slice.call(box.querySelectorAll('.mpr')).map(function (x) { return by[x.dataset.mpr]; });
+      mp.moved[ref] = 1; R.path = mpPath(R.L); R.line = null; mpDraw();
+    };
+    var step = function () {
+      if (!row) return; var b = box.getBoundingClientRect(); if (y < b.top + 40) box.scrollTop -= 9; else if (y > b.bottom - 40) box.scrollTop += 9;
+      row.style.transform = ''; var h = row.getBoundingClientRect(), dy = y - y0 - (h.top + box.scrollTop), at = h.top + dy + h.height / 2, p = row.previousElementSibling, n = row.nextElementSibling, q;
+      if (p && (q = p.getBoundingClientRect(), at < q.top + q.height / 2)) { box.insertBefore(p, n); order(row.dataset.mpr); }
+      else if (n && (q = n.getBoundingClientRect(), at > q.top + q.height / 2)) { box.insertBefore(n, row); order(row.dataset.mpr); }
+      row.style.transform = 'translateY(' + (y - y0 - (row.getBoundingClientRect().top + box.scrollTop)) + 'px)';
+    };
+    var drop = function () { clearInterval(tick); if (!row) return; row.style.transform = ''; row.classList.remove('drag'); row = null; mpTry(); };
+    box.addEventListener('pointerdown', function (e) {
+      var g = e.target.closest('.mpgrip'); if (!g || row || e.button) return; e.preventDefault(); g.focus();
+      clearTimeout(mp.askT); mp.rtok = (mp.rtok || 0) + 1;      // a late answer would open the box above the list and shift the rows under the finger
+      row = g.parentNode; id = e.pointerId; y = e.clientY; y0 = y - (row.getBoundingClientRect().top + box.scrollTop); row.classList.add('drag'); try { g.setPointerCapture(id); } catch (x) {} tick = setInterval(step, 30);
+    });
+    window.addEventListener('pointermove', function (e) { if (row && e.pointerId === id) { y = e.clientY; step(); } });
+    ['pointerup', 'pointercancel'].forEach(function (k) { window.addEventListener(k, function (e) { if (row && e.pointerId === id) drop(); }); });
+    box.addEventListener('keydown', function (e) {
+      var g = e.target.closest('.mpgrip'), up = e.key === 'ArrowUp'; if (!g || row || (!up && e.key !== 'ArrowDown')) return; e.preventDefault(); e.stopPropagation();
+      var r = g.parentNode, p = r.previousElementSibling, n = r.nextElementSibling, ref = r.dataset.mpr; if (up ? !p : !n) return;
+      if (up) box.insertBefore(r, p); else box.insertBefore(n, r); order(ref); mpTry();
+      box.querySelectorAll('.mpr').forEach(function (x) { if (x.dataset.mpr === ref) { x.querySelector('.mpgrip').focus(); x.scrollIntoView({ block: 'nearest' }); } });
+    });
+  })();
+  $('mpTicked').onchange = function () { if (mpHold()) { this.checked = !this.checked; return; } mp.auto = false; mp.fit = true; runMap(); };
   $('mpList').onclick = function (e) { var b = e.target.closest('[data-mps]'), s = b && mpStop(b.dataset.mps); if (!s) return; mp.c = mpX(s.p); mp.z = Math.max(mp.z, 14); mp.fit = false; mpShow([s]); mpFetch(); };
 
   /* the address line without the suburb on the end, when the suburb is already shown separately */
@@ -4061,6 +4206,13 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     ui.oDate = d[0]; ui.oVeh = d[1]; ui.oWeek = false; $('oWeek').checked = false; renderOrders();
     flashORow(d[2]);
   });
+  /* the menus: one open at a time; picking a button closes it, switches leave it open */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.tmb'), m = b && b.parentNode, keep = !b && !e.target.closest('.tmp .btn') && e.target.closest('.tmenu'), was = m && m.classList.contains('open');
+    document.querySelectorAll('.tmenu.open').forEach(function (x) { if (x !== keep) { x.classList.remove('open'); x.querySelector('.tmb').setAttribute('aria-expanded', 'false'); } });
+    if (m && !was) { m.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  });
+  document.addEventListener('keydown', function (e) { var m = e.key === 'Escape' && document.querySelector('.tmenu.open'); if (m) { m.querySelector('.tmb').click(); m.querySelector('.tmb').focus(); } });
   $('oDupBtn').onclick = function () { ui.oDupOnly = !ui.oDupOnly; renderOrders(); };
   $('oMissBtn').onclick = function () { ui.oMissOnly = !ui.oMissOnly; renderOrders(); };
   $('oGapBtn').onclick = function () { ui.oGapOnly = !ui.oGapOnly; renderOrders(); };
@@ -5640,7 +5792,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     $('whoLook').innerHTML = window.__look.html + window.__look.hues;
     D.querySelector('.ctlpane[data-pane=sending]').insertAdjacentHTML('afterbegin', '<div class="card" id="lookCard"><div class="lookrow"><div><h3>Look</h3><p class="help">Only on this device. Auto follows its own light or dark setting.</p></div>' + window.__look.html + '</div>' + window.__look.hues + '</div>');
     window.__look.show();
-    wrap('shToday', 'Today: show', $('tContact'), $('tDate')); wrap('shClients', 'Clients', $('filterBtn'), $('acBtn')); wrap('shOrders', 'Order list', $('oWeek').closest('label.row'), $('oPrint'));
+    wrap('shToday', 'Today: show', $('tContact'), $('tDate')); wrap('shClients', 'Clients', $('filterBtn'), $('acBtn')); wrap('shOrders', 'Order list', $('oShow'), $('oPrint'));
     D.querySelector('header').insertAdjacentHTML('beforeend', '<div id="pgTitle"></div><div id="hdBtns"><button type="button" id="textsBtn"><span></span></button>' +
       '<button type="button" id="findBtn" aria-label="Search" aria-pressed="false">' + ICON('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>') + '</button>' +
       '<button type="button" id="moreBtn" aria-label="Filters and more">' + ICON('<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>') + '<i class="dot" hidden></i></button></div>');
