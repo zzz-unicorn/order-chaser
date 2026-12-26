@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Order Chaser</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-iM10khNKl/0jIeivIdYK5P51oloI46EJSx5g2BU+x9w=' 'sha256-iQDo8sR+aAcJMozTq3363y+9SXdMWiz4PSvaIXDezsA='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-iM10khNKl/0jIeivIdYK5P51oloI46EJSx5g2BU+x9w=' 'sha256-Lmdpt6EFuXovaLu5ehX4ghTx/ksDOY+TwNUyc986Y4E='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d2f29">
@@ -3171,7 +3171,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   function effMark(r, date, tm, mm) {
     if (r.x) return { m: r.off ? 'NO' : 'P', t: null };
     var t = r.shop ? tm[date + '|' + r.shop] : null, mk = mm[markKey(date, r.vehicle, r.name)] || '';
-    if (!mk && r.shop && !r.w && !r.m && (!t || t.status === 'Waiting') && !multiRun(r)) {   // booked ahead wins over away / still waiting
+    if (!mk && r.shop && (r.wt || (!r.w && !r.m && !multiRun(r))) && (!t || t.status === 'Waiting')) {   // booked ahead wins over away / still waiting
       var bk0 = aheadFor(r.shop, date); if (bk0) return { m: bk0 === 'Ordered' ? 'P' : 'NO', t: t, ahead: true };
     }
     if (!mk) { var pz0 = pausedOn(r, date); if (pz0 && pz0 !== 'Paused') return { m: '', t: t }; }   // away that day: not ticked, shown in red
@@ -3183,6 +3183,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     }
     if (r.w && (mk === 'P' || mk === 'S' || mk === 'NO')) return { m: mk, t: t };   // W / WT: adjusted (P) or not needed (NO) this run
     if (r.w && t && t.status === 'No order') return { m: mk === 'S' ? 'S' : 'NO', t: t };
+    if (r.wt && t && t.status === 'Ordered' && !/^[WM] – /.test(t.reply || '')) return { m: 'P', t: t };   // WT: they've ordered, so it's a P for this day and the texts stop
     if (r.w) return { m: r.wt ? 'WT' : 'W', t: t };
     if (multiRun(r)) return { m: mk, t: t };   // on two runs that day: each run is ticked on its own
     if (t) {
