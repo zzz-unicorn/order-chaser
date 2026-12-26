@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Order Chaser</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-iM10khNKl/0jIeivIdYK5P51oloI46EJSx5g2BU+x9w=' 'sha256-osjss2viFqWWAi89jjf8+vCTx3WZkJ0CClbIBJt9WHE='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-iM10khNKl/0jIeivIdYK5P51oloI46EJSx5g2BU+x9w=' 'sha256-iQDo8sR+aAcJMozTq3363y+9SXdMWiz4PSvaIXDezsA='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d2f29">
@@ -204,7 +204,7 @@
   .accand { display: flex; align-items: center; gap: 10px; justify-content: space-between; border: 1px solid var(--line-soft); border-radius: 8px; padding: 7px 10px; margin-top: 7px; }
   .accand.sure { border-color: var(--ord); } .accand > div { min-width: 0; overflow-wrap: anywhere; } .accand .btn { flex: none; } .acnote { margin-top: 6px; }
   .acacts, .acbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .acacts { margin-top: 8px; } .acacts:empty { display: none; } .acacts a.btn { text-decoration: none; color: inherit; }
-  .actype { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .actype input.t { flex: 1 1 150px; width: auto; min-width: 0; } .acerr { color: var(--wait); margin-top: 8px; }
+  .actype { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .actype input.t { flex: 1 1 150px; width: auto; min-width: 0; } .actype input.t[data-acin=p] { flex-basis: 100%; } .acerr { color: var(--wait); margin-top: 8px; }
 
   .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
   .p-Waiting { background: var(--wait-bg); color: var(--wait); }
@@ -1240,7 +1240,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
 
 <aside class="drawer wide" id="acDrawer" aria-label="Address check">
   <div class="hd">Address check<div class="sub" id="acSub" style="font-weight:400"></div></div>
-  <div class="bd" id="acBody"><div id="acTop" style="margin-top:12px"></div><div class="tabs" id="acTabs" role="group" aria-label="Show" style="margin:12px 0"></div><div id="acList"></div></div>
+  <div class="bd" id="acBody"><div id="acTop" style="margin-top:12px"></div><div class="tabs" id="acTabs" role="group" aria-label="Show" style="margin:12px 0"></div><input class="t" id="acFind" type="search" placeholder="Find a name, number, address or suburb" aria-label="Find a customer" autocomplete="off" style="margin-bottom:10px" hidden><div id="acList"></div></div>
   <div class="ft"><button class="btn" id="acClose">Close</button><div class="spacer"></div><span class="sub">Nothing changes until you press Use or Save</span></div>
 </aside>
 
@@ -2805,7 +2805,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   function closeDup() { $('dupDrawer').classList.remove('show'); if (!$('drawer').classList.contains('show') && !$('weekDrawer').classList.contains('show')) $('scrim').classList.remove('show'); }
 
   /* ---------- Address check: suggestions from Google Maps for customers with no street address. Nothing changes until someone presses Use. ---------- */
-  var ac = { state: null, res: {}, force: {}, view: 'fix', busy: false, stop: false, list: [], typing: '', src: null, items: [], err: '' };
+  var ac = { state: null, res: {}, force: {}, view: 'fix', busy: false, stop: false, list: [], typing: '', parking: '', src: null, items: [], err: '' };
   var AC_STREET = /\d|\b(st|street|rd|road|ave|avenue|hwy|highway|pde|parade|ln|lane|dr|drive|pl|place|ct|court|cres|crescent|bvd|blvd|boulevard|tce|terrace|way|cct|circuit|arcade|cnr|corner)\b/i;
   var AC_FIRST = ' adam alan alex alice amanda amy andrew angela anna anne anthony ashley barbara ben benjamin bill bob brian bruce carol catherine charles chris christine christopher colin craig daniel dave david deborah dennis diana donna edward elizabeth emily emma eric frank fred gary george grace graham greg hannah harry helen henry ian jack jacob james jane janet jason jean jenny jennifer jessica jim joan joe john jonathan joseph joshua judy julia julie justin karen kate keith kelly ken kevin laura lee leo linda lisa louis louise lucy luke margaret maria mark martin mary matthew melissa michael michelle mike nancy nathan neil nick nicholas nicole oliver pamela patricia patrick paul peter philip phillip rachel ray rebecca richard robert roger ron rosa rose ryan sam samuel sandra sarah scott sharon simon sophie stephen steve steven sue susan tim timothy thomas tina tom tony tracy vicki victor vincent wayne wendy william ';
   function acStreet(a) { return AC_STREET.test(String(a || '')); }
@@ -2853,6 +2853,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   function acSkip(it) { return acPerson(it.name) && !ac.force[it.k]; }
   function acTodo(area) { return acItems().filter(function (it) { return it.area === area && !acOld(it)[1] && !ac.res[it.k] && !(area && acSkip(it)) && (area || !acOld(it)[0]); }); }
   function acIn(view) {
+    if (view === 'all') return acItems();
     return acItems().filter(function (it) {
       var o = acOld(it), r = ac.res[it.k] ? ac.res[it.k].result : o[0];
       if (o[1]) return view === 'done';
@@ -2876,16 +2877,17 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     var res = r ? r.result : o[0];
     var note = o[1] ? { Used: 'Address updated', Typed: 'Address typed in', Kept: 'You kept yours' }[o[1]] || '' : res === 'bad' ? 'Google Maps can\'t find this street address, so directions may go wrong' : res === 'differs' ? 'Google Maps shows this business at a different address'
       : it.area && res === 'none' ? 'Not found by name. Open Google Maps, copy the address and paste it in.' : it.area && acSkip(it) ? 'Looks like a person\'s name, so it isn\'t looked up' : it.area && res && !r ? 'Google Maps had a suggestion. Press Look it up to see it again.' : '';
-    var typing = ac.typing === it.k, btn = function (a, t) { return '<button type="button" class="btn small" data-ac="' + a + '" data-i="' + i + '">' + t + '</button>'; };
+    var spot = parkFor(it), typing = ac.typing === it.k, parking = ac.parking === it.k, link = /^https:|^-?\d+\.\d+, -?\d/.test(spot), btn = function (a, t) { return '<button type="button" class="btn small" data-ac="' + a + '" data-i="' + i + '">' + t + '</button>'; };
     return '<div class="accard"><div class="achd"><b>' + esc(it.name) + '</b>' + (it.id ? ' <span class="sub">#' + esc(it.id) + '</span>' : '') + (it.days.length ? ' <span class="sub">' + esc(it.days.join(', ')) + '</span>' : '') + '</div>' +
-      '<div class="sub">Now: ' + (now ? esc(now) : '<b>no address</b>') + (phones ? ' · ' + phones : '') + '</div>' + lines.join('') + (note ? '<div class="sub acnote">' + esc(note) + '</div>' : '') +
-      (typing ? '<div class="actype"><input class="t" data-acin="a" placeholder="12 Smith St, or paste the whole address" autocomplete="off" value="' + esc(it.area ? '' : it.address) + '"><input class="t" data-acin="s" placeholder="Suburb" autocomplete="off" value="' + esc(it.suburb || (it.area ? it.address : '')) + '">' + btn('save', 'Save') + '</div>' : '') +
+      '<div class="sub">Now: ' + (now ? esc(now) : '<b>no address</b>') + (phones ? ' · ' + phones : '') + '</div>' + (spot && !typing && !parking ? '<div class="sub">Parking spot: ' + (link ? 'set' : esc(spot)) + ' · ' + parkHint(spot) + '</div>' : '') + lines.join('') + (note ? '<div class="sub acnote">' + esc(note) + '</div>' : '') +
+      (typing ? '<div class="actype"><input class="t" data-acin="a" placeholder="12 Smith St, or paste the whole address" autocomplete="off" value="' + esc(it.area ? '' : it.address) + '"><input class="t" data-acin="s" placeholder="Suburb" autocomplete="off" value="' + esc(it.suburb || (it.area ? it.address : '')) + '">' : '') +
+      (typing || parking ? (typing ? '' : '<div class="actype">') + '<label class="sub" for="acPk" style="flex-basis:100%">Parking spot <span>optional – the driver\'s Directions go here instead</span></label><input class="t" id="acPk" data-acin="p" placeholder="Google Maps link or street address" autocomplete="off" value="' + esc(spot) + '">' + btn('save', 'Save') + btn('cancel', 'Cancel') + '<div class="sub parkhint" id="acPkHint" style="flex-basis:100%">' + parkHint(spot) + '</div></div>' : '') +
       '<div class="acacts">' + (o[1] === 'Kept' ? btn('unkeep', 'Look at it again') : o[1] ? '' : (typing ? '' : btn('type', 'Type it in')) +
         '<a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + '">Google Maps ↗</a>' +
-        (ac.state && !r ? btn('look', acSkip(it) ? 'Look it up anyway' : 'Look it up') : '') + (!it.area && res === 'match' ? '' : btn('keep', 'Keep ours'))) + '</div></div>';
+        (ac.state && !r ? btn('look', acSkip(it) ? 'Look it up anyway' : 'Look it up') : '') + (!it.area && (res === 'match' || !res) ? '' : btn('keep', 'Keep ours'))) + (typing || parking || !now ? '' : btn('park', spot ? 'Change parking spot' : '+ Parking spot')) + '</div></div>';
   }
   function renderAc() {
-    var tabs = [['fix', 'No street address'], ['diff', 'To check'], ['done', 'Done']], counts = {}, st = ac.state;
+    var tabs = [['fix', 'No street address'], ['diff', 'To check'], ['done', 'Done'], ['all', 'All']], counts = {}, st = ac.state;
     tabs.forEach(function (t) { counts[t[0]] = acIn(t[0]); });
     $('acSub').textContent = acItems().length + ' addresses · ' + acItems().filter(function (it) { return it.area; }).length + ' with no street address';
     $('acTabs').innerHTML = tabs.map(function (t) { return '<button type="button" data-acv="' + t[0] + '" aria-pressed="' + (ac.view === t[0]) + '">' + t[1] + ' <span class="count">' + counts[t[0]].length + '</span></button>'; }).join('');
@@ -2895,13 +2897,23 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     if (ac.err) $('acTop').insertAdjacentHTML('beforeend', '<div class="acerr">' + esc(ac.err) + '</div>');
     var rank = function (it) { var c = ac.res[it.k] && ac.res[it.k].cands; return c && c[0] && c[0].good ? 0 : it.own.length || (c && c.length) ? 1 : ac.res[it.k] ? 3 : acSkip(it) ? 4 : 2; };
     ac.list = ac.view === 'fix' ? counts.fix.slice().sort(function (x, y) { return rank(x) - rank(y) || y.days.length - x.days.length || x.name.localeCompare(y.name); }) : counts[ac.view];
-    $('acList').innerHTML = ac.list.map(acCard).join('') || '<div class="empty">' + ({ fix: 'Every customer has a street address ✓', diff: 'Nothing to check so far', done: 'Nothing checked yet' })[ac.view] + '</div>';
+    var all = ac.view === 'all', find = $('acFind').value.trim().toLowerCase(), more = 0; $('acFind').hidden = !all;
+    if (all) {
+      if (find) ac.list = ac.list.filter(function (it) { return [it.name, it.id, it.address, it.suburb].join(' ').toLowerCase().indexOf(find) !== -1; });
+      more = Math.max(0, ac.list.length - 60); ac.list = ac.list.slice(0, 60);
+    }
+    // half-typed words and the cursor stay when the list is drawn again (a check may be running)
+    var key = ac.typing + '|' + ac.parking, el = document.activeElement, keep = {}, on = el && $('acList').contains(el) && el.dataset.acin, sel = on ? [el.selectionStart, el.selectionEnd] : null;
+    if (ac.drawn === key) $('acList').querySelectorAll('[data-acin]').forEach(function (x) { keep[x.dataset.acin] = x.value; });
+    ac.drawn = key;
+    $('acList').innerHTML = ac.list.map(acCard).join('') + (more ? '<div class="empty">' + more + ' more. Type a name above to find them.</div>' : '') || '<div class="empty">' + ({ all: 'Nobody found', fix: 'Every customer has a street address ✓', diff: 'Nothing to check so far', done: 'Nothing checked yet' })[ac.view] + '</div>';
+    Object.keys(keep).forEach(function (k) { var x = $('acList').querySelector('[data-acin=' + k + ']'); if (!x) return; x.value = keep[k]; if (k === 'p') $('acPkHint').innerHTML = parkHint(x.value); if (k === on) { x.focus(); x.setSelectionRange(sel[0], sel[1]); } });
   }
   function openAc() {
-    $('scrim').classList.add('show'); $('acDrawer').classList.add('show'); renderAc();
+    $('scrim').classList.add('show'); $('acDrawer').classList.add('show'); $('acFind').value = ''; renderAc();
     callQuiet('uiShopState').then(function (s) { ac.state = s; renderAc(); }, function (e) { ac.err = errText(e); renderAc(); });
   }
-  function closeAc() { ac.stop = true; ac.typing = ''; $('acDrawer').classList.remove('show'); if (!document.querySelector('.drawer.show')) $('scrim').classList.remove('show'); }
+  function closeAc() { ac.stop = true; ac.typing = ac.parking = ''; $('acDrawer').classList.remove('show'); if (!document.querySelector('.drawer.show')) $('scrim').classList.remove('show'); }
   function acAsk(it) { return { k: it.k, name: it.name, address: it.address, suburb: it.suburb, person: acSkip(it) }; }
   function acRun(list) {          // 6 at a time; stops when the screen is closed and carries on from there next time
     if (ac.busy || !list.length) return;
@@ -2916,14 +2928,14 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       }, end);
     })();
   }
-  function acUse(jobs) {          // jobs: [{ it, to, typed }]
-    ac.err = ''; ac.typing = '';
+  function acUse(jobs) {          // jobs: [{ it, to, typed, parking }]
+    ac.err = ''; ac.typing = ac.parking = '';
     var groups = [], undos = [], n = 0;
     for (var i = 0; i < jobs.length; i += 10) groups.push(jobs.slice(i, i + 10));
     jobs.forEach(function (j) { j.was = ac.state.done[j.it.k]; ac.state.done[j.it.k] = ['', j.typed ? 'Typed' : 'Used']; }); renderAc();
     return groups.reduce(function (p, g) {
       return p.then(function () {
-        return callRetry('uiShopUse', [g.map(function (j) { return { k: j.it.k, shop: j.it.shop, name: j.it.name, address: j.it.address, suburb: j.it.suburb, to: j.to, typed: !!j.typed }; })], 0).then(function (s) {
+        return callRetry('uiShopUse', [g.map(function (j) { var o = { k: j.it.k, shop: j.it.shop, id: j.it.id, name: j.it.name, address: j.it.address, suburb: j.it.suburb, to: j.to, typed: !!j.typed }; if (typeof j.parking === 'string') o.parking = j.parking; return o; })], 0).then(function (s) {
           var r = s.result; undos.push([r.undo, g]); g.forEach(function (j) { if (r.used[j.it.k]) { n++; j.ok = true; j.to = r.used[j.it.k]; } });
         });
       });
@@ -2939,33 +2951,57 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   }
   $('acDrawer').addEventListener('click', function (e) {
     var v = e.target.closest('[data-acv]'), b = e.target.closest('[data-ac]');
-    if (v) { ac.view = v.dataset.acv; ac.typing = ''; $('acBody').scrollTop = 0; return renderAc(); }
+    if (v) { ac.view = v.dataset.acv; ac.typing = ac.parking = ''; $('acBody').scrollTop = 0; return renderAc(); }
     if (!b) return;
     var a = b.dataset.ac, it = ac.list[b.dataset.i], j = b.dataset.j;
     if (a === 'runarea') acRun(acTodo(true)); else if (a === 'runfull') acRun(acTodo(false)); else if (a === 'stop') { ac.stop = true; b.disabled = true; }
     else if (!it) return;
-    else if (a === 'use') acUse([{ it: it, to: { address: ac.res[it.k].cands[j].address, suburb: ac.res[it.k].cands[j].suburb } }]);
-    else if (a === 'own') acUse([{ it: it, to: { address: it.own[j].address, suburb: it.own[j].suburb } }]);
+    else if (a === 'use' || a === 'own') {      // a parking spot typed on the same card goes with it
+      var to = a === 'use' ? ac.res[it.k].cands[j] : it.own[j], pk = acPkTyped(it); if (pk === false) return;
+      acUse([{ it: it, to: { address: to.address, suburb: to.suburb }, parking: pk }]);
+    }
     else if (a === 'look') { ac.force[it.k] = 1; acRun([it]); }
-    else if (a === 'type') { ac.typing = it.k; renderAc(); var f = $('acList').querySelector('[data-acin=a]'); if (f) f.focus(); }
+    else if (a === 'cancel') { ac.typing = ac.parking = ''; renderAc(); }
+    else if (a === 'park') { ac.typing = ''; ac.parking = it.k; renderAc(); var fp = $('acList').querySelector('[data-acin=p]'); if (fp) { fp.focus(); fp.select(); } }
+    else if (a === 'type') { ac.typing = it.k; ac.parking = ''; renderAc(); var f = $('acList').querySelector('[data-acin=a]'); if (f) f.focus(); }
     else if (a === 'save') acSaveTyped(it);
     else if (a === 'keep' || a === 'unkeep') { var on = a === 'keep', old = acOld(it); ac.state.done[it.k] = [old[0], on ? 'Kept' : '']; renderAc(); callRetry('uiShopKeep', [it.k, it.name, on], 0).catch(function (x) { ac.state.done[it.k] = old; ac.err = errText(x); renderAc(); }); }
   });
+  /* The parking box on this card: undefined = not open or not changed, false = not usable (says why), otherwise what to save */
+  function acPkTyped(it) {
+    var x = $('acList').querySelector('[data-acin=p]'); if (!x || (ac.typing || ac.parking) !== it.k) return undefined;
+    var p = parkRead(x.value); if (p.err) { toast(p.err, true); x.focus(); return false; }
+    return p.v === parkFor(it) ? undefined : p.v;
+  }
+  function acPark(it, spot) {     // only the parking spot: on screen at once, the sheet follows
+    var was = S.routes.parks; ac.err = ''; ac.typing = ac.parking = ''; parkLocal(it, spot); renderAc(); localGen++;
+    callRetry('uiShopUse', [[{ k: it.k, shop: it.shop, id: it.id, name: it.name, address: it.address, suburb: it.suburb, parking: spot }]], 0).then(function (s) {
+      localGen++; refreshSoon();
+      toast(it.name + (spot ? ': parking spot saved' : ': parking spot taken off'), false, 'Undo', function () {
+        callRetry('uiShopUndo', [s.result.undo, []], 0).then(function () { S.routes = Object.assign({}, S.routes, { parks: was }); renderAc(); localGen++; refreshSoon(); toast('Put back'); }, function (e) { toast(errText(e), true); });
+      });
+    }, function (e) { S.routes = Object.assign({}, S.routes, { parks: was }); ac.err = errText(e) + ' – the parking spot wasn’t saved'; renderAc(); });
+  }
   function acSaveTyped(it) {
-    var v = $('acList').querySelector('[data-acin=a]').value.trim(), s = $('acList').querySelector('[data-acin=s]').value.trim();
+    var pk = acPkTyped(it), a = $('acList').querySelector('[data-acin=a]'); if (pk === false) return;
+    if (!a) { if (pk === undefined) { ac.parking = ''; renderAc(); } else acPark(it, pk); return; }
+    var v = a.value.trim(), s = $('acList').querySelector('[data-acin=s]').value.trim();
+    if (pk !== undefined && (it.address || it.suburb) && (!v || (normN(v) === normN(it.address) && normN(s) === normN(it.suburb)))) return acPark(it, pk);   // the address was left as it is
     if (!acStreet(v)) return toast('Type the street address, for example 12 Smith St', true);
-    acUse([{ it: it, typed: true, to: { address: v, suburb: s } }]);
+    acUse([{ it: it, typed: true, to: { address: v, suburb: s }, parking: pk }]);
   }
   /* "Shop 3/88 John St, Cabramatta NSW 2166, Australia" pasted in: street in the first box, suburb in the second */
   function acSplit(v) {
     var m = String(v).replace(/\s+/g, ' ').trim().replace(/,?\s*Australia$/i, '').match(/^(.*\S)\s*,\s*([A-Za-z][A-Za-z' .-]*?),?\s+(?:NSW|New South Wales|ACT|VIC|QLD)\b(?:\s*\d{4})?$/i);
     return m && acStreet(m[1]) ? [m[1], m[2].trim()] : null;
   }
+  $('acFind').addEventListener('input', renderAc);
   $('acDrawer').addEventListener('input', function (e) {
+    if (e.target.dataset.acin === 'p') { $('acPkHint').innerHTML = parkHint(e.target.value); return; }
     var p = e.target.dataset.acin === 'a' && acSplit(e.target.value); if (!p) return;
     e.target.value = p[0]; $('acList').querySelector('[data-acin=s]').value = p[1];
   });
-  $('acDrawer').addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.dataset.acin) { var c = ac.list.filter(function (x) { return x.k === ac.typing; })[0]; if (c) acSaveTyped(c); } });
+  $('acDrawer').addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.dataset.acin) { var c = ac.list.filter(function (x) { return x.k === (ac.typing || ac.parking); })[0]; if (c) acSaveTyped(c); } });
   $('acBtn').onclick = openAc; $('acClose').onclick = closeAc;
 
   /* ---------- Order list ---------- */
