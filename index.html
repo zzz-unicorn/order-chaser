@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Order Chaser</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-QqHJhONwKGkI/LmcaBUMQq6wpN35NKl8W+GGD4A2H6U=' 'sha256-9+NN1NVFUKQiYUwKDnpaj4Fba8GYYWLWkm51txRP/bs='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-QqHJhONwKGkI/LmcaBUMQq6wpN35NKl8W+GGD4A2H6U=' 'sha256-uKjtZ8tTZqgIkMEoHIsE7l64TGWLo4ILUd2R3skiaOE='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d2f29">
@@ -166,6 +166,9 @@
   .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .btn.primary:hover:not(:disabled) { filter: brightness(1.08); background: var(--accent); }
   .btn.small { padding: 3px 9px; font-size: 12px; }
+  .qrbox { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 8px; }
+  .qrbox.over { border-color: var(--accent); border-style: solid; } .qrbox .qrpic { flex: none; width: 92px; height: 92px; background: #fff; border-radius: 6px; overflow: hidden; }
+  .qrbox .qrpic svg, .qrbox .qrpic img { display: block; width: 100%; height: 100%; object-fit: contain; } .qrbox .qrtx { flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere; } .qrbox .qrbt { display: flex; gap: 6px; margin-top: 6px; }
   .addrpick { margin: 6px 0 2px; } .parkhint { font-size: 12px; margin-top: 4px; } .parkhint:empty { display: none; }
   .addrpick .lbl { font-size: 12px; color: var(--faint); margin-bottom: 4px; }
   .addrpick button { display: block; width: 100%; text-align: left; margin: 0 0 4px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
@@ -460,7 +463,7 @@
   .mpover { position: absolute; z-index: 6; left: 12px; top: 12px; max-width: calc(100% - 24px); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; pointer-events: none; } .mpover > * { pointer-events: auto; }
   #mpSel { display: flex; flex-wrap: wrap; gap: 6px; max-width: 100%; } #mpSel[hidden] { display: none; } #mpSel button, #mpSel .sub, #mpMsg > div { border: 0; border-radius: 17px; background: var(--surface); color: var(--ink); box-shadow: 0 2px 10px rgba(0,0,0,.2); font-size: 13px; } #mpSel button, #mpSel .sub { display: inline-flex; align-items: center; min-height: 34px; padding: 0 13px; } #mpSel button { flex: none; font-weight: 600; } #mpSel button i { font-style: normal; font-size: 16px; color: var(--muted); margin-left: 8px; }
   #mpMsg { max-width: min(460px, 100%); } #mpMsg > div { padding: 7px 14px; line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #mpMsg > div.more { cursor: pointer; } #mpMsg p { display: inline; margin: 0 8px 0 0; } #mpMsg.open > div { white-space: normal; max-height: 40vh; overflow: auto; } #mpMsg.open p { display: block; margin: 0 0 4px; } #mpMsg .bad { color: var(--wait); font-weight: 600; } .mpover.mid { inset: 0; max-width: none; padding: 12px; } .mid #mpMsg { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); width: max-content; max-width: calc(100% - 32px); text-align: center; } .mid #mpMsg > div { white-space: normal; padding: 14px 20px; }
-  #mpPop { position: absolute; z-index: 7; width: 312px; max-width: calc(100% - 20px); max-height: 60%; overflow: auto; background: var(--surface); color: var(--ink); border-radius: 16px; box-shadow: 0 10px 34px rgba(0,0,0,.3); padding: 6px 16px; cursor: auto; } #mpPop[hidden] { display: none; } .mpcard { padding: 10px 0; } .mpcard + .mpcard { border-top: 1px solid var(--line-soft); } .mpcard > b { font-size: 14.5px; } .mpcard .mpacts { margin-top: 10px; } .mpcard .mpacts .btn { flex: 1 1 auto; white-space: nowrap; }
+  #mpPop { position: absolute; z-index: 7; width: 312px; max-width: calc(100% - 20px); max-height: 60%; overflow: auto; background: var(--surface); color: var(--ink); border-radius: 16px; box-shadow: 0 10px 34px rgba(0,0,0,.3); padding: 6px 16px; cursor: auto; } #mpPop[hidden] { display: none; } .mpcard { padding: 10px 0; } .mpcard + .mpcard { border-top: 1px solid var(--line-soft); } .mpcard > b { font-size: 14.5px; } .mpcard .mpacts { margin-top: 10px; flex-wrap: wrap; } .mpcard .mpacts .btn { flex: 1 1 auto; white-space: nowrap; }
   @media (max-width: 820px) {
     .mpmain { flex-direction: column; } #mpSide { display: contents; } .mphd { order: 0; padding: 6px 6px 4px 16px; } .mphd h2 { font-size: 17px; } #mpWhen { margin: 0; } .mptxt { min-height: 44px; } .mpx { width: 44px; height: 44px; } .mpdays { order: 1; padding: 0 8px 6px; } .mpdays > .mpx { display: none; } #mpDays button { flex-basis: 46px; }
     #mpMap { order: 2; } .mpstat { order: 3; border-width: 0; padding: 8px 12px 2px 16px; min-height: 50px; } .mpruns { order: 4; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 8px 12px 10px; } .mpruns button, .mpchip span { min-height: 38px; border-radius: 19px; flex: none; } #mpSum b { font-size: 16px; } #mpSum small { font-size: 11px; }
@@ -1227,9 +1230,10 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     <input class="t" id="fLast" type="date" style="width:180px">
 
     <div class="fsec">More <span>click to open</span></div>
-    <details class="fold" id="foldAddr"><summary>Delivery addresses<span class="fs" id="fsAddr"></span></summary><div class="fb">
-      <p class="fhelp">Add more than one if they get deliveries at two places. The Order list's Add form offers these. If a shop is hard to park at, add a parking spot: the driver's Directions go there instead.</p>
+    <details class="fold" id="foldAddr"><summary>Addresses, access phone and dock QR code<span class="fs" id="fsAddr"></span></summary><div class="fb">
+      <p class="fhelp">Add more than one if they get deliveries at two places. The Order list's Add form offers these. If a shop is hard to park at, add a parking spot: the driver's Directions go there instead. If someone else lets the driver in, add their number as the access phone: the driver app calls it on arrival. Left empty, it calls the normal number. If the loading dock scans a QR code, add it here and the driver can show it from the app.</p>
       <div id="fAddrs"></div>
+      <div id="fStray"></div>
       <button type="button" class="btn small" id="fAddrAdd" style="margin-top:2px">+ Add another address</button>
     </div></details>
     <details class="fold" id="foldSpecial"><summary>Special order texts<span class="fs" id="fsSpecial"></span></summary><div class="fb">
@@ -1293,6 +1297,11 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     <label class="f" for="rtPark">Parking spot <span>optional – the driver's Directions go here instead</span></label>
     <input class="t" id="rtPark" autocomplete="off" placeholder="Google Maps link or street address">
     <div class="sub parkhint" id="rtParkHint"></div>
+    <label class="f" for="rtAcc">Access phone <span>optional – the driver calls this on arrival instead of the phone above</span></label>
+    <input class="t" id="rtAcc" autocomplete="off" maxlength="80" placeholder="0412 345 678 Sam">
+    <div class="sub parkhint" id="rtAccHint"></div>
+    <label class="f">Dock QR code <span>optional – the driver shows this at the loading dock</span></label>
+    <div class="qrbox" data-qrbox="rt"></div>
     <label class="f" for="rtNotes">Notes <span>delivery notes, codes, anything the driver should know</span></label>
     <textarea class="t" id="rtNotes" maxlength="500" style="min-height:64px"></textarea>
     <div class="row" style="margin-top:14px"><label class="switch"><input type="checkbox" id="rtOO"><span></span></label><label for="rtOO">Order only <span class="sub">– not a regular; only delivered when they order</span></label></div>
@@ -1303,6 +1312,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   <div class="ft"><button class="btn primary" id="rtSave">Save</button><button class="btn" id="rtCancel">Cancel</button><div class="spacer"></div><button class="btn" id="rtDelete" style="display:none">Remove</button></div>
 </aside>
 
+<input type="file" id="qrPick" accept="image/*" style="display:none" aria-label="Dock QR code picture">
 <aside class="drawer wide" id="cmDrawer" aria-label="Find missing orders">
   <div class="hd">Find missing orders<div class="sub" id="cmSub" style="font-weight:400"></div></div>
   <div class="bd" id="cmBody" aria-live="polite"></div>
@@ -2020,6 +2030,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     $('loaded').textContent = 'Updated ' + S.loadedAt;
     renderHeader(); renderToday(); renderClients(); renderControls();
     if (fromKept) setTimeout(function () { renderDupBadge(); renderAcBadge(); }, 50); else { renderDupBadge(); renderAcBadge(); }      // opening: the lists first, these take longest
+    mpSync();
   }
 
   var phoneWarnHidden = '';
@@ -2783,7 +2794,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     fPauses = (c && c.pauses ? c.pauses : []).map(function (p) { return { from: p.from ? p.from.split('/').reverse().join('-') : '', until: p.until.split('/').reverse().join('-') }; });
     if (!fPauses.length) fPauses.push({ from: '', until: '' });
     renderFPauses();
-    fAddrs = (c && c.addresses ? c.addresses : []).map(function (a) { return { address: a.address, suburb: a.suburb, park: parkFor({ address: a.address, suburb: a.suburb, id: c.id, name: c.name }) }; });
+    fAddrs = (c && c.addresses ? c.addresses : []).map(function (a) { return { address: a.address, suburb: a.suburb, park: parkFor({ address: a.address, suburb: a.suburb, id: c.id, name: c.name }), acc: accFor({ address: a.address, suburb: a.suburb, id: c.id, name: c.name }), qr: qrFor({ address: a.address, suburb: a.suburb, id: c.id, name: c.name }), was: { address: a.address, suburb: a.suburb } }; }); fPicks = {};
     if (!fAddrs.length) fAddrs.push({ address: '', suburb: '' });
     renderFAddrs();
     ['foldAddr', 'foldSpecial', 'foldPause', 'fAheadWrap'].forEach(function (k) { $(k).open = false; });
@@ -3009,6 +3020,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       });
     }, Promise.resolve()).catch(function (e) { ac.err = errText(e); }).then(function () {
       jobs.forEach(function (j) { if (!j.ok) ac.state.done[j.it.k] = j.was || ['', '']; });
+      jobs.forEach(function (j) { if (j.ok) shopSwap(j.it, j.to); });
       renderAc(); localGen++; refreshSoon(); if (!n) return;
       var one = jobs.filter(function (j) { return j.ok; })[0];
       toast(n === 1 ? one.it.name + ': ' + [one.to.address, one.to.suburb].filter(Boolean).join(', ') : n + ' addresses updated', false, 'Undo', function () {
@@ -3016,6 +3028,14 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
           .then(function () { jobs.forEach(function (j) { ac.state.done[j.it.k] = j.was && !j.was[1] ? j.was : ['', '']; }); renderAc(); localGen++; refreshSoon(); toast('Put back'); }, function (e) { toast(errText(e), true); });
       });
     });
+  }
+  /* What uiShopUse did (shopPut_), on screen at once: every stop of this customer at that address, and the customer's own list */
+  function shopSwap(it, to) {
+    var from = acPlace(it.address, it.suburb), nm = normN(it.name), hit = false, list = [], seen = {}, c = it.shop && S.clients.filter(function (x) { return x.name.trim().toLowerCase() === it.shop; })[0];
+    var add = function (a) { var k = acPlace(a.address, a.suburb); if (!seen[k]) { seen[k] = 1; list.push(a); } };
+    if (c) { (c.addresses || []).forEach(function (a) { if (acPlace(a.address, a.suburb) === from) { hit = true; add(to); } else add(a); }); if (!hit) add(to); }
+    addrSwap(it.shop, function (shop, name, a, s) { return (it.shop ? shop === it.shop : !shop && normN(name) === nm) && acPlace(a, s) === from ? to : null; }, c ? list : null);
+    if (!c) needPoints([fullAddr(to)], function (left) { if (!left) mpSync(); });
   }
   $('acDrawer').addEventListener('click', function (e) {
     var v = e.target.closest('[data-acv]'), b = e.target.closest('[data-ac]');
@@ -3471,6 +3491,8 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
               '<div class="oline" title="' + esc([r.id ? '#' + r.id : '', fullAddr(r)].filter(Boolean).join(' · ')) + '">' +
                 (r.id ? '<span>#' + esc(r.id) + '</span>' : '') +
                 (r.address || r.suburb ? '<span>' + esc(addrLine(r)) + (r.suburb ? (addrLine(r) ? ', ' : '') + '<b>' + esc(r.suburb) + '</b>' : '') + '</span>' : '') +
+                (accOf(r) ? '<span title="The driver calls this on arrival">Access <b>' + esc(accOf(r)) + '</b></span>' : '') +
+                (qrOf(r) ? '<span title="The driver can show this shop\'s loading dock code">Dock QR code</span>' : '') +
               '</div>' +
               (r.notes ? '<button class="onote" ' + (r.x ? 'data-omenu="' + esc(r.ref) + '" title="Note for this delivery"' : 'data-onote="' + esc(r.ref) + '" data-nk="keep" title="Kept note – every week, all their runs"') + '>📌 ' + esc(r.notes) + '</button>' : '') + (runNote(r.ref, ui.oDate) ? (function () { var dn = runNoteDone(r.ref, ui.oDate); return '<div class="rnwrap"><button class="onote run' + (dn ? ' done' : '') + '" data-ondone="' + esc(r.ref) + '" title="' + (dn ? 'Entered ' + esc(dn) + ' – click to undo' : 'Click once it\'s entered in the order system') + '">' + (dn ? '✅ ' : '📝 ') + esc(runNote(r.ref, ui.oDate)) + (dn ? ' <b>· entered</b>' : '') + '</button><button class="rnedit" data-onote="' + esc(r.ref) + '" data-nk="run" title="Edit this day\'s note">✎</button></div>'; })() : '') + dupH + missH + '</div>' +
             '<button class="mk ' + (e.m || 'none') + '" data-omenu="' + esc(r.ref) + '" title="Change">' + (e.m || '–') + '</button>' +
@@ -3511,6 +3533,16 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   }
   function xOut(r) { return { ref: r.ref, date: r.date, vehicle: r.vehicle, seq: r.seq, id: r.id, name: r.name, phone: r.phone, address: r.address, suburb: r.suburb, notes: r.notes, off: r.off }; }
 
+  /* An address that was just saved, on screen at once: the Order list, one-date extras and every contact of that customer. The sheet has done the same.
+     to(shop, name, address, suburb) gives the new { address, suburb } for a stop, or nothing to leave it. addrs: the customer's own list, as saved */
+  function addrSwap(shop, to, addrs) {
+    var cap = function (v) { return String(v || '').trim().toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }, fresh = [];
+    var fix = function (x, s, n, a, b, extra) { var t = to(x[s] || '', x[n], String(x[a] || ''), String(x[b] || '')); if (!t || (extra && !t.address)) return x; x = x.slice(); x[a] = String(t.address || '').trim(); x[b] = cap(t.suburb); return x; };
+    if (S.routes) { S.routes = Object.assign({}, S.routes, { rows: (S.routes.rows || []).map(function (x) { return fix(x, 9, 5, 10, 12); }), extras: (S.routes.extras || []).map(function (x) { return fix(x, 12, 5, 7, 8, true); }) }); ROUTE_CACHE.src = null; }
+    if (addrs && shop) { fresh = addrs.map(function (a) { return { address: String(a.address || '').trim(), suburb: String(a.suburb || '').trim() }; }); S.clients = S.clients.map(function (c) { return c.name.trim().toLowerCase() === shop ? Object.assign({}, c, { addresses: fresh.slice() }) : c; }); }
+    localGen++;                                      // a refresh that was already on its way has the old address
+    if (fresh.length) needPoints(fresh.map(fullAddr).filter(Boolean), function (left) { if (!left) mpSync(); }); else mpSync();      // finds the new place now, so the map doesn't have to wait
+  }
   /* where addresses are: asked once, then kept while the panel is open */
   var PTS = {}, PT_TRIED = {}, TIMES = {}, ptErr = '', ptWait = null;
   function addrOf(r) {
@@ -3518,7 +3550,8 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     var c = r.shop && S.clients.filter(function (x) { return x.name.trim().toLowerCase() === r.shop && (x.addresses || []).length; })[0];
     return c ? fullAddr(c.addresses[0]) : '';
   }
-  function ptOf(a) { var p = PTS[normN(a)]; return p && p[2] !== 'none' ? p : null; }
+  function ptKey(a) { a = String(a || ''); return (/^https:/.test(a) ? a : a.replace(/(\d[a-z]?)\s*[\/\u2013-]\s*(?=\d)/gi, '$1_')).toLowerCase().replace(/[^a-z0-9_]+/g, ''); }      // same rule as pointKey_ in the sheet
+  function ptOf(a) { var p = PTS[ptKey(a)]; return p && p[2] !== 'none' ? p : null; }
   /* Where the van really stops: the parking spot saved for that shop, like the driver app's Directions, else the shop's address */
   function parkOf(r) {
     if (r.address || r.suburb) return parkFor(r);
@@ -3529,7 +3562,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   function spots(l) { return l.reduce(function (o, r) { return o.concat([parkOf(r), addrOf(r)]); }, []).filter(Boolean); }
   function mapErr(e) { return /unknown request|not a function|not defined/i.test(e) ? 'This needs the new scripts: paste them into the sheet and deploy a new version.' : /too many|limit|quota/i.test(e) ? 'Google’s daily limit for looking up addresses is used up. It opens again tomorrow; what’s already found still works.' : 'Google Maps didn’t answer (' + e + '). Try again in a minute.'; }
   function needPoints(list, step) {      // step(left): called as answers come in, 0 = finished
-    var seen = {}, want = list.filter(function (a) { var k = normN(a); if (!k || PTS[k] || PT_TRIED[k] || seen[k]) return false; seen[k] = 1; return true; });
+    var seen = {}, want = list.filter(function (a) { var k = ptKey(a); if (!k || PTS[k] || PT_TRIED[k] || seen[k]) return false; seen[k] = 1; return true; });
     if (!want.length) { step(0); return; }
     step(want.length);
     if (ptWait) { ptWait.then(function () { needPoints(list, step); }); return; }      // being looked up already: don't ask Google twice
@@ -3539,7 +3572,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       Object.keys(res.points || {}).forEach(function (k) { PTS[k] = res.points[k]; });
       ptErr = res.error ? mapErr(res.error) : '';
       if (ptErr || !res.left) { step(0); return; }
-      var before = want.length; want = want.filter(function (a) { return !PTS[normN(a)]; });
+      var before = want.length; want = want.filter(function (a) { return !PTS[ptKey(a)]; });
       if (want.length === before) { step(0); return; }
       needPoints(want, step);
     }).catch(function (e) { over(); ptErr = mapErr(errText(e)); step(0); });
@@ -3993,7 +4026,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     mpDayAt();
   }
   function mpDayAt() { var l = $('mpDays'), b = l.querySelector('[aria-pressed=true]'); if (b) l.scrollLeft = b.offsetLeft - l.offsetLeft - (l.clientWidth - b.offsetWidth) / 2; }      // the chosen day in the middle
-  function closeMap() { if (mp.runs.some(mpChanged)) toast('Your new order isn’t saved. It’s still here when you open the map again.'); mp.tok++; mp.ptok++; clearTimeout(mp.timer); $('mpDrawer').classList.remove('show'); if (!document.querySelector('.drawer.show')) $('scrim').classList.remove('show'); }
+  function closeMap() { if (mp.runs.some(mpChanged)) toast('Your new order isn’t saved. It’s still here when you open the map again.'); mp.edit = mp.back = ''; $('mpPop').hidden = true; clearTimeout(mp.syncT); mp.tok++; mp.ptok++; clearTimeout(mp.timer); $('mpDrawer').classList.remove('show'); if (!document.querySelector('.drawer.show')) $('scrim').classList.remove('show'); }
   function mpHm(m) { m = Math.round(m); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + ('0' + m % 60).slice(-2); }
   /* keys: 'dd/mm/yyyy|run'. A run keeps its colour while others come and go (cols: key -> number) */
   function mpKeys(date) { return date ? vansOn(date).map(function (v) { return date + '|' + v; }) : []; }
@@ -4032,6 +4065,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     if (mp.mix) mpMix(mp.sel); var keys = mp.mix ? mp.sel : mpKeys(date).filter(function (k) { return !mp.v || k === date + '|' + mp.v; }), dot = function (c) { return '<span class="mpdot" style="background:' + MP_COL[c % MP_COL.length] + '"></span>'; };
     mp.pick = {}; mp.ask = false; clearTimeout(mp.askT);
     if (mp.auto) $('mpTicked').checked = keys.length ? keys.every(function (k) { return mpPast(mpOf(k).d); }) : !!date && mpPast(date);       // a day that's over: where the vans went. Today and later: everyone who may still order
+    mp.edit = '';
     var ticked = $('mpTicked').checked, depot = (S.routes && S.routes.depot) || '', today = fmtDmy(new Date());
     var days = mpDays(), say = function (d) { return d === today ? 'today' : mpPast(d) ? 'done' : 'coming up'; }, long = function (d) { return dayName(d) + ' ' + +d.slice(0, 2) + ' ' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][+d.slice(3, 5) - 1]; };
     $('mpWhen').textContent = date ? long(date) + ', ' + say(date) : '';
@@ -4046,7 +4080,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     }).join('');
     $('mpMix').setAttribute('aria-pressed', mp.mix); $('mpSel').hidden = !mp.mix;
     $('mpSel').innerHTML = !mp.mix ? '' : mp.sel.length ? mp.sel.map(function (k) { var o = mpOf(k); return '<button type="button" data-mpx="' + esc(k) + '" aria-label="Take ' + esc(mpDay(o.d) + ' ' + o.v) + ' off the map">' + dot(mp.cols[k]) + esc(mpDay(o.d) + ' ' + o.v) + '<i>×</i></button>'; }).join('') : '<span class="sub">Tap the runs you want. Pick another day to add runs from it.</span>';
-    mp.runs = mpRuns(keys, ticked, mp.mix ? mp.cols : null);
+    mp.runs = mpRuns(keys, ticked, mp.mix ? mp.cols : null); mp.at = mpSpots();
     $('mpPop').hidden = true; $('mpSum').textContent = ''; mpSay([]);
     var all = []; mp.runs.forEach(function (R) { all = all.concat(R.go); });
     var none = function (t) { mp.runs.forEach(function (R) { R.L = []; }); $('mpList').innerHTML = ''; $('mpPins').innerHTML = $('mpLines').innerHTML = $('mpPics').innerHTML = ''; $('mpBar').hidden = true; $('mpMap').classList.remove('mpwait'); mp.pics = []; mp.c = null; mp.fit = true; mpSay([t]); };
@@ -4055,9 +4089,21 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       if (!live()) return;
       if (left) { $('mpMap').classList.add('mpwait'); mpSay(['Finding addresses on the map – ' + left + ' to go. This is slow the first time only.']); return; }
       mp.runs.forEach(mpPlace);
-      if (!mp.runs.some(function (R) { return R.L.length; })) { none(ptErr || 'None of these stops has an address the map can find.'); return; }
-      if (mp.fit || !mp.c) mpFit(); mpList(); mpText(false); mpDraw(); mpFetch(true); mpRoads(); mpWarm(date);
+      if (!mp.runs.some(function (R) { return R.L.length; })) { var lost = []; mp.runs.forEach(function (R) { lost = lost.concat(R.lost); }); var one = mp.back && mpStop(mp.back); mp.back = ''; none(ptErr ? esc(ptErr) : 'None of these stops has an address the map can find: ' + mpNames(lost)); if (one) mpShow([one]); return; }
+      var back = mp.back && mpStop(mp.back); mp.back = '';
+      if (mp.fit || !mp.c) mpFit(); if (back && back.p) { var at = mpAt(back.p), size = mpSize(); if (at[0] < 20 || at[1] < 20 || at[0] > size[0] - 20 || at[1] > size[1] - 20) { mp.c = mpX(back.p); mp.fit = false; } }
+      mpList(); mpText(false); mpDraw(); mpFetch(true); mpRoads(); mpWarm(date); if (back) mpShow([back]);
     });
+  }
+  /* Where every stop on the map is said to be. When one of them changes (here, on another computer or in the sheet), the map is drawn again with the new place and road;
+     the view, and an order being tried out, stay as they are. Waits while someone is dragging, picking or typing on the map. */
+  function mpSpots() { var m = {}; mpRuns(mp.runs.map(function (R) { return R.key; }), false).forEach(function (R) { R.go.forEach(function (s) { m[s.k] = parkOf(s.r) + '|' + addrOf(s.r); }); }); m[''] = (S.routes && S.routes.depot) || ''; return m; }
+  function mpSync() {
+    clearTimeout(mp.syncT); if (!$('mpDrawer').classList.contains('show') || !mp.at) return;
+    var now = mpSpots(); if (!Object.keys(now).some(function (k) { return mp.at[k] !== undefined && mp.at[k] !== now[k]; })) return;
+    if (mp.edit || mp.ask || Object.keys(mp.pick).length || $('mpList').querySelector('.drag')) { mp.syncT = setTimeout(mpSync, 1500); return; }
+    if (!mp.back && !$('mpPop').hidden) mp.back = mp.on;
+    runMap();
   }
   function mpPath(l) { var dp = depotPt(); return [dp].concat(l.map(function (s) { return s.p; }), [dp]).filter(Boolean).map(xy); }
   /* Roads and driving time for the order on screen */
@@ -4138,13 +4184,14 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     $('mpOver').classList.toggle('mid', !mp.c); var b = $('mpMsg'), was = b.dataset.t || '', html = l.map(function (t) { return '<p>' + t + '</p>'; }).join(''); if (html === was) return; b.dataset.t = html;
     b.innerHTML = html ? '<div>' + html + '</div>' : ''; b.className = open ? 'open' : ''; var d = b.firstChild; if (d && (open || d.scrollWidth > d.clientWidth)) d.className = 'more';
   }
+  function mpNames(l) { return l.slice(0, 6).map(function (s) { return '<button type="button" class="xlink" data-mpfix="' + esc(s.k) + '" title="Show or change the address">#' + esc(s.r.seq) + ' ' + esc(s.r.name) + '</button>'; }).join(', ') + (l.length > 6 ? ' and ' + (l.length - 6) + ' more' : ''); }
   function mpText(done, err) {
     var n = 0, w = 0, min = 0, km = 0, all = true, lost = [], rough = [];
     mp.runs.forEach(function (R) { n += R.L.length; w += R.L.filter(function (s) { return !s.ok; }).length; if (R.path.length > 1 && R.L.length) { if (R.t) { min += R.t.min; km += R.t.km; } else { all = false; km += pathKm(R.path); } } lost = lost.concat(R.lost); rough = rough.concat(R.L.filter(function (s) { return s.p[2] === 'area'; })); });
     var cell = function (v, t, c) { return '<div' + (c ? ' class="' + c + '"' : '') + '><b>' + v + '</b> <small>' + t + '</small></div> '; };
     $('mpSum').innerHTML = (!km ? '' : (all ? cell(mpHm(min), 'driving') : done ? '' : cell('', 'getting roads', 'ld')) + cell((all ? '' : '~') + km.toFixed(0) + ' km', 'distance')) + cell(n, n === 1 ? 'stop' : 'stops') + (w ? cell(w, 'not ticked') : '');
     $('mpMap').classList.toggle('mpwait', !done && !all);
-    var names = function (l) { return l.slice(0, 6).map(function (s) { return '#' + esc(s.r.seq) + ' ' + esc(s.r.name); }).join(', ') + (l.length > 6 ? ' and ' + (l.length - 6) + ' more' : ''); }, m = [];
+    var names = mpNames, m = [];
     if (lost.length) m.push('<span class="bad">Not on the map, no address found:</span> ' + names(lost));
     if (rough.length) m.push('Only the suburb is known, so the pin is rough: ' + names(rough));
     if (done && !all) m.push('<span class="bad">' + esc(err ? mapErr(err) : 'Google gave no roads for part of this, so the lines are straight.') + '</span>');
@@ -4226,6 +4273,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   }
   function mpPopAt() {                     // the card sits by its pin and moves with it. Small screens: along the bottom
     var p = $('mpPop'), s = mpSize(), g = (mp.groups || []).filter(function (x) { return x.l.some(function (y) { return y.k === mp.on; }); })[0]; if (p.hidden) return;
+    if (!g && innerWidth > 820) { p.style.left = '12px'; p.style.top = '56px'; p.style.visibility = ''; return; }      // not on the map: in the corner
     if (!g || innerWidth <= 820) { p.style.left = p.style.top = p.style.visibility = ''; return; }
     var w = p.offsetWidth, h = p.offsetHeight, x = g.at[0], y = g.at[1], up = y - h - 24;
     p.style.left = Math.max(10, Math.min(s[0] - w - 10, x - w / 2)) + 'px'; p.style.top = (up > 10 ? up : Math.min(y + 24, s[1] - h - 10)) + 'px'; p.style.visibility = x < 0 || y < 0 || x > s[0] || y > s[1] ? 'hidden' : '';
@@ -4257,19 +4305,56 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     mp.c = [mp.c[0] + (a[0] - s[0] / 2) * (1 / k0 - 1 / k1), mp.c[1] + (a[1] - s[1] / 2) * (1 / k0 - 1 / k1)]; mp.z = z; mp.fit = false; mpSoon(); mpFetch();
   }
   function mpPick(ref) { if (mp.pick[ref]) delete mp.pick[ref]; else mp.pick[ref] = 1; mp.ask = false; mpList(); mpBar(mp.done); mpDraw(); }
-  function mpStop(ref) { var hit = null; mp.runs.forEach(function (R) { R.L.forEach(function (s) { if (s.k === ref) hit = s; }); }); return hit; }
+  function mpStop(ref) { var hit = null; mp.runs.forEach(function (R) { R.L.concat(R.lost).forEach(function (s) { if (s.k === ref) hit = s; }); }); return hit; }
   function mpPark(r) {
     var k = parkOf(r); if (!k) return '';
     return '<div class="sub">' + (ptOf(k) ? '<b>Pin is on the parking spot</b>' + (/^https:/.test(k) || !/[a-z]/i.test(k) ? '' : ': ' + esc(k)) : 'The parking spot couldn’t be found on the map, so the pin is on the shop’s address') + '</div>';
   }
   function mpShow(l) {
-    mp.on = l[0].k; $('mpPop').hidden = false;
+    mp.on = l[0].k; $('mpPop').hidden = false; mp.card = l; if (!l.some(function (s) { return s.k === mp.edit; })) mp.edit = '';
     $('mpPop').innerHTML = l.map(function (s) {
-      var acts = (mp.runs.length === 1 ? '<button type="button" class="btn small" data-mppick="' + esc(s.r.ref) + '">' + (mp.pick[s.r.ref] ? 'Don’t pick' : 'Pick to move') + '</button>' : '') +
-        (weekDates().some(function (d) { return d.date === s.d; }) ? '<button type="button" class="btn small" data-mpgo="' + esc(s.r.ref) + '" data-mpgd="' + s.d + '">Show on the Order list</button>' : '');
-      return '<div class="mpcard"><b>#' + esc(s.r.seq) + ' ' + esc(s.r.name) + '</b><div class="sub">' + esc((mp.runs.some(function (R) { return R.d !== s.d; }) ? mpDay(s.d) + ' ' : '') + s.r.vehicle) + (s.ok ? '' : ' · not ticked yet') + '</div><div class="sub">' + esc(addrOf(s.r)) + (s.p[2] === 'area' ? ' (only the suburb is known)' : '') + '</div>' + mpPark(s.r) + (acts ? '<div class="mpacts">' + acts + '</div>' : '') + '</div>';
+      var acts = (mp.runs.length === 1 && s.p ? '<button type="button" class="btn small" data-mppick="' + esc(s.r.ref) + '">' + (mp.pick[s.r.ref] ? 'Don’t pick' : 'Pick to move') + '</button>' : '') +
+        (weekDates().some(function (d) { return d.date === s.d; }) ? '<button type="button" class="btn small" data-mpgo="' + esc(s.r.ref) + '" data-mpgd="' + s.d + '">Show on the Order list</button>' : '') + '<button type="button" class="btn small" data-mpaddr="' + esc(s.k) + '">Change address</button>', g = !parkOf(s.r) && s.p && s.p[3], sub = normN(mpFrom(s.r).suburb);
+      return '<div class="mpcard"><b>#' + esc(s.r.seq) + ' ' + esc(s.r.name) + '</b><div class="sub">' + esc((mp.runs.some(function (R) { return R.d !== s.d; }) ? mpDay(s.d) + ' ' : '') + s.r.vehicle) + (s.ok ? '' : ' · not ticked yet') + '</div><div class="sub">' + (esc(addrOf(s.r)) || 'No address yet') + (s.p && s.p[2] === 'area' ? ' (only the suburb is known)' : '') + '</div>' + (s.p ? '' : '<div class="acerr">The map can’t find this address.</div>') + (g && sub && normN(g).indexOf(sub) === -1 ? '<div class="acerr">Google put this pin at ' + esc(g) + '. Check the address.</div>' : '') + (accOf(s.r) ? '<div class="sub">Access phone: ' + esc(accOf(s.r)) + '</div>' : '') + mpPark(s.r) + (mp.edit === s.k ? mpForm(s) : acts ? '<div class="mpacts">' + acts + '</div>' : '') + '</div>';
     }).join(''); mpDraw(); $('mpList').querySelectorAll('.mpr').forEach(function (b) { b.classList.toggle('on', b.querySelector('[data-mps]').dataset.mps === mp.on); });
+    mpPopAt();
   }
+  /* Changing an address on its pin: for every day of this customer, like Clients > Addresses (uiShopUse), and the map is drawn again with it */
+  function mpClient(r) { return r.shop && S.clients.filter(function (x) { return x.name.trim().toLowerCase() === r.shop; }).sort(function (a, b) { return ((b.addresses || []).length ? 1 : 0) - ((a.addresses || []).length ? 1 : 0); })[0]; }
+  function mpFrom(r) { var c = mpClient(r), a = r.address || r.suburb || !c ? r : (c.addresses || [])[0] || r; return { address: String(a.address || ''), suburb: String(a.suburb || '') }; }
+  function mpForm(s) {
+    var a = mpFrom(s.r), pk = parkOf(s.r);
+    return '<div class="actype"><input class="t" data-mpin="a" aria-label="Street address" placeholder="12 Smith St, or paste the whole address" autocomplete="off" value="' + esc(a.address) + '" style="flex-basis:100%"><input class="t" data-mpin="s" aria-label="Suburb" placeholder="Suburb" autocomplete="off" value="' + esc(a.suburb) + '" style="flex-basis:100%">' +
+      '<input class="t" data-mpin="p" aria-label="Parking spot" placeholder="Parking spot (optional): Google Maps link or address" autocomplete="off" value="' + esc(pk) + '" style="flex-basis:100%"></div><div class="sub" style="margin-top:6px">Changes it for this customer on every day, in the client list and for drivers.</div><div class="acerr" id="mpErr" role="alert"></div>' +
+      '<div class="mpacts"><button type="button" class="btn small" data-mpno="1">Cancel</button><button type="button" class="btn small primary" data-mpsave="' + esc(s.k) + '">Save</button></div>';
+  }
+  function mpSaveAddr(k) {
+    var s = mpStop(k), v = function (n) { return $('mpPop').querySelector('[data-mpin=' + n + ']').value.replace(/\s+/g, ' ').trim(); }, say = function (t) { if ($('mpErr')) $('mpErr').textContent = t; }, b = $('mpPop').querySelector('[data-mpsave]'); if (!s || b.disabled) return;
+    var r = s.r, c = mpClient(r), from = mpFrom(r), to = { address: v('a'), suburb: v('s') }, pk = parkRead(v('p')), moved = to.address !== from.address.trim() || to.suburb !== from.suburb.trim(), spot = pk.v !== parkOf(r);
+    if (pk.err) return say(pk.err);
+    if (!moved && !spot) { mp.edit = ''; mpShow(mp.card); return; }
+    if (moved && !acStreet(to.address)) return say('Type the street address, for example 12 Smith St.');
+    if (!moved && !from.address && !from.suburb) return say('Add the shop’s address as well as the parking spot.');
+    var it = { k: (c ? r.shop : 'n:' + normN(r.name)) + '|' + acPlace(from.address, from.suburb), shop: c ? r.shop : '', id: r.id, name: c ? c.name.trim() : r.name, address: from.address, suburb: from.suburb }, o = Object.assign({}, it);
+    if (moved) { o.to = to; o.typed = true; } if (spot && (!moved || pk.v !== parkOf(r))) o.parking = pk.v;
+    b.disabled = true; b.textContent = 'Saving…'; say('');
+    callRetry('uiShopUse', [[o]], 0).then(function (st) {
+      var res = st.result, now = moved ? res.used[it.k] : from, n = (res.undo.routes || []).length + (res.undo.extras || []).length;
+      mp.edit = ''; mp.back = k; if (spot) parkLocal({ address: now.address, suburb: now.suburb, id: r.id, name: it.name }, pk.v);
+      if (moved) shopSwap(it, now); else { localGen++; mpSync(); }
+      renderVisible(); refreshSoon();
+      toast(it.name + ': ' + (moved ? 'address changed' + (n > 1 ? ' on ' + n + ' stops' : '') : 'parking spot ' + (pk.v ? 'saved' : 'taken off')), false, 'Undo', function () {
+        callRetry('uiShopUndo', [res.undo, moved ? [{ k: it.k, name: it.name }] : []], 0).then(function () { mp.back = k; toast('Put back'); localGen++; load(); }, function (e) { toast(errText(e), true); });
+      });
+    }, function (e) { b.disabled = false; b.textContent = 'Save'; say(errText(e) + ' – nothing was saved.'); });
+  }
+  $('mpPop').addEventListener('click', function (e) {
+    var a = e.target.closest('[data-mpaddr]'), sv = e.target.closest('[data-mpsave]');
+    if (a) { mp.edit = a.dataset.mpaddr; mpShow(mp.card); var f = $('mpPop').querySelector('[data-mpin=a]'); f.focus(); f.select(); }
+    else if (sv) mpSaveAddr(sv.dataset.mpsave); else if (e.target.closest('[data-mpno]')) { mp.edit = ''; mpShow(mp.card); }
+  });
+  $('mpPop').addEventListener('input', function (e) { var p = e.target.dataset.mpin === 'a' && acSplit(e.target.value); if (p) { e.target.value = p[0]; $('mpPop').querySelector('[data-mpin=s]').value = p[1]; } });
+  $('mpPop').addEventListener('keydown', function (e) { if (!mp.edit || !e.target.dataset.mpin) return; if (e.key === 'Enter') mpSaveAddr(mp.edit); if (e.key === 'Escape') { e.stopPropagation(); mp.edit = ''; mpShow(mp.card); } });
   (function () {
     var m = $('mpMap'), fingers = {}, moved = 0, gap = 0, spot = function (e) { var b = m.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
     var two = function () { var k = Object.keys(fingers); return k.length > 1 ? [fingers[k[0]], fingers[k[1]]] : null; }, dist = function (t) { return Math.sqrt(Math.pow(t[0][0] - t[1][0], 2) + Math.pow(t[0][1] - t[1][1], 2)); };
@@ -4281,7 +4366,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       if (t) { t = two(); var g2 = dist(t); if (gap > 10 && g2 > 10) mpZoom(Math.log2(g2 / gap), [(t[0][0] + t[1][0]) / 2, (t[0][1] + t[1][1]) / 2]); gap = g2; } else { mpSoon(); mpFetch(); }
     });
     ['pointerup', 'pointercancel'].forEach(function (n) { window.addEventListener(n, function (e) { if (!fingers[e.pointerId]) return; delete fingers[e.pointerId]; if (!Object.keys(fingers).length) m.classList.remove('drag');
-      if (n === 'pointerup' && moved < 6 && !Object.keys(fingers).length) { var b = e.target.closest && e.target.closest('[data-mpg]'); if (b) mpShow(mp.groups[+b.dataset.mpg].l); else { $('mpPop').hidden = true; mp.on = ''; mpDraw(); } } }); });
+      if (n === 'pointerup' && moved < 6 && !Object.keys(fingers).length) { var b = e.target.closest && e.target.closest('[data-mpg]'); if (b) mpShow(mp.groups[+b.dataset.mpg].l); else if (!mp.edit) { $('mpPop').hidden = true; mp.on = ''; mpDraw(); } } }); });
     m.addEventListener('wheel', function (e) { if (e.target.closest('#mpPop, .mpover > *')) return; e.preventDefault(); mpZoom(-Math.max(-1, Math.min(1, e.deltaY / 240)), spot(e)); }, { passive: false });
     m.addEventListener('click', function (e) {
       var z = e.target.closest('[data-mz]'), g = e.target.closest('[data-mpgo]'), pin = e.detail === 0 && e.target.closest('[data-mpg]');
@@ -4292,7 +4377,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     });
     window.addEventListener('resize', function () { if (!$('mpDrawer').classList.contains('show') || !mp.c) return; if (mp.fit) mpFit(); mpDraw(); mpFetch(); });
   })();
-  $('mpMsg').onclick = function (e) { if (e.target.closest('.more') && !e.target.closest('a')) this.classList.toggle('open'); };
+  $('mpMsg').onclick = function (e) { var f = e.target.closest('[data-mpfix]'), s = f && mpStop(f.dataset.mpfix); if (s) { mpShow([s]); return; } if (e.target.closest('.more') && !e.target.closest('a')) this.classList.toggle('open'); };
   $('oMap').onclick = openMap; $('mpClose').onclick = closeMap;
   $('mpCheck').onclick = function () { var R = mp.runs.length === 1 && mp.runs[0], v = R ? R.v : '', d = R ? R.d : mp.date; closeMap(); if (weekDates().some(function (x) { return x.date === d; })) { ui.oDate = d; renderOrders(); } openCheck(); if (v) { rc.v = v; runCheck(); } };
   $('mpDays').onclick = function (e) { var b = e.target.closest('[data-mpd]'); if (b) { var left = this.scrollLeft; mp.date = b.dataset.mpd; if (!mp.mix) mp.auto = mp.fit = true; runMap(); this.scrollLeft = left; } };
@@ -4743,6 +4828,215 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     var p = parkRead(v); if (!p.v) return '';
     return '<a class="xlink" target="_blank" rel="noopener noreferrer" href="' + esc(/^https:/.test(p.v) ? p.v : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(/^-?\d+\.\d+, -?\d/.test(p.v) ? p.v.replace(' ', '') : p.v + ', NSW')) + '">Check it on the map ↗</a>';
   }
+  /* Access phones (tab "Access phones"): S.routes.access = [address, suburb, phone and name, customer no, customer]. accDial, accRead and accRow
+     are the sheet's accessDial_, accessTel_ and accessFind_: change both. */
+  function accDial(v) {
+    var re = /(^|\D)(0[2-478](?:[ ().-]*\d){8}|4(?:[ .-]*\d){8}|1[38]00(?:[ .-]*\d){6}|13(?:[ .-]*\d){4}|[2-9]\d{3}[ .-]?\d{4})(?!\d)/g, out = [];
+    String(v || '').replace(/\+?\b61[ .-]*(?:\(0\)|0)?[ .-]*(?=[2-478](?:[ .-]*\d){8}(?!\d))/g, '0').replace(re, function (m, a, n) {
+      n = n.replace(/\D/g, ''); if (n.length === 9) n = '0' + n; if (out.indexOf(n) === -1) out.push(n); return m;
+    });
+    return out;
+  }
+  function accRead(v) {           // { v: what is kept } or { err: why not }
+    var s = String(v || '').replace(/\s+/g, ' ').trim().replace(/^[=+\s]+/, ''); if (!s) return { v: '' };
+    if (s.length > 80) return { err: 'The access phone is too long. Type the number and a name, for example 0412 345 678 Sam.' };
+    return accDial(s).length ? { v: s } : { err: 'The access phone needs a full phone number, for example 0412 345 678 Sam.' };
+  }
+  function accRow(x, list) {      // list: the dock QR codes, matched the same way
+    var A = normN(x.address), S1 = normN(x.suburb), id = String(x.id || '').trim(), nms = [normN(x.shop), normN(x.name)].filter(Boolean); if (!A && !S1) return null;
+    var at = (list || (S.routes && S.routes.access) || []).filter(function (p) { return normN(p[0]) === A; }), near = A ? at.filter(function (p) { return !S1 || !normN(p[1]); }) : [];
+    var mine = function (l) { return l.filter(function (p) { return nms.indexOf(normN(p[4])) !== -1; })[0] || (id ? l.filter(function (p) { return p[3] === id; })[0] : null); };
+    return mine(at.filter(function (p) { return normN(p[1]) === S1; })) || mine(near) || null;
+  }
+  function accFor(x) { var p = accRow(x); return p ? p[2] : ''; }
+  function accOf(r) {             // for a stop, also when only the client has the address
+    if (r.address || r.suburb || !((S.routes && S.routes.access) || []).length) return accFor(r);
+    var c = r.shop && S.clients.filter(function (x) { return x.name.trim().toLowerCase() === r.shop && (x.addresses || []).length === 1; })[0];
+    return c ? accFor({ address: c.addresses[0].address, suburb: c.addresses[0].suburb, id: r.id, name: r.name, shop: r.shop }) : '';
+  }
+  function accLocal(x, tel) {     // on screen at once; the sheet does the same
+    var l = ((S.routes && S.routes.access) || []).slice(), cur = accRow(x), row = [x.address, x.suburb, tel, String(x.id || '').trim(), x.shop || x.name], i = l.indexOf(cur);
+    if (i !== -1) { if (tel) l[i] = row; else l.splice(i, 1); } else if (tel) l.push(row);
+    S.routes = Object.assign({}, S.routes, { access: l });
+  }
+  /* ---- draws a QR code: the same lines in the driver page and the panel (tests/dockqr.test.js compares them), so change both ---- */
+  function qrGrid(text) {           // the words in the code -> rows of true (black) / false; null = too long for a QR code
+    var EC = [10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28],
+      NB = [1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49];
+    var s = unescape(encodeURIComponent(text)), v = 0, raw, cap, i, j, k, n, bits = [], put = function (x, len) { for (var q = len - 1; q >= 0; q--) bits.push(x >> q & 1); };
+    do {
+      if (++v > 40) return null;
+      raw = (16 * v + 128) * v + 64; if (v > 1) { n = Math.floor(v / 7) + 2; raw -= (25 * n - 10) * n - 55; if (v > 6) raw -= 36; }
+      raw = raw >> 3; cap = raw - EC[v - 1] * NB[v - 1];
+    } while (s.length * 8 + (v < 10 ? 12 : 20) > cap * 8);
+    put(4, 4); put(s.length, v < 10 ? 8 : 16); for (i = 0; i < s.length; i++) put(s.charCodeAt(i), 8);
+    for (i = 0; i < 4 && bits.length < cap * 8; i++) bits.push(0);
+    while (bits.length % 8) bits.push(0);
+    var data = []; for (i = 0; i < bits.length; i += 8) { k = 0; for (j = 0; j < 8; j++) k = k * 2 + bits[i + j]; data.push(k); }
+    for (i = 0; data.length < cap; i++) data.push(i % 2 ? 17 : 236);
+    // error correction, block by block
+    var mul = function (x, y) { var z = 0; for (var q = 7; q >= 0; q--) { z = (z << 1) ^ ((z >> 7) * 285); z ^= (y >> q & 1) * x; } return z; };
+    var ecl = EC[v - 1], nb = NB[v - 1], gen = [], root = 1; for (i = 0; i < ecl; i++) gen.push(i === ecl - 1 ? 1 : 0);
+    for (i = 0; i < ecl; i++) { for (j = 0; j < ecl; j++) { gen[j] = mul(gen[j], root); if (j + 1 < ecl) gen[j] ^= gen[j + 1]; } root = mul(root, 2); }
+    var shorts = nb - raw % nb, len = Math.floor(raw / nb) - ecl, blocks = [], at = 0, all = [];
+    for (i = 0; i < nb; i++) {
+      var d = data.slice(at, at += len + (i < shorts ? 0 : 1)), e = gen.map(function () { return 0; });
+      d.forEach(function (x) { var f = x ^ e.shift(); e.push(0); gen.forEach(function (g, q) { e[q] ^= mul(g, f); }); });
+      blocks.push([d, e]);
+    }
+    for (i = 0; i <= len; i++) blocks.forEach(function (b) { if (i < b[0].length) all.push(b[0][i]); });
+    for (i = 0; i < ecl; i++) blocks.forEach(function (b) { all.push(b[1][i]); });
+    // the fixed parts
+    var size = v * 4 + 17, m = [], fix = []; for (i = 0; i < size; i++) { m.push([]); fix.push([]); for (j = 0; j < size; j++) { m[i].push(false); fix[i].push(false); } }
+    var set = function (x, y, on) { m[y][x] = !!on; fix[y][x] = true; };
+    for (i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    [[3, 3], [size - 4, 3], [3, size - 4]].forEach(function (c) { for (var y = -4; y <= 4; y++) for (var x = -4; x <= 4; x++) { var r = Math.max(Math.abs(x), Math.abs(y)), X = c[0] + x, Y = c[1] + y; if (X >= 0 && X < size && Y >= 0 && Y < size) set(X, Y, r !== 2 && r !== 4); } });
+    if (v > 1) {
+      n = Math.floor(v / 7) + 2; var step = Math.floor((v * 8 + n * 3 + 5) / (n * 4 - 4)) * 2, al = [6]; for (i = 0; i < n - 1; i++) al.splice(1, 0, size - 7 - i * step);
+      al.forEach(function (cx, a) { al.forEach(function (cy, b) { if ((a === 0 && (b === 0 || b === n - 1)) || (a === n - 1 && b === 0)) return; for (var y = -2; y <= 2; y++) for (var x = -2; x <= 2; x++) set(cx + x, cy + y, Math.max(Math.abs(x), Math.abs(y)) !== 1); }); });
+    }
+    if (v > 6) { var r = v; for (i = 0; i < 12; i++) r = (r << 1) ^ ((r >> 11) * 7973); r = v << 12 | r; for (i = 0; i < 18; i++) { var p = size - 11 + i % 3, o = Math.floor(i / 3); set(p, o, r >> i & 1); set(o, p, r >> i & 1); } }
+    var format = function (mask) {
+      var f = mask, q; for (q = 0; q < 10; q++) f = (f << 1) ^ ((f >> 9) * 1335); f = (mask << 10 | f) ^ 21522; var bit = function (z) { return f >> z & 1; };
+      for (q = 0; q <= 5; q++) set(8, q, bit(q)); set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8)); for (q = 9; q < 15; q++) set(14 - q, 8, bit(q));
+      for (q = 0; q < 8; q++) set(size - 1 - q, 8, bit(q)); for (q = 8; q < 15; q++) set(8, size - 15 + q, bit(q)); set(8, size - 8, 1);
+    };
+    format(0);
+    // the words, snaking up and down from the right
+    i = 0; for (var right = size - 1; right >= 1; right -= 2) { if (right === 6) right = 5; for (var up = 0; up < size; up++) for (j = 0; j < 2; j++) { var cx = right - j, cy = (right + 1 & 2) === 0 ? size - 1 - up : up; if (!fix[cy][cx] && i < all.length * 8) { m[cy][cx] = (all[i >> 3] >> 7 - (i & 7) & 1) === 1; i++; } } }
+    var MASK = [function (x, y) { return (x + y) % 2; }, function (x, y) { return y % 2; }, function (x) { return x % 3; }, function (x, y) { return (x + y) % 3; }, function (x, y) { return (Math.floor(x / 3) + Math.floor(y / 2)) % 2; },
+      function (x, y) { return x * y % 2 + x * y % 3; }, function (x, y) { return (x * y % 2 + x * y % 3) % 2; }, function (x, y) { return ((x + y) % 2 + x * y % 3) % 2; }];
+    var flip = function (k) { for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) if (!fix[y][x] && !MASK[k](x, y)) m[y][x] = !m[y][x]; };
+    var ugly = function () {        // the standard's own score: long runs, blocks, look-alike corners, too dark or light
+      var sc = 0, dark = 0, line = function (get) { var run = 0, last = null, w = ''; for (var q = 0; q < size; q++) { var c = get(q); w += c ? '1' : '0'; if (c === last) { run++; if (run === 5) sc += 3; else if (run > 5) sc++; } else { run = 1; last = c; } } ['10111010000', '00001011101'].forEach(function (z) { for (var a = w.indexOf(z); a !== -1; a = w.indexOf(z, a + 1)) sc += 40; }); };
+      for (var y = 0; y < size; y++) { line(function (q) { return m[y][q]; }); line(function (q) { return m[q][y]; }); for (var x = 0; x < size; x++) { if (m[y][x]) dark++; if (x && y && m[y][x] === m[y - 1][x] && m[y][x] === m[y][x - 1] && m[y][x] === m[y - 1][x - 1]) sc += 3; } }
+      return sc + Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+    };
+    var best = 0, low = Infinity; for (k = 0; k < 8; k++) { format(k); flip(k); var u = ugly(); if (u < low) { low = u; best = k; } flip(k); }
+    format(best); flip(best);
+    return m;
+  }
+  function qrSvg(text) {            // always black on white, with the white edge that scanners need
+    var g = qrGrid(text); if (!g) return '';
+    var n = g.length + 8, d = ''; g.forEach(function (row, y) { for (var x = 0; x < row.length; x++) if (row[x]) { var w = 1; while (row[x + w]) w++; d += 'M' + (x + 4) + ' ' + (y + 4) + 'h' + w + 'v1h-' + w + 'z'; x += w; } });
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges" role="img"><path fill="#fff" d="M0 0h' + n + 'v' + n + 'H0z"/><path fill="#000" d="' + d + '"/></svg>';
+  }
+  /* What is kept for a dock code: { text } to draw, or { pic } when it isn't a QR code we can read (a barcode, a pass with a photo); null = nothing usable */
+  function qrRead(v) {
+    v = String(v || '');
+    if (v.slice(0, 3) === 'QR:') { try { var t = decodeURIComponent(v.slice(3)); return t && qrGrid(t) ? { text: t } : null; } catch (e) { return null; } }
+    return /^data:image[/]jpeg;base64,[A-Za-z0-9+/=]+$/.test(v) ? { pic: v } : null;
+  }
+  /* ---- end of the QR code lines ---- */
+  /* Dock QR codes (tab "Dock QR codes"): S.routes.qrs = [address, suburb, code, customer no, customer], matched like the access phones */
+  function qrList() { return (S.routes && S.routes.qrs) || []; }
+  function qrFor(x) { var p = accRow(x, qrList()); return p ? p[2] : ''; }
+  function qrOf(r) {              // for a stop, also when only the client has the address
+    if (r.address || r.suburb || !qrList().length) return qrFor(r);
+    var c = r.shop && S.clients.filter(function (x) { return x.name.trim().toLowerCase() === r.shop && (x.addresses || []).length === 1; })[0];
+    return c ? qrFor({ address: c.addresses[0].address, suburb: c.addresses[0].suburb, id: r.id, name: r.name, shop: r.shop }) : '';
+  }
+  function qrLocal(x, qr) {       // on screen at once; the sheet does the same
+    var l = qrList().slice(), i = l.indexOf(accRow(x, l)), row = [x.address, x.suburb, qr, String(x.id || '').trim(), x.shop || x.name];
+    if (i !== -1) { if (qr) l[i] = row; else l.splice(i, 1); } else if (qr) l.push(row);
+    S.routes = Object.assign({}, S.routes, { qrs: l });
+  }
+  /* The box in both forms. Its state: { qr: what is kept, qrMine: changed by hand, qrLost: taken off with the old address, qrMsg, qrBusy } */
+  var rtQr = {}, qrPickAt = null, qrLib = null;
+  function qrHold(k) { return k === 'rt' ? rtQr : fAddrs[+k]; }
+  function qrHtml(a) {
+    var c = qrRead(a.qr), msg = a.qrMsg ? '<div class="sub" role="status">' + esc(a.qrMsg) + '</div>' : '';
+    if (a.qrBusy) return '<span class="sub" role="status">Reading the picture…</span>';
+    if (!c) return '<button type="button" class="btn small" data-qrdo="add">Add QR code</button><div class="qrtx sub">' + (a.qrLost ? 'Taken off, because it was for the old address. <button type="button" class="xlink" data-qrdo="keep">Keep it</button>' : 'Pick a picture or take a photo of it. On a computer you can also paste or drop it here.') + msg + '</div>';
+    return '<div class="qrpic">' + (c.pic ? '<img alt="Dock code" src="' + c.pic + '">' : qrSvg(c.text)) + '</div><div class="qrtx">' + (c.pic ? 'Kept as a picture' : 'Reads: <b>' + esc(c.text.length > 90 ? c.text.slice(0, 88) + '…' : c.text) + '</b>') + msg +
+      '<div class="qrbt"><button type="button" class="btn small" data-qrdo="add">Replace</button><button type="button" class="btn small" data-qrdo="off">Remove</button></div></div>';
+  }
+  function qrShow(a) { document.querySelectorAll('[data-qrbox]').forEach(function (b) { var h = qrHold(b.dataset.qrbox); if (h && (!a || h === a)) b.innerHTML = qrHtml(h); }); }
+  function rtQrSync(fresh) {
+    if (fresh) rtQr = {};
+    if (!rtQr.qrMine && !rtQr.qrBusy) {
+      var row = rtRef && routeByRef(rtRef), was = fresh ? '' : rtQr.qr || rtQr.qrLost || '', now = qrFor({ address: $('rtAddr').value, suburb: $('rtSuburb').value, id: $('rtId').value, name: $('rtName').value, shop: row && normN(row.name) === normN($('rtName').value) ? row.shop : '' });
+      rtQr.qr = now; rtQr.qrLost = now ? '' : was;
+    }
+    qrShow(rtQr);
+  }
+  /* The code reader (jsQR) comes with the web app's page. The panel in the sheet has none and keeps the picture itself. */
+  function qrReader() {
+    if (!window.__qrLib) return Promise.resolve(null);
+    if (!qrLib) qrLib = new Promise(function (ok) {
+      var s = document.createElement('script'), no = function () { qrLib = null; ok(null); }; s.src = window.__qrLib; s.onload = function () { if (window.jsQR) ok(window.jsQR); else no(); }; s.onerror = no; document.head.appendChild(s);
+    });
+    return qrLib;
+  }
+  function qrCanvas(im, side) {   // on white: a see-through picture would turn black
+    var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, f = side / Math.max(w, h), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w * f)); c.height = Math.max(1, Math.round(h * f));
+    var x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); return c;
+  }
+  function qrWords(js, im) {      // the words in the code, only when drawing them again gives exactly the same code
+    var big = Math.max(im.naturalWidth, im.naturalHeight), sizes = [Math.min(big, 1000), 600, Math.min(big, 1800), 380];
+    for (var i = 0; i < sizes.length; i++) {
+      if (sizes.indexOf(sizes[i]) !== i) continue;
+      var c = qrCanvas(im, sizes[i]), r = null; try { r = js(c.getContext('2d').getImageData(0, 0, c.width, c.height).data, c.width, c.height); } catch (e) {}
+      if (r && r.data) { var s = unescape(encodeURIComponent(r.data)), b = r.binaryData || []; return s.length === b.length && b.every(function (x, k) { return x === s.charCodeAt(k); }) && qrGrid(r.data) ? r.data : ''; }
+    }
+    return '';
+  }
+  function qrPicture(im) {        // small enough for one cell of the sheet
+    var big = Math.max(im.naturalWidth, im.naturalHeight);
+    for (var side = Math.min(big, 1000); side > 200; side = Math.round(side * 0.8)) for (var q = 0.8; q > 0.4; q -= 0.15) { var u = qrCanvas(im, side).toDataURL('image/jpeg', q); if (u.length <= 30000) return u; }
+    return '';
+  }
+  function qrFile(a, f) {
+    if (!a || !f || a.qrBusy) return;
+    if (!/^image[/]/.test(f.type)) { a.qrMsg = 'That isn’t a picture. If the code is in a PDF or email, take a screenshot of it and add that.'; qrShow(a); return; }
+    a.qrBusy = true; a.qrMsg = ''; qrShow(a);
+    var url = URL.createObjectURL(f), im = new Image(), end = function (v, msg) { URL.revokeObjectURL(url); a.qrBusy = false; a.qrMsg = msg || ''; if (v) { a.qr = v; a.qrMine = true; a.qrLost = ''; } qrShow(a); fFolds(); };
+    im.onerror = function () { end('', 'This picture can’t be opened. Try a screenshot of it.'); };
+    im.onload = function () {
+      qrReader().then(function (js) {
+        var t = js ? qrWords(js, im) : '', v = t ? 'QR:' + encodeURIComponent(t) : qrPicture(im);
+        end(v, !v ? 'This picture can’t be used. Try a screenshot of just the code.' : t ? '' : js ? 'No QR code could be read in it, so drivers see the picture itself. If it’s a QR code, try a closer photo or a screenshot.' : 'Drivers see the picture itself.');
+      }).catch(function () { end('', 'This picture can’t be used. Try a screenshot of it.'); });
+    };
+    im.src = url;
+  }
+  function qrBad(a) {             // why the form can't be saved yet
+    return a.qrBusy ? 'Still reading the QR code picture. Try again in a moment.' : a.qrMine && a.qr && !String(a.address || '').trim() && !String(a.suburb || '').trim() ? 'Add the shop’s address as well as the QR code.' : '';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-qrdo]'), box = b && b.closest('[data-qrbox]'), a = box && qrHold(box.dataset.qrbox); if (!a) return;
+    if (b.dataset.qrdo === 'add') { qrPickAt = a; $('qrPick').value = ''; $('qrPick').click(); return; }
+    if (b.dataset.qrdo === 'keep') a.qr = a.qrLost; else a.qr = '';
+    a.qrMine = true; a.qrLost = ''; a.qrMsg = ''; qrShow(a); fFolds();
+  });
+  $('qrPick').addEventListener('change', function () { qrFile(qrPickAt, this.files[0]); });
+  ['dragover', 'dragleave', 'drop'].forEach(function (n) { document.addEventListener(n, function (e) {
+    var box = e.target.closest && e.target.closest('[data-qrbox]'); if (!box) return;
+    e.preventDefault(); box.classList.toggle('over', n === 'dragover');
+    if (n === 'drop' && e.dataTransfer) qrFile(qrHold(box.dataset.qrbox), e.dataTransfer.files[0]);
+  }); });
+  document.addEventListener('paste', function (e) {        // a picture pasted while a form is open goes to the address being edited, else the first one without a code
+    var f = Array.prototype.filter.call((e.clipboardData && e.clipboardData.files) || [], function (x) { return /^image[/]/.test(x.type); })[0]; if (!f) return;
+    var a = null, on = document.activeElement;
+    if ($('routeDrawer').classList.contains('show')) a = rtQr;
+    else if ($('drawer').classList.contains('show')) { var w = on && on.closest('[data-fablock]'); a = w ? fAddrs[+w.dataset.fablock] : fAddrs.filter(function (x) { return !x.qr; })[0] || (fAddrs.length === 1 ? fAddrs[0] : null); $('foldAddr').open = true; }
+    if (a) { e.preventDefault(); qrFile(a, f); }
+  });
+  function accHint(v, lost, i) {
+    return lost && !String(v || '').trim() ? 'Taken off, because it was for the old address. <button type="button" class="xlink" data-acckeep="' + (i || 0) + '">Keep it</button>' : '';
+  }
+  var rtAc = { mine: false, lost: '' };
+  function rtAccSync(fresh) {
+    if (fresh) rtAc = { mine: false, lost: '' };
+    if (!rtAc.mine) {
+      var row = rtRef && routeByRef(rtRef), was = fresh ? '' : $('rtAcc').value.trim() || rtAc.lost, now = accFor({ address: $('rtAddr').value, suburb: $('rtSuburb').value, id: $('rtId').value, name: $('rtName').value, shop: row && normN(row.name) === normN($('rtName').value) ? row.shop : '' });
+      $('rtAcc').value = now; rtAc.lost = now ? '' : was;
+    }
+    $('rtAccHint').innerHTML = accHint($('rtAcc').value, rtAc.lost);
+  }
+  $('rtAcc').addEventListener('input', function () { rtAc = { mine: true, lost: '' }; $('rtAccHint').innerHTML = ''; });
+  $('rtAccHint').addEventListener('click', function (e) { if (!e.target.closest('[data-acckeep]')) return; $('rtAcc').value = rtAc.lost; rtAc = { mine: true, lost: '' }; rtAccSync(); });
   var rtPk = { mine: false, lost: '' };       // mine: typed or kept by the person, so it isn't swapped when the address changes
   function rtParkSync(fresh) {
     if (fresh) rtPk = { mine: false, lost: '' };
@@ -4754,7 +5048,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   }
   $('rtPark').addEventListener('input', function () { rtPk = { mine: true, lost: '' }; $('rtParkHint').innerHTML = parkHint(this.value); });
   $('rtParkHint').addEventListener('click', function (e) { if (!e.target.closest('[data-parkkeep]')) return; $('rtPark').value = rtPk.lost; rtPk = { mine: true, lost: '' }; rtParkSync(); });
-  ['rtAddr', 'rtSuburb'].forEach(function (k) { $(k).addEventListener('change', function () { rtParkSync(); }); });
+  ['rtAddr', 'rtSuburb'].forEach(function (k) { $(k).addEventListener('change', function () { rtParkSync(); rtAccSync(); rtQrSync(); }); });
   var rtRef = '', rtM = null;
   function openRoute(r, prefill) {
     rtRef = r ? r.ref : '';
@@ -4775,7 +5069,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     var vs = []; routeRows().forEach(function (x) { if (vs.indexOf(x.vehicle) === -1) vs.push(x.vehicle); });
     $('rtVehicles').innerHTML = vs.map(function (v) { return '<option value="' + esc(v) + '">'; }).join('');
     $('rtClients').innerHTML = S.clients.map(function (c) { return '<option value="' + esc(c.name) + '">'; }).join('');
-    rtAutoNotes = null; rtParkSync(true); addrPick();
+    rtAutoNotes = null; rtParkSync(true); rtAccSync(true); rtQrSync(true); addrPick();
     $('scrim').classList.add('show'); $('routeDrawer').classList.add('show');
     setTimeout(function () { $(newRun ? 'rtVeh' : 'rtName').focus(); }, 50);
   }
@@ -4818,7 +5112,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   function addrPick(fill) {
     var list = addrChoices(), box = $('rtAddrPick');
     if (fill && list.length === 1 && !$('rtAddr').value.trim()) useAddr(list[0]);
-    rtParkSync();
+    rtParkSync(); rtAccSync(); rtQrSync();
     if (list.length < 2) { box.style.display = 'none'; box.innerHTML = ''; return; }
     var cur = normN($('rtAddr').value) + '|' + normN($('rtSuburb').value);
     box.innerHTML = '<div class="lbl">This customer has ' + list.length + ' delivery addresses – pick one:</div>' + list.map(function (a, i) {
@@ -4845,12 +5139,19 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     r.m = r.w ? null : rtM;   // a monthly order stays unless W / WT is ticked
     if (r.m && dayName(r.m.from) !== String(r.day || '').slice(0, 3)) { $('rtErr').textContent = 'This customer has a monthly order on ' + dayName(r.m.from) + 's – change it from the ⋯ menu first, or remove it.'; return; }
     $('rtErr').textContent = '';
-    rtParkSync();
+    rtParkSync(); rtAccSync(); rtQrSync();
     if (rtPk.mine) {
       var pk = parkRead($('rtPark').value), noAd = pk.v && !r.address.trim() && !r.suburb.trim();
       if (pk.err || noAd) { $('rtErr').textContent = pk.err || 'Add the shop’s address as well as the parking spot.'; $('rtPark').focus(); return; }
       r.parking = pk.v;
     }
+    if (rtAc.mine) {
+      var tl = accRead($('rtAcc').value), noTa = tl.v && !r.address.trim() && !r.suburb.trim();
+      if (tl.err || noTa) { $('rtErr').textContent = tl.err || 'Add the shop’s address as well as the access phone.'; $('rtAcc').focus(); return; }
+      r.access = tl.v;
+    }
+    var qb = qrBad(Object.assign({ address: r.address, suburb: r.suburb }, rtQr)); if (qb) { $('rtErr').textContent = qb; return; }
+    if (rtQr.qrMine) r.qr = rtQr.qr;
     // quick checks here, then the list updates at once and the sheet saves behind it
     var day = String(r.day || '').slice(0, 3), veh = String(r.vehicle || '').trim().toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); }), nm = String(r.name || '').replace(/\s+/g, ' ').trim();
     if (!veh) { $('rtErr').textContent = 'Pick or type a vehicle.'; return; }
@@ -4876,6 +5177,8 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       if (i === -1) rows.push(row); else rows[i] = row;
       S.routes = Object.assign({}, S.routes, { rows: rows }); ROUTE_CACHE.src = null;
       if ('parking' in r) parkLocal({ address: row[10], suburb: row[12], id: row[4], name: nm }, r.parking);
+      if ('access' in r) accLocal({ address: row[10], suburb: row[12], id: row[4], name: nm, shop: c ? c.name.trim() : '' }, r.access);
+      if ('qr' in r) qrLocal({ address: row[10], suburb: row[12], id: row[4], name: nm, shop: c ? c.name.trim() : '' }, r.qr);
       var ad = String(r.address || '').replace(/\s+/g, ' ').trim();   // the client gets this address too (the sheet does the same)
       if (c && ad) S.clients.forEach(function (x) {
         if (x.name.trim().toLowerCase() !== c.name.trim().toLowerCase()) return;
@@ -4902,7 +5205,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
         var e = effMark(r, ui.oDate, tm, mm);
         if (ui.oHideOO && r.oo && !e.m) return '';
         var pz = pausedOn(r, ui.oDate);
-        return '<tr class="' + (r.oo ? 'oo' : '') + '"><td>' + esc(r.seq) + '</td><td><span class="bx">' + (e.m === 'P' || e.m === 'W' || e.m === 'WT' || e.m === 'M' ? '✓' : '') + '</span></td><td>' + esc(e.m) + (pz ? '<br><b>' + esc(pz.toUpperCase()) + '</b>' : '') + '</td><td>' + esc(r.id) + '</td><td><b>' + esc(r.name) + '</b>' + (r.oo ? '<br><i>Order only</i>' : '') + (r.x ? '<br><i>Extra – this day only</i>' : '') + '</td><td>' + esc(addrLine(r)) + '</td><td><b>' + esc(r.suburb) + '</b></td><td style="width:24%">' + esc([r.notes, runNote(r.ref, ui.oDate)].filter(Boolean).join(' · ')) + '</td></tr>';
+        return '<tr class="' + (r.oo ? 'oo' : '') + '"><td>' + esc(r.seq) + '</td><td><span class="bx">' + (e.m === 'P' || e.m === 'W' || e.m === 'WT' || e.m === 'M' ? '✓' : '') + '</span></td><td>' + esc(e.m) + (pz ? '<br><b>' + esc(pz.toUpperCase()) + '</b>' : '') + '</td><td>' + esc(r.id) + '</td><td><b>' + esc(r.name) + '</b>' + (r.oo ? '<br><i>Order only</i>' : '') + (r.x ? '<br><i>Extra – this day only</i>' : '') + '</td><td>' + esc(addrLine(r)) + '</td><td><b>' + esc(r.suburb) + '</b></td><td style="width:24%">' + esc([accOf(r) ? 'Access phone: ' + accOf(r) : '', r.notes, runNote(r.ref, ui.oDate)].filter(Boolean).join(' · ')) + '</td></tr>';
       }).join('');
       var ticked = list.filter(function (r) { var m = effMark(r, ui.oDate, tm, mm).m; return m === 'P' || m === 'W' || m === 'WT' || m === 'M'; }).length;
       return '<div class="ppage"><h2>' + esc(v) + ' – ' + DN[ds.day] + ' ' + esc(ds.date) + '</h2><p class="meta">' + ticked + ' ordered of ' + list.length + ' · printed ' + new Date().toLocaleString() + '</p>' +
@@ -5463,20 +5766,63 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   function fFolds() {
     var ad = fAddrs.filter(function (a) { return String(a.address).trim() || String(a.suburb).trim(); });
     $('fsAddr').textContent = !ad.length ? 'none' : ad.length === 1 ? [ad[0].address, ad[0].suburb].filter(Boolean).join(', ') : ad.length + ' addresses';
+    if (ad.some(function (a) { return String(a.acc || '').trim(); })) $('fsAddr').textContent += ' · access phone set';
+    if (ad.some(function (a) { return a.qr; })) $('fsAddr').textContent += ' · dock QR set';
+    fStrayShow();
     $('fsSpecial').textContent = fSpecialPicked.length ? fSpecialPicked.join(', ') : 'none';
     var ps = fPauses.filter(function (p) { return p.until; });
     var dm = function (iso) { var x = String(iso || '').split('-'); return x.length === 3 ? x[2] + '/' + x[1] : ''; };
     $('fsPause').textContent = !ps.length ? 'not paused' : ps.map(function (p) { return (p.from ? dm(p.from) : 'now') + '–' + dm(p.until); }).join(', ');
   }
+  /* What happens to this customer's stops on the Order list when the form is saved: [{ from, to, days, entry }]. to: null = that stop has an address the form
+     doesn't list and it isn't clear what it should be, so the form offers it (fStrayShow). An address edited in its own boxes takes its stops along, also when only
+     the suburb or a unit number changed, or when the stop only had the suburb. Taken off: the one new or the only one left takes its place, otherwise blank. */
+  function aKey(a) { return ptKey(a.address) + '|' + normN(a.suburb); }
+  function fMoves() {
+    if (!editing || !S.routes) return [];
+    var shop = editing.name.trim().toLowerCase(), now = fAddrs.filter(function (a) { return String(a.address).trim() || String(a.suburb).trim(); }), was = editing.addresses || [], at = {}, out = [];
+    var street = now.filter(function (a) { return acStreet(a.address); }), has = {}; now.forEach(function (a) { has[aKey(a)] = 1; });
+    var gone = was.filter(function (o) { return !now.some(function (a) { return a.was && aKey(a.was) === aKey(o); }) && !has[aKey(o)]; }), fresh = street.filter(function (a) { return !a.was; });
+    var add = function (a, s, d) { a = { address: String(a || ''), suburb: String(s || '') }; var k = aKey(a); if (k === '|') return; if (at[k]) { if (at[k].days.indexOf(d) === -1) at[k].days.push(d); } else out.push(at[k] = { key: k, from: a, to: null, days: [d] }); };
+    (S.routes.rows || []).forEach(function (x) { if (x[9] === shop) add(x[10], x[12], x[1] + ' ' + x[2]); });
+    (S.routes.extras || []).forEach(function (x) { if (x[12] === shop) add(x[7], x[8], String(x[1]).slice(0, 5) + ' ' + x[2]); });
+    return out.filter(function (m) {
+      var pick = fPicks[m.key]; if (pick && now.indexOf(pick) !== -1) { m.entry = m.to = pick; return true; }
+      if (has[m.key]) return false;
+      var A = normN(m.from.address), o = was.filter(function (x) { return aKey(x) === m.key; })[0]; if (!o && A) { o = was.filter(function (x) { return normN(x.address) === A; }); o = o.length === 1 ? o[0] : null; }
+      if (o) {
+        var e = now.filter(function (a) { return a.was && aKey(a.was) === aKey(o); })[0];
+        if (e) { if (aKey(e) !== aKey(o)) m.to = e; }
+        else if (gone.indexOf(o) !== -1) m.to = gone.length === 1 && fresh.length === 1 ? fresh[0] : now.length === 1 ? now[0] : { address: '', suburb: '' };
+      } else if (!acStreet(m.from.address)) {        // only the suburb: the one address typed just now in that suburb
+        var sub = normN(m.from.suburb || m.from.address), l = street.filter(function (a) { return normN(a.suburb) === sub; });
+        if (l.length === 1 && (!l[0].was || aKey(l[0].was) !== aKey(l[0]))) m.to = l[0];
+      }
+      return true;
+    });
+  }
+  var fPicks = {}, fStrays = [], fTo = [];
+  function fStrayShow() {
+    var line = function (a) { return [String(a.address).trim(), String(a.suburb).trim()].filter(Boolean).join(', '); };
+    fTo = fAddrs.filter(function (a) { return acStreet(a.address); }).slice(0, 4); fStrays = fTo.length ? fMoves().filter(function (m) { return m.entry || !m.to; }) : [];
+    if (fStrays.some(function (m) { return !m.entry; })) $('fsAddr').textContent += ' · Order list is different';
+    $('fStray').innerHTML = fStrays.map(function (m, i) {
+      var days = ' (' + esc(m.days.slice(0, 4).join(', ')) + (m.days.length > 4 ? ' and ' + (m.days.length - 4) + ' more' : '') + ')';
+      return '<div class="note" style="margin:0 0 10px">' + (m.entry ? 'When you save, the Order list changes from <b>' + esc(line(m.from)) + '</b> to <b>' + esc(line(m.entry)) + '</b>' + days + '. <button type="button" class="xlink" data-stray="' + i + '">Don’t change it</button>'
+        : 'The Order list and map still use <b>' + esc(line(m.from)) + '</b>' + days + '.<div class="row" style="margin:8px 0 0;gap:6px">' + fTo.map(function (a, j) { return '<button type="button" class="btn small" data-stray="' + i + '" data-j="' + j + '">Change to ' + esc(line(a)) + '</button>'; }).join('') + '</div>') + '</div>';
+    }).join('');
+  }
+  $('fStray').addEventListener('click', function (e) { var b = e.target.closest('[data-stray]'), m = b && fStrays[+b.dataset.stray]; if (!m) return; if (b.dataset.j) fPicks[m.key] = fTo[+b.dataset.j]; else delete fPicks[m.key]; fFolds(); });
   var fAddrs = [];
   function renderFAddrs() {
     fFolds();
     var subs = []; routeRows().forEach(function (x) { if (x.suburb && subs.indexOf(x.suburb) === -1) subs.push(x.suburb); });
     $('fAddrs').innerHTML = '<datalist id="fAddrSubs">' + subs.sort().map(function (v) { return '<option value="' + esc(v) + '">'; }).join('') + '</datalist>' + fAddrs.map(function (a, i) {
-      return '<div class="row" style="margin:0 0 6px;gap:5px;flex-wrap:nowrap"><input class="t" style="flex:2;min-width:0" placeholder="Address" data-fa="address" data-i="' + i + '" value="' + esc(a.address) + '">' +
+      return '<div data-fablock="' + i + '"><div class="row" style="margin:0 0 6px;gap:5px;flex-wrap:nowrap"><input class="t" style="flex:2;min-width:0" placeholder="Address" data-fa="address" data-i="' + i + '" value="' + esc(a.address) + '">' +
         '<input class="t" style="flex:1;min-width:0" placeholder="Suburb" list="fAddrSubs" autocomplete="off" data-fa="suburb" data-i="' + i + '" value="' + esc(a.suburb) + '">' +
         '<button type="button" class="btn small" data-fadel="' + i + '" title="Remove this address">' + (fAddrs.length > 1 ? '✕' : 'Clear') + '</button></div>' +
-        '<div style="margin:0 0 14px"><input class="t" placeholder="Parking spot (optional): Google Maps link or street address" aria-label="Parking spot" autocomplete="off" data-fa="park" data-i="' + i + '" value="' + esc(a.park || '') + '"><div class="sub parkhint" data-fph="' + i + '">' + parkHint(a.park, a.lost, i) + '</div></div>';
+        '<div style="margin:0 0 14px"><input class="t" placeholder="Parking spot (optional): Google Maps link or street address" aria-label="Parking spot" autocomplete="off" data-fa="park" data-i="' + i + '" value="' + esc(a.park || '') + '"><div class="sub parkhint" data-fph="' + i + '">' + parkHint(a.park, a.lost, i) + '</div>' +
+        '<div class="sub" style="margin:6px 0 2px">Access phone, called by the driver on arrival</div><input class="t" placeholder="Optional, for example 0412 345 678 Sam. Empty = the normal number" aria-label="Access phone" autocomplete="off" maxlength="80" data-fa="acc" data-i="' + i + '" value="' + esc(a.acc || '') + '"><div class="sub parkhint" data-fah="' + i + '">' + accHint(a.acc, a.accLost, i) + '</div><div class="sub" style="margin:6px 0 2px">Loading dock QR code, shown by the driver</div><div class="qrbox" data-qrbox="' + i + '">' + qrHtml(a) + '</div></div></div>';
     }).join('');
   }
   function fParkShow(i) {
@@ -5484,14 +5830,30 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     if (inp.value !== (a.park || '')) inp.value = a.park || '';
     box.innerHTML = parkHint(a.park, a.lost, i);
   }
+  function fAccShow(i) {
+    var a = fAddrs[i], inp = $('fAddrs').querySelector('[data-fa="acc"][data-i="' + i + '"]');
+    if (inp.value !== (a.acc || '')) inp.value = a.acc || '';
+    $('fAddrs').querySelector('[data-fah="' + i + '"]').innerHTML = accHint(a.acc, a.accLost, i);
+  }
+  $('fAddrs').addEventListener('change', function (e) {      // and its own access phone
+    var t = e.target, i = +t.dataset.i, a = fAddrs[i]; if ((t.dataset.fa !== 'address' && t.dataset.fa !== 'suburb') || a.accMine) return;
+    var was = a.acc || a.accLost || '', now = accFor({ address: a.address, suburb: a.suburb, id: $('fId').value, name: editing ? editing.name : $('fName').value });
+    a.acc = now; a.accLost = now ? '' : was; fAccShow(i);
+  });
+  $('fAddrs').addEventListener('change', function (e) {      // and its own dock QR code
+    var t = e.target, a = fAddrs[+t.dataset.i]; if ((t.dataset.fa !== 'address' && t.dataset.fa !== 'suburb') || a.qrMine || a.qrBusy) return;
+    var was = a.qr || a.qrLost || '', now = qrFor({ address: a.address, suburb: a.suburb, id: $('fId').value, name: editing ? editing.name : $('fName').value });
+    a.qr = now; a.qrLost = now ? '' : was; qrShow(a);
+  });
   $('fAddrs').addEventListener('change', function (e) {      // another address: its own parking spot, not the old one's
-    var t = e.target, i = +t.dataset.i, a = fAddrs[i]; if (!t.dataset.fa || t.dataset.fa === 'park' || a.mine) return;
+    var t = e.target, i = +t.dataset.i, a = fAddrs[i]; if (!t.dataset.fa || t.dataset.fa === 'park' || t.dataset.fa === 'acc' || a.mine) return;
     var was = a.park || a.lost || '', now = parkFor({ address: a.address, suburb: a.suburb, id: $('fId').value, name: $('fName').value });
     a.park = now; a.lost = now ? '' : was; fParkShow(i);
   });
-  $('fAddrs').addEventListener('input', function (e) { var t = e.target; if (t.dataset.fa) { fAddrs[+t.dataset.i][t.dataset.fa] = t.value; fFolds(); if (t.dataset.fa === 'park') { var a = fAddrs[+t.dataset.i]; a.mine = true; a.lost = ''; fParkShow(+t.dataset.i); } } });
+  $('fAddrs').addEventListener('input', function (e) { var t = e.target; if (t.dataset.fa) { fAddrs[+t.dataset.i][t.dataset.fa] = t.value; fFolds(); if (t.dataset.fa === 'park') { var a = fAddrs[+t.dataset.i]; a.mine = true; a.lost = ''; fParkShow(+t.dataset.i); } if (t.dataset.fa === 'acc') { var b = fAddrs[+t.dataset.i]; b.accMine = true; b.accLost = ''; fAccShow(+t.dataset.i); } } });
   $('fAddrs').addEventListener('click', function (e) {
     var k = e.target.closest('[data-parkkeep]'); if (k) { var ka = fAddrs[+k.dataset.parkkeep]; ka.park = ka.lost; ka.lost = ''; ka.mine = true; fParkShow(+k.dataset.parkkeep); return; }
+    var n = e.target.closest('[data-acckeep]'); if (n) { var na = fAddrs[+n.dataset.acckeep]; na.acc = na.accLost; na.accLost = ''; na.accMine = true; fAccShow(+n.dataset.acckeep); return; }
     var b = e.target.closest('[data-fadel]'); if (!b) return;
     if (fAddrs.length > 1) fAddrs.splice(+b.dataset.fadel, 1); else fAddrs = [{ address: '', suburb: '' }];
     renderFAddrs();
@@ -5571,10 +5933,14 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       days: fDaysPicked.join(','), every: $('fEvery').value, last: $('fLast').value,
       notes: $('fNotes').value, contact: fContact,
       pauses: fPauses.filter(function (p) { return p.from || p.until; }), special: fSpecialPicked.slice(), id: $('fId').value.trim(),
-      addresses: fAddrs.filter(function (a) { return String(a.address).trim() || String(a.suburb).trim(); }).map(function (a) { var o = { address: a.address, suburb: a.suburb }; if (a.mine) o.parking = String(a.park || '').trim(); return o; })
+      addresses: fAddrs.filter(function (a) { return String(a.address).trim() || String(a.suburb).trim(); }).map(function (a) { var o = { address: a.address, suburb: a.suburb }; if (a.mine) o.parking = String(a.park || '').trim(); if (a.accMine) o.access = String(a.acc || '').trim(); if (a.qrMine) o.qr = a.qr || ''; return o; })
     };
+    var moves = fMoves().filter(function (m) { return m.to; }).map(function (m) { return { from: m.from, to: { address: String(m.to.address || '').trim(), suburb: String(m.to.suburb || '').trim() } }; });
+    if (editing) c.moves = moves;
     $('fErr').textContent = '';
     var pkBad = fAddrs.map(function (a) { return !a.mine || !String(a.park || '').trim() ? '' : parkRead(a.park).err || (String(a.address).trim() || String(a.suburb).trim() ? '' : 'Add the shop’s address as well as the parking spot.'); }).filter(Boolean)[0];
+    pkBad = pkBad || fAddrs.map(function (a) { return !a.accMine || !String(a.acc || '').trim() ? '' : accRead(a.acc).err || (String(a.address).trim() || String(a.suburb).trim() ? '' : 'Add the shop’s address as well as the access phone.'); }).filter(Boolean)[0];
+    pkBad = pkBad || fAddrs.map(qrBad).filter(Boolean)[0];
     if (pkBad) { $('foldAddr').open = true; $('fErr').textContent = pkBad; return; }
     var mob = String(c.mobile).replace(/\D/g, ''); if (/^61\d{9}$/.test(mob)) mob = '0' + mob.slice(2); if (/^4\d{8}$/.test(mob)) mob = '0' + mob;
     var hits = DUP.matchesFor({ name: String(c.name).replace(/\s+/g, ' ').trim(), mobile: mob }, S.clients, editing ? editing.row : null, S.notDuplicates);
@@ -5589,17 +5955,11 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       return;
     }
     $('fSave').disabled = true;
-    // addresses changed or taken off: this client's Order list rows follow on screen at once (the sheet does the same, addrInstead_)
-    if (editing && editing.addresses && S.routes && S.routes.rows) {
-      var keep = c.addresses.map(function (a) { return normN(a.address); }), shop = editing.name.trim().toLowerCase();
-      var gone = editing.addresses.map(function (a) { return normN(a.address); }).filter(function (k) { return k && keep.indexOf(k) === -1; });
-      var now = c.addresses.filter(function (a) { return normN(a.address); }), had = editing.addresses.map(function (a) { return normN(a.address); });
-      var fresh = now.filter(function (a) { return had.indexOf(normN(a.address)) === -1; }), to = gone.length === 1 && fresh.length === 1 ? fresh[0] : now.length === 1 ? now[0] : { address: '', suburb: '' };
-      if (gone.length) { S.routes.rows.forEach(function (x) { if (x[9] === shop && gone.indexOf(normN(x[10])) !== -1) { x[10] = String(to.address).trim(); x[12] = String(to.suburb || '').trim(); } }); ROUTE_CACHE.src = null; }
-    }
+    var shop0 = editing ? editing.name.trim().toLowerCase() : '';
     callRetry('uiSaveClient', [c, LIGHT], 0).then(function (state) {
-      if (S.routes) c.addresses.forEach(function (a) { if ('parking' in a) parkLocal({ address: String(a.address).trim(), suburb: String(a.suburb).trim(), id: c.id, name: String(c.name).trim() }, parkRead(a.parking).v); });
+      if (S.routes) c.addresses.forEach(function (a) { if ('parking' in a) parkLocal({ address: String(a.address).trim(), suburb: String(a.suburb).trim(), id: c.id, name: String(c.name).trim() }, parkRead(a.parking).v); if ('access' in a) accLocal({ address: String(a.address).trim(), suburb: String(a.suburb).trim(), id: c.id, name: String(c.name).trim() }, accRead(a.access).v); if ('qr' in a) qrLocal({ address: String(a.address).trim(), suburb: String(a.suburb).trim(), id: c.id, name: String(c.name).trim() }, a.qr); });
       $('fSave').disabled = false; $('fSave').textContent = 'Save'; closeEditor();
+      if (shop0 && S.routes) { var by = {}; moves.forEach(function (m) { by[aKey(m.from)] = m.to; }); addrSwap(shop0, function (s, n, a, b) { return s === shop0 ? by[aKey({ address: a, suburb: b })] : null; }, c.addresses); }      // the Order list and map follow at once
       if (state.light && state.result.clients) { mergeClients(state.result.clients); refreshSoon(); }
       else if (state.light) load(); else apply(state);
       toast(state.result.message);
@@ -5722,6 +6082,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   document.addEventListener('visibilitychange', function () { if (!document.hidden) autoRefresh(); });
   $('autoRef').onchange = function () { if (this.checked) autoRefresh(); };
 
+  window.__qrLib = 'read-qr.js';      // the QR code reader for dock codes, loaded when a picture is added
   /* ---------- Check against a screenshot or HTML report from the other system (web app only) ----------
      The picture (read by read-tool.js) or file is read on this device and never sent anywhere. Nothing changes until Tick is pressed. */
   var cm = { rows: [], bad: [], date: '', van: '', busy: '', err: '', from: 'screenshot', left: [], more: false, tok: 0 }, cmWorker = null;
