@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Order Chaser</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-QqHJhONwKGkI/LmcaBUMQq6wpN35NKl8W+GGD4A2H6U=' 'sha256-uKjtZ8tTZqgIkMEoHIsE7l64TGWLo4ILUd2R3skiaOE='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-QqHJhONwKGkI/LmcaBUMQq6wpN35NKl8W+GGD4A2H6U=' 'sha256-B+N+KZ7agLIxq+wnRThxl9/OLRUVnbsD8cZtMq8NiUE='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d2f29">
@@ -1231,7 +1231,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
 
     <div class="fsec">More <span>click to open</span></div>
     <details class="fold" id="foldAddr"><summary>Addresses, access phone and dock QR code<span class="fs" id="fsAddr"></span></summary><div class="fb">
-      <p class="fhelp">Add more than one if they get deliveries at two places. The Order list's Add form offers these. If a shop is hard to park at, add a parking spot: the driver's Directions go there instead. If someone else lets the driver in, add their number as the access phone: the driver app calls it on arrival. Left empty, it calls the normal number. If the loading dock scans a QR code, add it here and the driver can show it from the app.</p>
+      <p class="fhelp">Add more than one if they get deliveries at two places. The Order list's Add form offers these. If a shop is hard to park at, add a parking spot: the driver's Directions go there instead. If someone else lets the driver in, add their number as the access phone: the driver app calls it on arrival. Left empty, it calls the normal number. If the loading dock scans a QR code that stays the same, add it here and the driver can show it from the app. If it changes every time, add it in the driver app, on the stop.</p>
       <div id="fAddrs"></div>
       <div id="fStray"></div>
       <button type="button" class="btn small" id="fAddrAdd" style="margin-top:2px">+ Add another address</button>
@@ -1300,7 +1300,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     <label class="f" for="rtAcc">Access phone <span>optional – the driver calls this on arrival instead of the phone above</span></label>
     <input class="t" id="rtAcc" autocomplete="off" maxlength="80" placeholder="0412 345 678 Sam">
     <div class="sub parkhint" id="rtAccHint"></div>
-    <label class="f">Dock QR code <span>optional – the driver shows this at the loading dock</span></label>
+    <label class="f">Dock QR code <span>optional – only if it’s the same every time. A new code each delivery goes in the driver app, on the stop</span></label>
     <div class="qrbox" data-qrbox="rt"></div>
     <label class="f" for="rtNotes">Notes <span>delivery notes, codes, anything the driver should know</span></label>
     <textarea class="t" id="rtNotes" maxlength="500" style="min-height:64px"></textarea>
@@ -4927,6 +4927,25 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     if (v.slice(0, 3) === 'QR:') { try { var t = decodeURIComponent(v.slice(3)); return t && qrGrid(t) ? { text: t } : null; } catch (e) { return null; } }
     return /^data:image[/]jpeg;base64,[A-Za-z0-9+/=]+$/.test(v) ? { pic: v } : null;
   }
+  function qrCanvas(im, side) {   // on white: a see-through picture would turn black
+    var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, f = side / Math.max(w, h), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w * f)); c.height = Math.max(1, Math.round(h * f));
+    var x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); return c;
+  }
+  function qrWords(js, im) {      // the words in the code, only when drawing them again gives exactly the same code
+    var big = Math.max(im.naturalWidth, im.naturalHeight), sizes = [Math.min(big, 1000), 600, Math.min(big, 1800), 380];
+    for (var i = 0; i < sizes.length; i++) {
+      if (sizes.indexOf(sizes[i]) !== i) continue;
+      var c = qrCanvas(im, sizes[i]), r = null; try { r = js(c.getContext('2d').getImageData(0, 0, c.width, c.height).data, c.width, c.height); } catch (e) {}
+      if (r && r.data) { var s = unescape(encodeURIComponent(r.data)), b = r.binaryData || []; return s.length === b.length && b.every(function (x, k) { return x === s.charCodeAt(k); }) && qrGrid(r.data) ? r.data : ''; }
+    }
+    return '';
+  }
+  function qrPicture(im) {        // small enough for one cell of the sheet
+    var big = Math.max(im.naturalWidth, im.naturalHeight);
+    for (var side = Math.min(big, 1000); side > 200; side = Math.round(side * 0.8)) for (var q = 0.8; q > 0.4; q -= 0.15) { var u = qrCanvas(im, side).toDataURL('image/jpeg', q); if (u.length <= 30000) return u; }
+    return '';
+  }
   /* ---- end of the QR code lines ---- */
   /* Dock QR codes (tab "Dock QR codes"): S.routes.qrs = [address, suburb, code, customer no, customer], matched like the access phones */
   function qrList() { return (S.routes && S.routes.qrs) || []; }
@@ -4967,25 +4986,6 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       var s = document.createElement('script'), no = function () { qrLib = null; ok(null); }; s.src = window.__qrLib; s.onload = function () { if (window.jsQR) ok(window.jsQR); else no(); }; s.onerror = no; document.head.appendChild(s);
     });
     return qrLib;
-  }
-  function qrCanvas(im, side) {   // on white: a see-through picture would turn black
-    var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, f = side / Math.max(w, h), c = document.createElement('canvas');
-    c.width = Math.max(1, Math.round(w * f)); c.height = Math.max(1, Math.round(h * f));
-    var x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); return c;
-  }
-  function qrWords(js, im) {      // the words in the code, only when drawing them again gives exactly the same code
-    var big = Math.max(im.naturalWidth, im.naturalHeight), sizes = [Math.min(big, 1000), 600, Math.min(big, 1800), 380];
-    for (var i = 0; i < sizes.length; i++) {
-      if (sizes.indexOf(sizes[i]) !== i) continue;
-      var c = qrCanvas(im, sizes[i]), r = null; try { r = js(c.getContext('2d').getImageData(0, 0, c.width, c.height).data, c.width, c.height); } catch (e) {}
-      if (r && r.data) { var s = unescape(encodeURIComponent(r.data)), b = r.binaryData || []; return s.length === b.length && b.every(function (x, k) { return x === s.charCodeAt(k); }) && qrGrid(r.data) ? r.data : ''; }
-    }
-    return '';
-  }
-  function qrPicture(im) {        // small enough for one cell of the sheet
-    var big = Math.max(im.naturalWidth, im.naturalHeight);
-    for (var side = Math.min(big, 1000); side > 200; side = Math.round(side * 0.8)) for (var q = 0.8; q > 0.4; q -= 0.15) { var u = qrCanvas(im, side).toDataURL('image/jpeg', q); if (u.length <= 30000) return u; }
-    return '';
   }
   function qrFile(a, f) {
     if (!a || !f || a.qrBusy) return;
@@ -5822,7 +5822,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
         '<input class="t" style="flex:1;min-width:0" placeholder="Suburb" list="fAddrSubs" autocomplete="off" data-fa="suburb" data-i="' + i + '" value="' + esc(a.suburb) + '">' +
         '<button type="button" class="btn small" data-fadel="' + i + '" title="Remove this address">' + (fAddrs.length > 1 ? '✕' : 'Clear') + '</button></div>' +
         '<div style="margin:0 0 14px"><input class="t" placeholder="Parking spot (optional): Google Maps link or street address" aria-label="Parking spot" autocomplete="off" data-fa="park" data-i="' + i + '" value="' + esc(a.park || '') + '"><div class="sub parkhint" data-fph="' + i + '">' + parkHint(a.park, a.lost, i) + '</div>' +
-        '<div class="sub" style="margin:6px 0 2px">Access phone, called by the driver on arrival</div><input class="t" placeholder="Optional, for example 0412 345 678 Sam. Empty = the normal number" aria-label="Access phone" autocomplete="off" maxlength="80" data-fa="acc" data-i="' + i + '" value="' + esc(a.acc || '') + '"><div class="sub parkhint" data-fah="' + i + '">' + accHint(a.acc, a.accLost, i) + '</div><div class="sub" style="margin:6px 0 2px">Loading dock QR code, shown by the driver</div><div class="qrbox" data-qrbox="' + i + '">' + qrHtml(a) + '</div></div></div>';
+        '<div class="sub" style="margin:6px 0 2px">Access phone, called by the driver on arrival</div><input class="t" placeholder="Optional, for example 0412 345 678 Sam. Empty = the normal number" aria-label="Access phone" autocomplete="off" maxlength="80" data-fa="acc" data-i="' + i + '" value="' + esc(a.acc || '') + '"><div class="sub parkhint" data-fah="' + i + '">' + accHint(a.acc, a.accLost, i) + '</div><div class="sub" style="margin:6px 0 2px">Loading dock QR code, if it’s the same every time</div><div class="qrbox" data-qrbox="' + i + '">' + qrHtml(a) + '</div></div></div>';
     }).join('');
   }
   function fParkShow(i) {
