@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Order Chaser</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-7WwwdXFKY/6DaeZvxSi9s49+E/E2F7n/wsgIe42psBQ=' 'sha256-mL366S5hyJuKeWWNp5jCCVM2OvVKbsCSv7TGc5z5Nuk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-7WwwdXFKY/6DaeZvxSi9s49+E/E2F7n/wsgIe42psBQ=' 'sha256-mf/2kVK1IEQjTN6bSBEvW5SBuKq1enuMLZOZjOez/ng='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d2f29">
@@ -480,6 +480,7 @@
   .ovan .vh .wc { font-size: 12px; color: #2b5fc7; font-weight: 600; white-space: nowrap; }
   .misstag { display: inline-block; font-size: 11px; font-weight: 700; color: #fff; background: #d9480f; border: 0; border-radius: 4px; padding: 1px 6px; margin-top: 2px; cursor: pointer; }
   #oAheadBtn[aria-pressed="true"] { background: #1f8a53; border-color: #1f8a53; color: #fff; } #oAheadBtn[aria-pressed="true"] .count { background: #fff; color: #1f8a53; }
+  .qrtag { display: inline-block; font-size: 11px; font-weight: 700; color: #fff; background: #a34a06; border: 0; border-radius: 6px; padding: 1px 6px; margin-top: 2px; cursor: pointer; white-space: normal; text-align: left; } .qrtag.ok { color: #0d4f2b; background: #d3f0de; }
   .gaptag { display: inline-block; font-size: 11px; font-weight: 700; color: #fff; background: #b02a6b; border: 0; border-radius: 4px; padding: 1px 6px; margin-top: 2px; cursor: pointer; white-space: normal; text-align: left; }
   .gapday { grid-column: 1/-1; background: #fde8f1; border: 1px solid #b02a6b; color: #7a1d4a; border-radius: 8px; padding: 8px 12px; font-size: 13px; }
   #oGapBtn[aria-pressed="true"] { background: #b02a6b; border-color: #b02a6b; color: #fff; } #oGapBtn[aria-pressed="true"] .count { background: #fff; color: #b02a6b; }
@@ -1235,7 +1236,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
 
     <div class="fsec">More <span>click to open</span></div>
     <details class="fold" id="foldAddr"><summary>Addresses, access phone and dock QR code<span class="fs" id="fsAddr"></span></summary><div class="fb">
-      <p class="fhelp">Add more than one if they get deliveries at two places. The Order list's Add form offers these. If a shop is hard to park at, add a parking spot: the driver's Directions go there instead. If someone else lets the driver in, add their number as the access phone: the driver app calls it on arrival. Left empty, it calls the normal number. If the loading dock scans a QR code that stays the same, add it here and the driver can show it from the app. If it changes every time, add it in the driver app, on the stop.</p>
+      <p class="fhelp">Add more than one if they get deliveries at two places. The Order list's Add form offers these. If a shop is hard to park at, add a parking spot: the driver's Directions go there instead. If someone else lets the driver in, add their number as the access phone: the driver app calls it on arrival. Left empty, it calls the normal number. If the loading dock needs a QR code, choose <b>New code each delivery</b> to be reminded until each day’s code is attached, or add the code here if it stays the same.</p>
       <div id="fAddrs"></div>
       <div id="fStray"></div>
       <button type="button" class="btn small" id="fAddrAdd" style="margin-top:2px">+ Add another address</button>
@@ -1304,7 +1305,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
     <label class="f" for="rtAcc">Access phone <span>optional – the driver calls this on arrival instead of the phone above</span></label>
     <input class="t" id="rtAcc" autocomplete="off" maxlength="80" placeholder="0412 345 678 Sam">
     <div class="sub parkhint" id="rtAccHint"></div>
-    <label class="f">Dock QR code <span>optional – only if it’s the same every time. A new code each delivery goes in the driver app, on the stop</span></label>
+    <label class="f">Dock QR code <span>optional</span></label>
     <div class="qrbox" data-qrbox="rt"></div>
     <label class="f" for="rtNotes">Notes <span>delivery notes, codes, anything the driver should know</span></label>
     <textarea class="t" id="rtNotes" maxlength="500" style="min-height:64px"></textarea>
@@ -2028,12 +2029,13 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
   window.addEventListener('pagehide', keepNow);
   function apply(state, fromKept) {
     if (!state) return;
-    var liveOnly = state.__liveOnly; delete state.__liveOnly;
+    var liveOnly = state.__liveOnly, codes = liveOnly && JSON.stringify(S.docks) !== JSON.stringify(state.docks); delete state.__liveOnly;
     S = state;
     if (!fromKept) { stateAt = Date.now(); keepDue = true; fromAt = ''; document.body.classList.remove('fromcopy'); if (liveOnly === undefined) unsure = false; }   // undefined: everything came from the sheet
     if (liveOnly) {   // nothing but the clock / phone / queue changed: no need to redraw the lists (keeps scroll and selection)
       $('loaded').textContent = 'Updated ' + S.loadedAt;
       renderHeader(); renderTodo();
+      if (codes) { stale.orders = 1; if (activeTab() === 'orders') drawTab('orders'); }      // a dock QR code came in
       return;
     }
     if (!fromKept) keepCopy();
@@ -2115,6 +2117,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
     var n = function (f) { return S.today.filter(f).length; }, by = function (c) { return function (t) { return t.contact === c && t.status === 'Waiting' && !t.paused; }; };
     var list = [['replied', n(function (t) { return t.status === 'Replied - check'; }), 'reply to check', 'replies to check'], ['call', n(by('Call')), 'to call', 'to call'],
       ['wa', n(by('WhatsApp')), 'WhatsApp to send', 'WhatsApps to send'], ['gaps', routeRows().length ? gapTotal() : 0, 'won\'t be texted', 'won\'t be texted']].filter(function (x) { return x[1]; });
+    var qn = qrMissing().length; if (qn) list.push(['dockqr', qn, 'QR code not attached', 'QR codes not attached']);
     var fdn = fdAsk().length; if (fdn) list.unshift(['drivers', fdn, 'from drivers', 'from drivers']);
     $('todo').innerHTML = '<button type="button" class="tofind" data-todo="find">🔍 Find customer</button>' + (list.length ? '<span>To do</span>' : '') + list.map(function (x) {
       return '<button type="button" data-todo="' + x[0] + '"><b>' + x[1] + '</b> ' + x[x[1] === 1 ? 2 : 3] + '</button>';
@@ -2193,7 +2196,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
   });
   $('todo').addEventListener('click', function (e) {
     var b = e.target.closest('[data-todo]'), v = b && b.dataset.todo; if (!v) return;
-    if (v === 'find') openFind(); else if (v === 'drivers') openFd(); else if (v === 'gaps') goGaps(); else if (v === 'replied') goToday('Replied - check'); else goToday('Waiting', v === 'call' ? 'Call' : 'WhatsApp');
+    if (v === 'find') openFind(); else if (v === 'drivers') openFd(); else if (v === 'gaps') goGaps(); else if (v === 'dockqr') { var qm = qrMissing()[0]; if (qm) goOrder(qm.r.ref, qm.date); } else if (v === 'replied') goToday('Replied - check'); else goToday('Waiting', v === 'call' ? 'Call' : 'WhatsApp');
   });
   document.addEventListener('click', function (e) {
     var g = e.target.closest('[data-go]'); if (!g) return;
@@ -3599,6 +3602,8 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
           var missH = needsClient(r) ? '<div><button class="misstag" data-omiss="' + esc(r.ref) + '" title="Not on the client list, so they won\'t be texted – click to add them">⚠ Not on client list – add</button></div>' : '';
           var gp = textGap(r, ui.oDate);
           if (gp) missH += '<div><button class="gaptag" data-ogap="' + esc(r.ref) + '" title="' + (gp.add ? 'Click to add ' + esc(r.day) + ' to their delivery days in Clients' : gp.tt ? 'Click to open Controls → Sending → Text times' : 'Click to open them in Clients') + '">✉ Won\'t be texted for ' + esc(r.day) + ': ' + esc(gp.why) + ' – ' + (gp.add ? 'add ' + esc(r.day) : gp.tt ? 'set text times' : 'edit') + '</button></div>';
+          var qs = qrState(r, ui.oDate, done);
+          if (qs === 'miss' || qs === 'ok') missH += '<div><button class="qrtag' + (qs === 'ok' ? ' ok' : '') + '" data-oqr="' + esc(r.ref) + '" title="' + (qs === 'ok' ? 'The driver can show it at the dock. Click to replace it' : 'Click to pick the picture of the code for this delivery') + '">' + (qs === 'ok' ? 'Dock QR code attached ✓' : '⚠ QR code not attached yet – add') + '</button></div>';
           var others = dups.byRef[r.ref], pz = pausedOn(r, ui.oDate), away = !!pz && pz !== 'Paused';
           var dupH = others ? '<div><span class="duptag" title="Listed more than once on this day">⚠ also ' + esc(others.map(function (o) { return o.vehicle === r.vehicle ? 'this run #' + (o.seq || '–') : o.vehicle + ' #' + (o.seq || '–'); }).join(', ')) + '</span></div>' : '';
           return [r.ref, '<div class="orow' + (done ? ' done' : '') + (r.oo ? ' oo' : '') + (others ? ' dup' : '') + (e.off ? ' moff' : '') + (away || e.m === 'NO' || e.m === 'S' ? ' paused' : (e.m === 'P' || e.m === 'W' || e.m === 'WT' || e.m === 'M' ? ' m-' + e.m : '')) + '" data-ref="' + esc(r.ref) + '">' +
@@ -3615,7 +3620,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
                 (r.id ? '<span>#' + esc(r.id) + '</span>' : '') +
                 (r.address || r.suburb ? '<span>' + esc(addrLine(r)) + (r.suburb ? (addrLine(r) ? ', ' : '') + '<b>' + esc(r.suburb) + '</b>' : '') + '</span>' : '') +
                 (accOf(r) ? '<span title="The driver calls this on arrival">Access <b>' + esc(accOf(r)) + '</b></span>' : '') +
-                (qrOf(r) ? '<span title="The driver can show this shop\'s loading dock code">Dock QR code</span>' : '') +
+                (qs === 'kept' ? '<span title="The driver can show this shop\'s loading dock code">Dock QR code</span>' : '') +
               '</div>' +
               (r.notes ? '<button class="onote" ' + (r.x ? 'data-omenu="' + esc(r.ref) + '" title="Note for this delivery"' : 'data-onote="' + esc(r.ref) + '" data-nk="keep" title="Kept note – every week, all their runs"') + '>📌 ' + esc(r.notes) + '</button>' : '') + (runNote(r.ref, ui.oDate) ? (function () { var dn = runNoteDone(r.ref, ui.oDate); return '<div class="rnwrap"><button class="onote run' + (dn ? ' done' : '') + '" data-ondone="' + esc(r.ref) + '" title="' + (dn ? 'Entered ' + esc(dn) + ' – click to undo' : 'Click once it\'s entered in the order system') + '">' + (dn ? '✅ ' : '📝 ') + esc(runNote(r.ref, ui.oDate)) + (dn ? ' <b>· entered</b>' : '') + '</button><button class="rnedit" data-onote="' + esc(r.ref) + '" data-nk="run" title="Edit this day\'s note">✎</button></div>'; })() : '') + dupH + missH + '</div>' +
             '<button class="mk ' + (e.m || 'none') + '" data-omenu="' + esc(r.ref) + '" title="Change">' + (e.m || '–') + '</button>' +
@@ -4820,6 +4825,8 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
     if (mo) { var mr0 = routeByRef(mo.dataset.omonth); if (mr0) openMonthly(mr0, mo); return; }
     var mb = e.target.closest('[data-omiss]');
     if (mb) { var mr = routeByRef(mb.dataset.omiss); if (mr) addClientFor(mr); return; }
+    var qb = e.target.closest('[data-oqr]');
+    if (qb) { qrPickAt = { ref: qb.dataset.oqr, date: ui.oDate, dock: true }; $('qrPick').value = ''; $('qrPick').click(); return; }
     var gb = e.target.closest('[data-ogap]');
     if (gb) { var gr = routeByRef(gb.dataset.ogap); if (gr) addDayFor(gr); return; }
     var db = e.target.closest('[data-ondone]');
@@ -5075,17 +5082,55 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
     return '';
   }
   /* ---- end of the QR code lines ---- */
-  /* Dock QR codes (tab "Dock QR codes"): S.routes.qrs = [address, suburb, code, customer no, customer], matched like the access phones */
+  /* Dock QR codes (tab "Dock QR codes"): S.routes.qrs = [address, suburb, code, customer no, customer], matched like the access phones.
+     S.docks = { hist: who had one-day codes [address, suburb, last saved, customer no, customer, ref], codes: date -> the ones attached, the same way } */
   function qrList() { return (S.routes && S.routes.qrs) || []; }
-  function qrFor(x) { var p = accRow(x, qrList()); return p ? p[2] : ''; }
-  function qrOf(r) {              // for a stop, also when only the client has the address
-    if (r.address || r.suburb || !qrList().length) return qrFor(r);
+  function qrFor(x) {             // '' = none, NEW = a new one for each delivery, else the code itself
+    var p = accRow(x, qrList()), h = qrDay(x, S.docks && S.docks.hist); if (h && !(p && +p[5] > h[2])) return 'NEW';
+    return p && p[2] !== 'OFF' ? p[2] : '';
+  }
+  function qrDay(x, l) {
+    if (!l || !l.length) return null;
+    return accRow(x, l) || (x.ref ? l.filter(function (p) { return p[5] === x.ref && (x.id && p[3] === x.id || normN(p[4]) === normN(x.name) || !!x.shop && normN(p[4]) === normN(x.shop)); })[0] : null) || null;
+  }
+  function qrAt(r) {              // for a stop, also when only the client has the address
+    if (r.address || r.suburb) return r;
     var c = r.shop && S.clients.filter(function (x) { return x.name.trim().toLowerCase() === r.shop && (x.addresses || []).length === 1; })[0];
-    return c ? qrFor({ address: c.addresses[0].address, suburb: c.addresses[0].suburb, id: r.id, name: r.name, shop: r.shop }) : '';
+    return c ? { ref: r.ref, address: c.addresses[0].address, suburb: c.addresses[0].suburb, id: r.id, name: r.name, shop: r.shop } : r;
+  }
+  function qrAny() { return qrList().length || (S.docks && S.docks.hist.length); }
+  /* On that day: kept = the same code every time, ok = that day's is attached, miss = still to be attached */
+  function qrState(r, date, goes) {
+    if (!qrAny()) return '';
+    var x = qrAt(r), v = qrFor(x); if (v !== 'NEW') return v ? 'kept' : '';
+    if (!S.docks || !goes || dmyKey(date) < dmyKey(fmtDmy(new Date()))) return '';
+    return qrDay(x, S.docks.codes[date]) ? 'ok' : 'miss';
+  }
+  function dmyKey(d) { return d.slice(6) + d.slice(3, 5) + d.slice(0, 2); }
+  function qrMissing() {          // orders for today and the next delivery day whose code isn't attached
+    if (!S.docks || !qrAny()) return [];
+    var out = [], today = fmtDmy(new Date()), tm = todayStatusMap(), mm = marksMap(), days = weekDates().filter(function (d) { return !d.past && dayList(d.day, d.date).length; });
+    days.slice(0, days[0] && days[0].date === today ? 2 : 1).forEach(function (d) {
+      dayList(d.day, d.date).forEach(function (r) { if (qrState(r, d.date, true) === 'miss' && /^(P|W|WT|M)$/.test(effMark(r, d.date, tm, mm).m)) out.push({ r: r, date: d.date }); });
+    });
+    return out;
+  }
+  /* Attached here for one delivery: the same as adding it on the stop in the driver app */
+  function qrAttach(ref, date, v, msg) {
+    var r = routeByRef(ref); if (!r) return;
+    var x = qrAt(r), was = S.docks, uid = 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), row = [x.address, x.suburb, Date.now(), String(x.id || '').trim(), x.shop || x.name, ref], c = qrRead(v);
+    var put = function (on) {
+      var l = (S.docks.codes[date] || []).filter(function (p) { return p !== qrDay(x, S.docks.codes[date]); }), codes = Object.assign({}, S.docks.codes); codes[date] = on ? l.concat([row]) : l;
+      S.docks = { hist: on ? [row].concat(S.docks.hist) : was.hist, codes: codes };
+    }, had = !!qrDay(x, was.codes[date]);
+    var saved = quick(function () { put(true); }, 'uiDockQr', date, ref, v, uid, LIGHT); renderTodo();
+    toast('QR code attached for ' + r.name + ', ' + dayName(date) + (c && c.text ? '. Reads: ' + (c.text.length > 60 ? c.text.slice(0, 58) + '…' : c.text) : '. ' + msg), false, had ? '' : 'Undo', had ? null : function () {
+      saved.then(function () { quick(function () { put(false); }, 'uiDockQr', date, ref, '', uid + 'u', LIGHT); renderTodo(); });
+    });
   }
   function qrLocal(x, qr) {       // on screen at once; the sheet does the same
-    var l = qrList().slice(), i = l.indexOf(accRow(x, l)), row = [x.address, x.suburb, qr, String(x.id || '').trim(), x.shop || x.name];
-    if (i !== -1) { if (qr) l[i] = row; else l.splice(i, 1); } else if (qr) l.push(row);
+    var h = qrDay(x, S.docks && S.docks.hist), l = qrList().slice(), i = l.indexOf(accRow(x, l)), row = [x.address, x.suburb, qr || 'OFF', String(x.id || '').trim(), x.shop || x.name, Math.max(Date.now(), h ? h[2] + 1 : 0)];
+    if (i !== -1) l[i] = row; else l.push(row);
     S.routes = Object.assign({}, S.routes, { qrs: l });
   }
   /* The box in both forms. Its state: { qr: what is kept, qrMine: changed by hand, qrLost: taken off with the old address, qrMsg, qrBusy } */
@@ -5094,7 +5139,8 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
   function qrHtml(a) {
     var c = qrRead(a.qr), msg = a.qrMsg ? '<div class="sub" role="status">' + esc(a.qrMsg) + '</div>' : '';
     if (a.qrBusy) return '<span class="sub" role="status">Reading the picture…</span>';
-    if (!c) return '<button type="button" class="btn small" data-qrdo="add">Add QR code</button><div class="qrtx sub">' + (a.qrLost ? 'Taken off, because it was for the old address. <button type="button" class="xlink" data-qrdo="keep">Keep it</button>' : 'Pick a picture or take a photo of it. On a computer you can also paste or drop it here.') + msg + '</div>';
+    if (a.qr === 'NEW') return '<div class="qrtx"><b>New code for each delivery</b><div class="sub">When they have an order, the Order list and the driver app show “QR code not attached yet” until that day’s code is added in either one.</div>' + msg + '<div class="qrbt"><button type="button" class="btn small" data-qrdo="off">Not needed</button><button type="button" class="btn small" data-qrdo="add">Use one fixed code</button></div></div>';
+    if (!c) return '<button type="button" class="btn small" data-qrdo="new">New code each delivery</button><button type="button" class="btn small" data-qrdo="add">Add QR code</button><div class="qrtx sub">' + (a.qrLost ? 'Taken off, because it was for the old address. <button type="button" class="xlink" data-qrdo="keep">Keep it</button>' : '<b>New code each delivery:</b> you’re reminded until that day’s code is attached. <b>Add QR code:</b> one that stays the same. Pick a picture, take a photo, or paste or drop it here.') + msg + '</div>';
     return '<div class="qrpic">' + (c.pic ? '<img alt="Dock code" src="' + c.pic + '">' : qrSvg(c.text)) + '</div><div class="qrtx">' + (c.pic ? 'Kept as a picture' : 'Reads: <b>' + esc(c.text.length > 90 ? c.text.slice(0, 88) + '…' : c.text) + '</b>') + msg +
       '<div class="qrbt"><button type="button" class="btn small" data-qrdo="add">Replace</button><button type="button" class="btn small" data-qrdo="off">Remove</button></div></div>';
   }
@@ -5117,9 +5163,9 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
   }
   function qrFile(a, f) {
     if (!a || !f || a.qrBusy) return;
-    if (!/^image[/]/.test(f.type)) { a.qrMsg = 'That isn’t a picture. If the code is in a PDF or email, take a screenshot of it and add that.'; qrShow(a); return; }
-    a.qrBusy = true; a.qrMsg = ''; qrShow(a);
-    var url = URL.createObjectURL(f), im = new Image(), end = function (v, msg) { URL.revokeObjectURL(url); a.qrBusy = false; a.qrMsg = msg || ''; if (v) { a.qr = v; a.qrMine = true; a.qrLost = ''; } qrShow(a); fFolds(); };
+    if (!/^image[/]/.test(f.type)) { a.qrMsg = 'That isn’t a picture. If the code is in a PDF or email, take a screenshot of it and add that.'; if (a.dock) toast(a.qrMsg, true); else qrShow(a); return; }
+    a.qrBusy = true; a.qrMsg = ''; if (a.dock) toast('Reading the picture…'); else qrShow(a);
+    var url = URL.createObjectURL(f), im = new Image(), end = function (v, msg) { URL.revokeObjectURL(url); a.qrBusy = false; if (a.dock) { if (v) qrAttach(a.ref, a.date, v, msg); else toast(msg, true); return; } a.qrMsg = msg || ''; if (v) { a.qr = v; a.qrMine = true; a.qrLost = ''; } qrShow(a); fFolds(); };
     im.onerror = function () { end('', 'This picture can’t be opened. Try a screenshot of it.'); };
     im.onload = function () {
       qrReader().then(function (js) {
@@ -5135,7 +5181,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-qrdo]'), box = b && b.closest('[data-qrbox]'), a = box && qrHold(box.dataset.qrbox); if (!a) return;
     if (b.dataset.qrdo === 'add') { qrPickAt = a; $('qrPick').value = ''; $('qrPick').click(); return; }
-    if (b.dataset.qrdo === 'keep') a.qr = a.qrLost; else a.qr = '';
+    if (b.dataset.qrdo === 'keep') a.qr = a.qrLost; else a.qr = b.dataset.qrdo === 'new' ? 'NEW' : '';
     a.qrMine = true; a.qrLost = ''; a.qrMsg = ''; qrShow(a); fFolds();
   });
   $('qrPick').addEventListener('change', function () { qrFile(qrPickAt, this.files[0]); });
@@ -5893,7 +5939,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
     var ad = fAddrs.filter(function (a) { return String(a.address).trim() || String(a.suburb).trim(); });
     $('fsAddr').textContent = !ad.length ? 'none' : ad.length === 1 ? [ad[0].address, ad[0].suburb].filter(Boolean).join(', ') : ad.length + ' addresses';
     if (ad.some(function (a) { return String(a.acc || '').trim(); })) $('fsAddr').textContent += ' · access phone set';
-    if (ad.some(function (a) { return a.qr; })) $('fsAddr').textContent += ' · dock QR set';
+    var dq = ad.filter(function (a) { return a.qr; }); if (dq.length) $('fsAddr').textContent += dq.some(function (a) { return a.qr === 'NEW'; }) ? ' · needs dock QR' : ' · dock QR set';
     fStrayShow();
     $('fsSpecial').textContent = fSpecialPicked.length ? fSpecialPicked.join(', ') : 'none';
     var ps = fPauses.filter(function (p) { return p.until; });
@@ -5948,7 +5994,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
         '<input class="t" style="flex:1;min-width:0" placeholder="Suburb" list="fAddrSubs" autocomplete="off" data-fa="suburb" data-i="' + i + '" value="' + esc(a.suburb) + '">' +
         '<button type="button" class="btn small" data-fadel="' + i + '" title="Remove this address">' + (fAddrs.length > 1 ? '✕' : 'Clear') + '</button></div>' +
         '<div style="margin:0 0 14px"><input class="t" placeholder="Parking spot (optional): Google Maps link or street address" aria-label="Parking spot" autocomplete="off" data-fa="park" data-i="' + i + '" value="' + esc(a.park || '') + '"><div class="sub parkhint" data-fph="' + i + '">' + parkHint(a.park, a.lost, i) + '</div>' +
-        '<div class="sub" style="margin:6px 0 2px">Access phone, called by the driver on arrival</div><input class="t" placeholder="Optional, for example 0412 345 678 Sam. Empty = the normal number" aria-label="Access phone" autocomplete="off" maxlength="80" data-fa="acc" data-i="' + i + '" value="' + esc(a.acc || '') + '"><div class="sub parkhint" data-fah="' + i + '">' + accHint(a.acc, a.accLost, i) + '</div><div class="sub" style="margin:6px 0 2px">Loading dock QR code, if it’s the same every time</div><div class="qrbox" data-qrbox="' + i + '">' + qrHtml(a) + '</div></div></div>';
+        '<div class="sub" style="margin:6px 0 2px">Access phone, called by the driver on arrival</div><input class="t" placeholder="Optional, for example 0412 345 678 Sam. Empty = the normal number" aria-label="Access phone" autocomplete="off" maxlength="80" data-fa="acc" data-i="' + i + '" value="' + esc(a.acc || '') + '"><div class="sub parkhint" data-fah="' + i + '">' + accHint(a.acc, a.accLost, i) + '</div><div class="sub" style="margin:6px 0 2px">Loading dock QR code</div><div class="qrbox" data-qrbox="' + i + '">' + qrHtml(a) + '</div></div></div>';
     }).join('');
   }
   function fParkShow(i) {
@@ -6176,7 +6222,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
       !$('routeDrawer').classList.contains('show') && !$('xDrawer').classList.contains('show') && !$('rcDrawer').classList.contains('show') && !$('acDrawer').classList.contains('show') && !$('oMenu').classList.contains('show') && !$('pausePop').classList.contains('show') && !$('oNote').classList.contains('show');
   }
   /* Only what changed since the last load (often nothing but the clock); everything every 10 minutes */
-  var LIVE_KEYS = ['partial', 'versions', 'loadedAt', 'phone', 'queued', 'drivers'];
+  var LIVE_KEYS = ['partial', 'versions', 'loadedAt', 'phone', 'queued', 'drivers', 'docks'];
   var lastFull = Date.now();
   function changedState() {
     if (!S || !S.versions || unsure || Date.now() - lastFull > 10 * 60000) {
