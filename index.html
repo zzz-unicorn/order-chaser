@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Order Chaser</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-QqHJhONwKGkI/LmcaBUMQq6wpN35NKl8W+GGD4A2H6U=' 'sha256-clAXS4rJCJRFK/LarjLnKqiINt3VBswdZrtFgtjBSRw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-7WwwdXFKY/6DaeZvxSi9s49+E/E2F7n/wsgIe42psBQ=' 'sha256-mL366S5hyJuKeWWNp5jCCVM2OvVKbsCSv7TGc5z5Nuk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d2f29">
@@ -372,6 +372,8 @@
   .ovan .vh b { font-size: 15px; }
   .ovan .vh .bar { flex: 1; height: 6px; background: var(--line-soft); border-radius: 3px; overflow: hidden; }
   .ovan .vh .bar i { display: block; height: 100%; background: #2e9d63; }
+  .ct { display: contents; }
+  .orow { content-visibility: auto; contain-intrinsic-size: auto 46px; }      /* rows off the screen cost nothing until they're scrolled to */
   .orow { display: grid; grid-template-columns: 30px 38px 1fr auto 26px; align-items: center; gap: 6px; padding: 5px 10px; border-top: 1px solid var(--line-soft); }
   .orow:first-of-type { border-top: 0; }
   .orow.done { background: #f3faf6; }
@@ -430,7 +432,7 @@
   #xHave .note { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
   /* small menus in the Order list's top row */
   .tmenu { position: relative; } .tmb::after { content: '▾'; margin-left: 6px; opacity: .65; } .tmb .count { margin-left: 6px; } .tmenu > .tmp { display: none; } .tmenu.open > .tmp { display: flex; flex-direction: column; gap: 6px; position: absolute; top: calc(100% + 6px); left: 0; z-index: 12; min-width: 210px; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.18); } .tmenu.right.open > .tmp { left: auto; right: 0; }
-  .tmp .btn { width: 100%; text-align: left; } .tmp label.row { padding: 5px 2px; white-space: nowrap; } #oFix .count { background: var(--wait-bg); color: var(--wait); } .tmenu:has([aria-pressed=true], input:checked) > .tmb { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+  .tmp .btn { width: 100%; text-align: left; } .tmp label.row { padding: 5px 2px; white-space: nowrap; } #oFix .count { background: var(--wait-bg); color: var(--wait); } .tmenu.on > .tmb { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
   /* route map: a panel beside a map that fills the rest. On a phone: day, map, runs, and the stops when asked for */
   #mpDrawer { width: 100%; background: var(--surface); } .mpmain { flex: 1; min-height: 0; display: flex; }
   #mpSide { width: 372px; flex: none; display: flex; flex-direction: column; min-height: 0; background: var(--surface); box-shadow: 1px 0 0 var(--line), 6px 0 24px rgba(0,0,0,.08); z-index: 1; }
@@ -448,7 +450,7 @@
   #mpOrd { display: none; } @keyframes mpld { to { opacity: .4; } }
   #mpList { position: relative; flex: 1; min-height: 0; overflow: auto; padding: 6px 8px 12px; }
   .mpr { --x: 25px; display: flex; align-items: center; position: relative; border-radius: 12px; background: var(--surface); } .mpr:hover { background: var(--line-soft); } .mpr.on, .mpr.pick { background: var(--accent-soft); } .mpr.drag { z-index: 3; box-shadow: 0 6px 22px rgba(0,0,0,.28); } .mpr:not(.drag).slide { transition: transform .13s ease-out; }
-  .mpr::before { content: ''; position: absolute; left: calc(var(--x) - 1px); top: 0; bottom: 0; width: 2px; background: var(--c); opacity: .35; } .mpr:first-child::before, .mpvh + .mpr::before { top: 50%; } .mpr:last-child::before, .mpr:has(+ .mpvh)::before { bottom: 50%; } .mpr.drag::before { display: none; }
+  .mpr::before { content: ''; position: absolute; left: calc(var(--x) - 1px); top: 0; bottom: 0; width: 2px; background: var(--c); opacity: .35; } .mpr:first-child::before, .mpvh + .mpr::before { top: 50%; } .mpr:last-child::before, .mpr.mpend::before { bottom: 50%; } .mpr.drag::before { display: none; }
   .mprow { display: flex; flex: 1; min-width: 0; gap: 11px; align-items: center; min-height: 48px; padding: 6px 4px 6px 8px; border: 0; background: none; color: var(--ink); font-size: 13.5px; text-align: left; border-radius: 12px; } .mprow span { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; line-height: 1.3; } .mprow small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; } .mprow em { font-style: normal; font-size: 12px; color: var(--muted); white-space: nowrap; }
   .mprow > b { position: relative; flex: none; min-width: 34px; height: 26px; padding: 0 5px; border-radius: 13px; display: grid; place-items: center; background: var(--c); color: #fff; font-size: 12px; font-variant-numeric: tabular-nums; } .mprow > b.wait { background: #fff; color: var(--c); box-shadow: inset 0 0 0 1.5px var(--c); } .mprow > b.new { background: #1c2321; color: #fff; box-shadow: 0 0 0 1.5px var(--surface); } .mprow s { position: absolute; top: 25px; font-weight: 500; font-size: 10.5px; line-height: 12px; padding: 0 3px; border-radius: 4px; background: var(--surface); color: var(--muted); }
   .mpgrip { flex: none; align-self: stretch; width: 32px; padding: 0; border: 0; background: none; color: var(--faint); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; } .mpgrip svg { width: 14px; height: 18px; fill: currentColor; vertical-align: middle; } .mpgrip:hover { color: var(--ink); } .mpr.drag .mpgrip { cursor: grabbing; } .mpr.pick .mpgrip { color: var(--accent); font-weight: 700; font-size: 16px; }
@@ -636,7 +638,7 @@ html, body { height: 100%; }
 body { height: 100dvh; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
 #tab-messages iframe { flex: 1; width: 100%; border: 0; display: block; }
 [hidden] { display: none !important; }
-body:has(#tab-messages.active) .toast { bottom: 100px; }   /* clear of the box where a text is typed */
+body.inmsgs .toast { bottom: 100px; }   /* clear of the box where a text is typed */
 #whoBtn { white-space: nowrap; }
 #offbar { display: none; align-items: center; gap: 10px; padding: 7px 16px; background: #fff4cc; color: #6b4a00; border-bottom: 1px solid #ecd58a; font-weight: 600; }
 #offbar.show { display: flex; } #offbar button { margin-left: auto; flex: none; }
@@ -682,10 +684,10 @@ body:has(#tab-messages.active) .toast { bottom: 100px; }   /* clear of the box w
   .sheet .autobox { border: 0; padding: 6px 0; font-size: 16px; justify-content: space-between; flex-direction: row-reverse; } .sheet .sub { font-size: 14px; }
   .sheet .switch { width: 48px; height: 28px; } .sheet .switch span::after { width: 24px; height: 24px; } .sheet .switch input:checked + span::after { transform: translateX(20px); }
   .sheet .signrow { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; } .sheet .signrow span { flex: 1; } .sheet .signrow .btn { width: auto; }
-  body:has(.sheet.show, .pop.show, .msgpop.show) #veil { display: block; position: fixed; inset: 0; z-index: 59; background: rgba(31,35,40,.4); }   /* a tap beside a menu only closes it */
+  body.over #veil { display: block; position: fixed; inset: 0; z-index: 59; background: rgba(31,35,40,.4); }   /* a tap beside a menu only closes it */
 
-  body:has(#tab-messages.active) > header, body:has(#tab-messages.active) > .phonewarn { display: none; }   /* the whole screen for the conversation */
-  body:has(#tab-messages.active) > main { padding-top: env(safe-area-inset-top); }
+  body.inmsgs > header, body.inmsgs > .phonewarn { display: none; }   /* the whole screen for the conversation */
+  body.inmsgs > main { padding-top: env(safe-area-inset-top); }
   /* warnings: one line, tap for the rest */
   .phonewarn { padding: 7px 14px; gap: 8px; font-size: 13px; cursor: pointer; } .phonewarn > span { font-size: 15px !important; } .phonewarn > .spacer { display: none; } .phonewarn > div:not(.spacer) { flex: 1; min-width: 0; }
   .phonewarn::after { content: '▾'; } .phonewarn:not(.open) .sub, .phonewarn:not(.open) .btn { display: none; } .phonewarn:not(.open) > div > b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -713,6 +715,7 @@ body:has(#tab-messages.active) .toast { bottom: 100px; }   /* clear of the box w
   #todayTable thead, #clientTable thead { display: block; } #todayTable thead tr, #clientTable thead tr { display: flex; } #todayTable thead th, #clientTable thead th { display: none; }
   #todayTable thead th.cb, #clientTable thead th.cb { display: block; position: static; width: auto; border: 0; padding: 6px 14px 0; } #todayTable thead th.cb::after, #clientTable thead th.cb::after { content: ' Select all shown'; text-transform: none; letter-spacing: 0; font-size: 13px; }
   #todayTable tbody tr, #clientTable tbody tr { display: grid; grid-template-columns: 32px minmax(0,1fr) auto; column-gap: 6px; margin: 6px 8px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  #todayTable tbody tr, #clientTable tbody tr { content-visibility: auto; contain-intrinsic-size: auto 132px; } #clientTable tbody tr { contain-intrinsic-size: auto 96px; } .orow { contain-intrinsic-size: auto 60px; }   /* off the screen: not laid out until scrolled to */
   #todayTable td, #clientTable td { display: block; padding: 0; border: 0; background: none !important; }
   #todayTable td:empty, #clientTable td:empty { display: none; }
   #todayTable tr.sel, #clientTable tr.sel { background: var(--accent-soft); border-color: var(--accent); }
@@ -720,7 +723,7 @@ body:has(#tab-messages.active) .toast { bottom: 100px; }   /* clear of the box w
   #todayTable td:nth-child(3), #clientTable td:nth-child(2) { grid-column: 2; grid-row: 1; } .linkname { font-size: 16px; padding: 2px 0; }
   #todayTable td:nth-child(2) { grid-column: 3; grid-row: 1; text-align: right; }
   #todayTable td:nth-child(4) { grid-column: 2 / -1; grid-row: 2; margin-top: 6px; } #todayTable td:nth-child(4) .stline { display: inline-block; margin-left: 8px; }
-  #todayTable td:nth-child(5) { grid-column: 1 / -1; margin-top: 8px; } #todayTable td:nth-child(5):has(> .sub:only-child) { display: none; }
+  #todayTable td:nth-child(5) { grid-column: 1 / -1; margin-top: 8px; } #todayTable td.nil { display: none; }
   .reply { max-width: none; -webkit-line-clamp: 5; background: var(--bg); border-radius: 8px; padding: 7px 10px; font-size: 15px; }
   #todayTable td.actions, #clientTable td.actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; text-align: left; white-space: normal; }
   #todayTable td.actions .btn { flex: 1 1 28%; margin: 0; padding: 11px 6px; font-size: 14px; text-align: center; }
@@ -733,7 +736,7 @@ body:has(#tab-messages.active) .toast { bottom: 100px; }   /* clear of the box w
   .orow { grid-template-columns: 38px 24px minmax(0,1fr) auto 38px; min-height: 52px; padding: 4px 4px 4px 10px; } .orow .tick, .wsr .tick { width: 34px; height: 34px; font-size: 19px; } .wsr { grid-template-columns: 38px 30px minmax(0,1fr) auto; }
   .callto { padding: 6px 13px; margin: 4px 0 2px; font-size: 14px; } #omCall .callto { padding: 12px; font-size: 15px; }
   #clientTable td:nth-child(2) { display: contents; } #clientTable td .name { grid-column: 2; grid-row: 1; align-self: center; } #clientTable td .ctt { grid-column: 2 / -1; grid-row: 2; }
-  .orow .nl { row-gap: 0; } body.find #oBody:has([data-ref]) .ovan:not(:has([data-ref])) { display: none; }   /* searching: only the runs with a match */
+  .orow .nl { row-gap: 0; } body.find #oBody.hits .ovan.nohit { display: none; }   /* searching: only the runs with a match */
   .orow .more { min-height: 44px; font-size: 22px; } .orow .nl { flex-wrap: wrap; } .orow .nl > b, .orow .addr, .orow .oline { white-space: normal; }
 
   /* Controls */
@@ -749,7 +752,7 @@ body:has(#tab-messages.active) .toast { bottom: 100px; }   /* clear of the box w
   .choice button { padding: 11px 4px; font-size: 13px; }
   .pop, .msgpop { left: 8px !important; right: 8px !important; top: auto !important; bottom: calc(8px + env(safe-area-inset-bottom)) !important; width: auto !important; max-height: 82dvh; overflow: auto; border-radius: 16px; z-index: 61; }
   .omenu button, #oMenu > button { min-height: 46px; font-size: 15px; } #oMenu .omseg button { min-height: 44px; }
-  .toast { bottom: calc(76px + env(safe-area-inset-bottom)); width: max-content; max-width: 92%; z-index: 70; } body:has(#tab-messages.active) .toast { bottom: calc(150px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(76px + env(safe-area-inset-bottom)); width: max-content; max-width: 92%; z-index: 70; } body.inmsgs .toast { bottom: calc(150px + env(safe-area-inset-bottom)); }
 }
 @media (max-height: 500px) and (pointer: coarse) {   /* phone on its side */
   header { padding-top: 0; padding-bottom: 0; } #hdBtns button { height: 38px; }
@@ -773,6 +776,7 @@ body { font-family: Inter, system-ui, -apple-system, "Segoe UI Variable Text", "
 #pgTitle, .brand, h3, .drawer .hd, .shd, #gate h1 { letter-spacing: -.02em; }
 .num, .count, .n, .sq, .loaded, .odays { font-variant-numeric: tabular-nums; }
 button, .btn, a.callto { transition: background .15s, border-color .15s, box-shadow .15s, transform .08s; } .btn:active, .callto:active, .tick:active, .choice button:active { transform: scale(.97); }
+td button, td .btn, td a.callto, .orow button, .orow .btn, .orow a { transition: transform .08s !important; }   /* rows off the screen would only start fading to a new colour once they're scrolled to */
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation-duration: .01ms !important; } }
 :focus-visible { outline-offset: 2px; }
 
@@ -849,9 +853,9 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
 @media (max-width: 820px), (max-height: 500px) and (pointer: coarse) {
   .sheet > .lookrow { display: flex; border-top: 1px solid var(--line); padding-top: 12px; } .look button { min-height: 42px; padding: 7px 16px; font-size: 15px; } .card .look { width: 100%; } .card .look button { flex: 1; }
   .drawer .ft .btn.primary { flex: 3 1 auto; white-space: nowrap; }
-  .drawer .row:has(> .switch + label) { flex-wrap: nowrap; }
+  .drawer .row.sw { flex-wrap: nowrap; }
   #fPauses > div { flex-wrap: wrap; } #fPauses input[type=date] { width: auto !important; flex: 1 1 130px; min-width: 0; }
-  body:has(.drawer.show) .toast { bottom: auto; top: calc(8px + env(safe-area-inset-top)); }   /* a message must not cover the form or its buttons */
+  body.indrawer .toast { bottom: auto; top: calc(8px + env(safe-area-inset-top)); }   /* a message must not cover the form or its buttons */
 }
 @media screen {
   /* small grey words, readable on every background in light mode too */
@@ -866,7 +870,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   [data-theme=dark] .btn:not(.primary):not(.sendnow):not(.ord):not(.none):hover:not(:disabled) { background: #1b2b27; } [data-theme=dark] .btn.ord:hover:not(:disabled) { background: #1b4a30; } [data-theme=dark] .btn.none:hover:not(:disabled) { background: #2c3e38; }
   [data-theme=dark] :is(.choice button[aria-pressed="true"][data-v="Ordered"], #oAheadBtn[aria-pressed="true"]) { background: #1a7a49; border-color: #1a7a49; color: #fff; } [data-theme=dark] .choice button[aria-pressed="true"][data-v="No order"] { background: #52645d; border-color: #52645d; } [data-theme=dark] :is(.choice button[aria-pressed="true"][data-v="Waiting"], .btn.danger.armed, .toast.bad) { background: #b3262f; border-color: #b3262f; color: #fff; }
   [data-theme=dark] :is(.tabs, .odays) { background: var(--track); } [data-theme=dark] :is(.tabs, .odays:not(.weekmode), .look) button[aria-pressed="true"] { background: #334a42; color: #fff; } [data-theme=dark] .tabs button[aria-pressed="true"] .n, [data-theme=dark] .odays button[aria-pressed="true"] small { color: #d3dfda; }
-  [data-theme=dark] :is(.pop, .msgpop, .sheet) { background: #1a2925; } [data-theme=dark] .drawer { background: #111d1a; } [data-theme=dark] :is(.scrim, body:has(.sheet.show, .pop.show, .msgpop.show) #veil) { background: rgba(0,0,0,.6); } [data-theme=dark] .sheet.show::before { background: #465a53; } [data-theme=dark] .omenu .ic { opacity: .9; }
+  [data-theme=dark] :is(.pop, .msgpop, .sheet) { background: #1a2925; } [data-theme=dark] .drawer { background: #111d1a; } [data-theme=dark] :is(.scrim, body.over #veil) { background: rgba(0,0,0,.6); } [data-theme=dark] .sheet.show::before { background: #465a53; } [data-theme=dark] .omenu .ic { opacity: .9; }
   [data-theme=dark] :is(.toast:not(.bad), .bulk) { background: #24443c; color: #fff; }
   [data-theme=dark] tbody tr:hover td { background: #182723; }
   [data-theme=dark] :is(input:not([type=checkbox]), select, textarea):focus-visible { box-shadow: 0 0 0 3px rgba(95,211,181,.22); }
@@ -903,7 +907,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
 #wheelPop { right: 12px; top: 60px; width: 268px; z-index: 63; padding: 14px; } .whd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-size: 15px; } #wheelPop .sub { margin: 8px 0 0; text-align: center; } #wheelPop .look { display: flex; margin-top: 14px; } #wheelPop .look button { flex: 1; }
 #wheel { position: relative; width: 220px; height: 220px; margin: 0 auto; border-radius: 50%; touch-action: none; cursor: crosshair; background: radial-gradient(closest-side, #f4f4f4, rgba(244,244,244,0)), conic-gradient(hsl(0 85% 66%), hsl(30 85% 66%), hsl(60 85% 66%), hsl(90 85% 66%), hsl(120 85% 66%), hsl(150 85% 66%), hsl(180 85% 66%), hsl(210 85% 66%), hsl(240 85% 66%), hsl(270 85% 66%), hsl(300 85% 66%), hsl(330 85% 66%), hsl(360 85% 66%)); }
 #wheel i { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 6px rgba(0,0,0,.45); pointer-events: none; }
-body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app can be seen changing */
+body.wheel #veil { background: none !important; }   /* so the app can be seen changing */
 @media (max-width: 820px), (max-height: 500px) and (pointer: coarse) { .sheet > .hues { display: grid; } .hrow { justify-content: space-between; } .hrow button:not(.wheelbtn) { width: 42px; height: 42px; } .hrow button:not(.wheelbtn)::before { width: 30px; height: 30px; margin: 4px; } .hrow .wheelbtn { min-height: 42px; } #lookCard .hues { max-width: none; } }
 @media (max-height: 500px) and (pointer: coarse) { #wheel { width: 150px; height: 150px; } }
 @media screen {
@@ -1545,7 +1549,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   var busyCount = 0;
 
   function $(id) { return document.getElementById(id); }
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function esc(s) { s = String(s == null ? '' : s); return !/[&<>"']/.test(s) ? s : s.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fmtMobile(m) {
     m = String(m || '');
     if (/^0[2378]\d{8}$/.test(m)) return m.slice(0, 2) + ' ' + m.slice(2, 6) + ' ' + m.slice(6);
@@ -1759,11 +1763,13 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       return out;
     }
     function pairKey(a, b) { return [a.mobile + '|' + a.name, b.mobile + '|' + b.name].sort().join('||'); }
-    function scan(clients, dismissed) {
+    function scanner(clients, dismissed) {
       var skip = {}; (dismissed || []).forEach(function (k) { skip[k] = 1; });
       var norms = clients.map(function (c) { return norm(c.name); });
-      var pairs = [], singles = [];
-      for (var i = 0; i < clients.length; i++) {
+      var pairs = [], singles = [], i = 0;
+      return function (ms) {                   // works for that many ms (none given: until it's done); null = not finished yet
+      for (var end = Date.now() + (ms || 1e9); i < clients.length; i++) {
+        if (Date.now() > end) return null;
         singleIssues(clients[i]).forEach(function (x) { x.client = clients[i]; singles.push(x); });
         for (var j = i + 1; j < clients.length; j++) {
           var iss = pairIssue(clients[i], clients[j], norms[i], norms[j]);
@@ -1772,7 +1778,9 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       }
       pairs.sort(function (x, y) { return x.level - y.level; });
       return { pairs: pairs, singles: singles };
+      };
     }
+    function scan(clients, dismissed) { return scanner(clients, dismissed)(); }
     /* for the add / edit form: anything this new name + number clashes with */
     function matchesFor(cand, clients, exceptRow, dismissed) {
       var skip = {}; (dismissed || []).forEach(function (k) { skip[k] = 1; });
@@ -1784,7 +1792,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       });
       return out.sort(function (x, y) { return x.level - y.level; });
     }
-    return { norm: norm, namesN: namesN, phones: phones, pairIssue: pairIssue, scan: scan, matchesFor: matchesFor, pairKey: pairKey, parseCell: parseCell, kind: kind };
+    return { norm: norm, namesN: namesN, phones: phones, pairIssue: pairIssue, scan: scan, scanner: scanner, matchesFor: matchesFor, pairKey: pairKey, parseCell: parseCell, kind: kind };
   })();
   /* DUPCHECK END */
 
@@ -1852,7 +1860,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       if (state && state.light) {                                   // the screen is already right
         if (state.result && state.result.clients) mergeClients(state.result.clients);
         if (state.result && state.result.refreshSoon) refreshSoon();
-        if (pendingQuick === 0) { stale = true; renderHeader(); keepCopy(); }
+        if (pendingQuick === 0) { allStale(); renderHeader(); keepCopy(); }
       }
       else if (pendingQuick === 0) apply(state);
       if (loud && state && state.result) toast(state.result.message);
@@ -1862,7 +1870,17 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       load();
     });
   }
-  var stale = false;
+  /* Tabs that are behind. The one on screen is redrawn at once, the others in quiet moments after it, so opening them doesn't wait either */
+  var stale = {}, DRAW = { today: function () { renderToday(); }, clients: function () { renderClients(); }, orders: function () { renderOrders(); } }, staleTimer = null;
+  function drawTab(t) { if (DRAW[t]) { delete stale[t]; DRAW[t](); } }
+  function allStale() {
+    Object.keys(DRAW).forEach(function (t) { stale[t] = 1; }); clearTimeout(staleTimer);
+    staleTimer = setTimeout(function next() {
+      if (openLists().length) { staleTimer = setTimeout(next, 120); return; }                    // the list on screen first
+      var on = activeTab(), t = Object.keys(DRAW).filter(function (x) { return stale[x] && x !== on; })[0]; if (!t || !S) return;
+      drawTab(t); staleTimer = setTimeout(next, 120);
+    }, 350);
+  }
   /* swap in fresh client records sent back by a quick save (no full reload needed) */
   function mergeClients(list) {
     list.forEach(function (nc) {
@@ -1885,9 +1903,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   function activeTab() { var a = document.querySelector('nav button[aria-selected="true"]'); return a ? a.dataset.tab : 'today'; }
   function renderVisible() {
     renderHeader();
-    var t = activeTab();
-    if (t === 'today') renderToday(); else if (t === 'clients') renderClients(); else if (t === 'orders') renderOrders();
-    stale = true;                       // the other tabs are redrawn when you open them
+    allStale(); drawTab(activeTab());
   }
   function shopKey(name, date, type) { return String(name).trim().toLowerCase() + '|' + date + '|' + (type || ''); }
   function localStatus(items, status) {
@@ -2028,8 +2044,8 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     Object.keys(cSel).forEach(function (k) { if (!ck[k]) delete cSel[k]; });
     $('nextDelivery').textContent = S.nextDelivery;
     $('loaded').textContent = 'Updated ' + S.loadedAt;
-    renderHeader(); renderToday(); renderClients(); renderControls();
-    if (fromKept) setTimeout(function () { renderDupBadge(); renderAcBadge(); }, 50); else { renderDupBadge(); renderAcBadge(); }      // opening: the lists first, these take longest
+    renderHeader(); allStale(); drawTab(activeTab()); renderControls();
+    dupLater(); if (fromKept) setTimeout(renderAcBadge, 50); else renderAcBadge();      // the lists first, these take longest
     mpSync();
   }
 
@@ -2080,7 +2096,8 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   function goToday(status, contact) { ui.tStatus = status; ui.tContact = contact || ''; ui.tDate = ''; ui.tSearch = $('tSearch').value = ''; goTab('today'); renderToday(); }
   function clearOFilters() { ui.oVeh = ''; ui.oSearch = $('oSearch').value = ''; ui.oWeek = ui.oDupOnly = ui.oMissOnly = ui.oGapOnly = ui.oAheadView = false; }
   function flashORow(ref) {
-    var row = document.querySelector('.orow[data-ref="' + ref.replace(/"/g, '\\"') + '"]');
+    allRows('oBody'); var row = document.querySelector('.orow[data-ref="' + ref.replace(/"/g, '\\"') + '"]');
+    [].forEach.call(document.querySelectorAll('.orow.flash'), function (r) { r.classList.remove('flash'); });
     if (row) { row.scrollIntoView({ block: 'center' }); row.classList.add('flash'); setTimeout(function () { row.classList.remove('flash'); }, 1600); }
   }
   function goOrder(ref, date) {                // the Order list, on that day, at that customer
@@ -2265,8 +2282,8 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   var curKey = '', curAt = -1, curMarked = false;     // the row picked with the arrow keys on Today
   function curRow() { return document.querySelector('#todayTable tr.cur'); }
   function showCur() {                         // after the list is redrawn: stay on that customer, or on the next one after marking it. Never slides to someone else by itself
-    var rows = document.querySelectorAll('#todayTable tbody tr'), i = -1;
     if (!curKey) return;
+    allRows('todayTable'); var rows = document.querySelectorAll('#todayTable tbody tr'), i = -1;
     Array.prototype.forEach.call(rows, function (r, n) { if (r.querySelector('[data-tsel]').dataset.tsel === curKey) i = n; });
     if (i === -1 && curMarked) i = Math.min(curAt, rows.length - 1);
     curMarked = false; setCur(rows, i);
@@ -2285,7 +2302,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     if (document.querySelector('.pop.show, .msgpop.show, .drawer.show, .sheet.show')) return;
     if (/^[1-5]$/.test(e.key)) { var nb = document.querySelectorAll('nav[role=tablist] button[data-tab]')[+e.key - 1]; if (nb) nb.click(); return; }
     if (activeTab() !== 'today') return;
-    var rows = document.querySelectorAll('#todayTable tbody tr');
+    if (/^Arrow(Up|Down)$/.test(e.key)) allRows('todayTable'); var rows = document.querySelectorAll('#todayTable tbody tr');
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (!rows.length) return; e.preventDefault(); setCur(rows, Math.max(0, Math.min(rows.length - 1, curAt + (e.key === 'ArrowDown' ? 1 : -1)))); if (t && t.blur && t !== document.body) t.blur(); return; }
     var row = curRow(); if (!row || (t && t.closest && t.closest('button, a'))) return;
     var b = { o: 'button[data-tone="Ordered"]', n: 'button[data-tone="No order"]', t: '.textto', enter: '.linkname' }[String(e.key).toLowerCase()], hit = b && row.querySelector(b);
@@ -2295,7 +2312,102 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   }
   document.addEventListener('keydown', panelKey);
 
+  /* ---------- drawing long lists ----------
+     A tap must never wait for rows further down. A redraw only touches the rows whose html changed (the rest stay as they are), and a list
+     that is new on screen shows its first rows at once and gets the others in small steps right after.
+     On a computer a long table is only drawn a few screens ahead of where it's scrolled to (tables are slow to lay out); a phone draws all of it.
+     A list is { id, body, keep: how many nodes before the rows, head, rows: [{ k, h, el }], left: rows still to draw }. */
+  var DRAW_FIRST = 30, LISTS = {}, LIST_TAB = { todayTable: 'today', clientTable: 'clients', oBody: 'orders' }, drawAt = 0, drawStep = 20, drawTimer = null, scrolled = {};
+  var AHEAD = 60, FULL = false;                // FULL: everything is needed (printing, the browser's own search)
+  function lazy(d) { return !FULL && d.table && window.innerWidth > 820; }
+  document.addEventListener('scroll', function (e) {
+    var t = activeTab(), x = e.target === document ? document.scrollingElement : e.target; if (!x || !x.contains || !DRAW[t]) return;
+    Object.keys(LISTS).forEach(function (id) { if (LIST_TAB[id] === t && x.contains($(id))) { scrolled[t] = x.scrollTop > 0; LISTS[id].forEach(ahead); } });
+  }, { capture: true, passive: true });
+  function ahead(d) {                          // the rows for where the table is scrolled to, and some more
+    if (!d.left.length || !lazy(d)) return;
+    var b = d.body.getBoundingClientRect(), one = b.height / d.rows.length || 50, need = Math.ceil((window.innerHeight - b.bottom) / one) + AHEAD; if (need > AHEAD / 2) { addRows(d, need); }
+  }
+  function spacer(d) {                         // keeps the scroll bar as long as the whole list
+    if (!d.table) return; var px = d.left.length && lazy(d) && d.one ? Math.round(d.left.length * d.one) + 'px' : ''; if (d.table.style.marginBottom !== px) d.table.style.marginBottom = px;
+  }
+  function everyRow() { FULL = true; allRows(Object.keys(LIST_TAB).filter(function (id) { return LIST_TAB[id] === activeTab(); })[0]); FULL = false; }
+  document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === 'f') everyRow(); });
+  window.addEventListener('beforeprint', everyRow);
+  function rowsAbove(d) {                      // a list that is scrolled keeps at least the rows down to the bottom of the screen, so it doesn't jump
+    if (!d.rows.length || !scrolled[LIST_TAB[d.id]]) return 0;
+    var b = d.body.getBoundingClientRect(); if (!b.height || b.top > window.innerHeight) return 0;
+    return Math.min(d.rows.length, Math.ceil(d.rows.length * (window.innerHeight - b.top) / b.height) + 8);
+  }
+  function makeRows(d, list) {                 // html -> rows, all in one go
+    if (!list.length) return;
+    var t = document.createElement(d.body.tagName); t.innerHTML = list.map(function (r) { return r.h; }).join('');
+    var n = t.children; list.forEach(function (r, i) { r.el = n[i]; r.box = r.el.querySelector('input[type=checkbox]'); });
+  }
+  function patchRows(d, rows, first) {         // rows: [[key, html]]; first: how many new ones may be drawn now. Gives back how many were
+    var old = {}, out = [], fresh = [], see = rowsAbove(d), i, r;
+    d.rows.forEach(function (x) { if (!old[x.k]) old[x.k] = x; });
+    for (i = 0; i < rows.length; i++) {
+      r = old[rows[i][0]];
+      if (r && r.h === rows[i][1] && !r.on) { r.on = true; if (r.box) r.box.checked = r.box.defaultChecked; out.push(r); continue; }
+      if (fresh.length >= first && i >= see) break;
+      r = { k: rows[i][0], h: rows[i][1] }; fresh.push(r); out.push(r);
+    }
+    d.left = rows.slice(i); makeRows(d, fresh);
+    d.rows.forEach(function (x) { if (!x.on) x.el.remove(); });
+    var at = d.body.childNodes[d.keep] || null, bit = null;
+    out.forEach(function (x) {
+      x.on = false;
+      if (x.el === at) { if (bit) { d.body.insertBefore(bit, at); bit = null; } at = at.nextSibling; return; }
+      if (at && at.nextSibling === x.el) { var gone = at; if (bit) { d.body.insertBefore(bit, at); bit = null; } at = x.el.nextSibling; gone.remove(); return; }      // that row has moved further down: it's put back when its turn comes
+      (bit = bit || document.createDocumentFragment()).appendChild(x.el);
+    });
+    if (bit) d.body.insertBefore(bit, at);
+    d.rows = out; spacer(d); if (d.left.length) drawSoon();
+    return fresh.length;
+  }
+  function drawSoon() { if (!drawTimer) { drawAt = Date.now(); drawTimer = setTimeout(drawMore, 16); } }
+  function openLists() {                       // lists with rows still to draw, the one on screen first
+    var l = [], rest = [], t = activeTab(); Object.keys(LISTS).forEach(function (id) { LISTS[id].forEach(function (d) { if (d.left.length && !(lazy(d) && d.rows.length >= DRAW_FIRST + AHEAD)) (LIST_TAB[id] === t ? l : rest).push(d); }); }); return l.concat(rest);
+  }
+  function drawMore() {
+    drawTimer = null; var late = Date.now() - drawAt - 16, l = openLists(); if (!l.length) return;
+    drawStep = Math.max(8, Math.min(120, late > 24 ? drawStep / 2 : late < 10 ? drawStep * 1.5 : drawStep) | 0);      // slower phones get smaller steps
+    addRows(l[0], drawStep); if (openLists().length) drawSoon(); else if (l[0].table && l[0].left.length) { var d = l[0], h = d.body.getBoundingClientRect().height; if (h) { d.one = h / d.rows.length; spacer(d); } }
+  }
+  function addRows(d, n) {
+    var more = d.left.splice(0, n).map(function (x) { return { k: x[0], h: x[1] }; }), bit = document.createDocumentFragment(); makeRows(d, more);
+    more.forEach(function (x) { bit.appendChild(x.el); d.rows.push(x); }); d.body.appendChild(bit); spacer(d);
+  }
+  function allRows(id) { (LISTS[id] || []).forEach(function (d) { if (d.left.length) addRows(d, d.left.length); }); }      // when the rest is needed right now
+  function drawTable(id, head, rows) {
+    var box = $(id), d = (LISTS[id] || [])[0];
+    if (!d || !box.contains(d.body)) {
+      box.innerHTML = '<table><thead></thead><tbody></tbody></table>';
+      d = { id: id, table: box.firstChild, body: box.querySelector('tbody'), hd: box.querySelector('thead'), keep: 0, head: '', rows: [], left: [] }; LISTS[id] = [d];
+    }
+    if (d.head !== head) d.hd.innerHTML = d.head = head; else { var a = d.hd.querySelector('input'); if (a) a.checked = a.defaultChecked; }
+    patchRows(d, rows, DRAW_FIRST);
+  }
+  /* the vans on the Order list: each card has a heading and its own rows. cards: { k, cls, head, rows } */
+  function drawCards(id, cards) {
+    var box = $(id), was = {}, now = [], room = DRAW_FIRST, side = box.clientWidth > 700;
+    (LISTS[id] || []).forEach(function (d) { if (d.body.parentNode === box) was[d.k] = d; });
+    cards.forEach(function (c) {
+      var d = was[c.k];
+      if (!d) { d = { id: id, k: c.k, body: document.createElement('div'), keep: 1, head: '', rows: [], left: [] }; d.body.appendChild(document.createElement('div')); }
+      if (d.body.className !== c.cls) d.body.className = c.cls;
+      if (d.head !== c.head) { var t = document.createElement('div'); t.innerHTML = d.head = c.head; d.body.replaceChild(t.firstChild, d.body.firstChild); }
+      now.push(d); d.next = c.rows;
+    });
+    var at = null; [].slice.call(box.childNodes).forEach(function (n) { if (!now.some(function (d) { return d.body === n; })) n.remove(); });
+    now.forEach(function (d) { var n = at ? at.nextSibling : box.firstChild; if (n !== d.body) box.insertBefore(d.body, n); at = d.body; });
+    LISTS[id] = now;
+    now.forEach(function (d) { var n = patchRows(d, d.next, side ? 20 : room); d.next = null; room = Math.max(0, room - n - (d.left.length ? DRAW_FIRST : 0)); });      // side by side: the top of every van; on a phone they're below each other
+  }
+
   /* ---------- Today ---------- */
+  var tShown = [], cShown = [];                // the keys of everyone in the list, also those still to be drawn
   function renderToday() {
     var cnt = function (f) { return S.today.filter(f).length; };
     var tabs = [['Waiting', 'Waiting', function (t) { return t.status === 'Waiting'; }],
@@ -2341,7 +2453,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     var manual = function (t) { return t.status !== 'Waiting' || t.paused ? 2 : t.contact === 'Call' ? 0 : t.contact === 'WhatsApp' ? 1 : 2; };
     rows = rows.map(function (t, i) { return [dmyDate(t.date).getTime() || 0, manual(t), i, t]; })
       .sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; }).map(function (x) { return x[3]; });
-    $('tShowing').textContent = 'Showing ' + rows.length + ' of ' + S.today.length;
+    $('tShowing').textContent = 'Showing ' + rows.length + ' of ' + S.today.length; tShown = rows.map(tKey);
     $('todayTable').className = '';
     if (!rows.length) {
       $('todayTable').innerHTML = '<div class="empty">' + (S.today.length ? (ui.tStatus === 'Replied - check' && !q && !ui.tContact && !ui.tDate ? 'No replies left to check. ✓' : ui.tStatus === 'Waiting' && !q && !ui.tContact && !ui.tDate ? 'Nobody left to chase. ✓' : 'Nothing matches these filters.') + '<div style="margin-top:12px">' +
@@ -2349,10 +2461,9 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
         'The list is empty. It builds itself at about 5am.<div style="margin-top:12px"><button type="button" class="btn" data-go="rebuild">Build today\'s list now</button></div>') + '</div>';
     } else {
       var allSel = rows.every(function (t) { return tSel[tKey(t)]; });
-      $('todayTable').innerHTML = '<table><thead><tr>' +
+      drawTable('todayTable', '<tr>' +
         '<th class="cb"><input type="checkbox" id="tAll" aria-label="Select all shown"' + (allSel ? ' checked' : '') + '></th>' +
-        '<th>Delivery</th><th>Client</th><th>Status</th><th>Reply</th><th></th></tr></thead><tbody>' +
-        rows.map(function (t) {
+        '<th>Delivery</th><th>Client</th><th>Status</th><th>Reply</th><th></th></tr>', rows.map(function (t) {
           var k = tKey(t), s = !!tSel[k];
           var btns = '';
           if (t.status === 'Waiting' && !t.paused && t.contact === 'Call') btns += '<button class="btn small call" data-noanswer="' + esc(k) + '" title="Called, no answer – counts an attempt">No answer</button>';
@@ -2363,7 +2474,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
           if (t.status === 'Replied - check') btns += '<button class="btn small" data-tone="Waiting" data-k="' + esc(k) + '" title="Reply doesn\'t answer this day – back to Waiting so they\'re asked again">Ask again</button>';
           if (t.autoTick) btns += '<button class="btn small" data-tone="Replied - check" data-k="' + esc(k) + '" title="Ticked automatically from their reply – undo puts it back to Replied for you to check">Undo</button>';
           else if (t.status === 'Ordered' || t.status === 'No order') btns += '<button class="btn small" data-tone="Waiting" data-k="' + esc(k) + '" title="Undo – back to Waiting">Undo</button>';
-          return '<tr class="' + (s ? 'sel' : '') + '"><td class="cb"><input type="checkbox" data-tsel="' + esc(k) + '"' + (s ? ' checked' : '') + ' aria-label="Select ' + esc(t.name) + '"></td>' +
+          return [k, '<tr class="' + (s ? 'sel' : '') + '"><td class="cb"><input type="checkbox" data-tsel="' + esc(k) + '"' + (s ? ' checked' : '') + ' aria-label="Select ' + esc(t.name) + '"></td>' +
             '<td class="num">' + (t.type ? '<span class="tag special" style="margin:0 0 2px" title="Special order text – sent ' + esc(dayName(t.date)) + '">' + esc(t.list || 'special') + '</span><div class="sub">' : '') + esc(dayName(t.date)) + ' ' + esc(t.date.slice(0, 5)) + (t.type ? '</div>' : '') +
               (!t.type && runMap[dayName(t.date) + '|' + t.name.trim().toLowerCase()] ? '<div>' + runMap[dayName(t.date) + '|' + t.name.trim().toLowerCase()].map(function (x) { return '<button type="button" class="runtag" data-go="' + esc(x[0] + t.date + '|' + x[1]) + '" title="Show on the Order list">' + esc(x[2]) + '</button>'; }).join(' ') + '</div>' : '') + '</td>' +
             '<td><div class="name"><button class="linkname" data-week="' + esc(t.mobile + '|' + t.name) + '" title="Open this week for ' + esc(t.name) + '">' + esc(t.name) + '</button>' + (t.paused ? (function () { var c = cMap[t.mobile + '|' + t.name]; if (c && !c.until && c.schedule !== 'Paused') c = S.clients.filter(function (x) { return x.until && x.schedule !== 'Paused' && x.name.trim().toLowerCase() === t.name.trim().toLowerCase(); })[0] || c; return c && c.until && c.schedule !== 'Paused'
@@ -2373,9 +2484,9 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
             '<td><span class="pill p-' + statusClass(t.status) + '">' + esc(statusLabel(t.status)) + '</span>' +
               (t.autoTick ? '<span class="tag autotick" title="Ticked automatically from their reply – check it reads right">auto from reply</span>' : '') + triesLine(t) +
               (t.guess && t.status === 'Replied - check' ? '<span class="guess">looks like ' + (t.guess === 'P' ? 'an order' : 'no order') + ' – one click to confirm</span>' : '') + '</td>' +
-            '<td>' + (t.reply ? '<div class="reply" title="' + esc(t.reply) + '">' + esc(t.reply) + '</div><div class="sub">' + esc(String(t.replyTime).replace(' · auto', '')) + '</div>' : '<span class="sub">–</span>') + '</td>' +
-            '<td class="actions">' + btns + '</td></tr>';
-        }).join('') + '</tbody></table>';
+            '<td' + (t.reply ? '' : ' class="nil"') + '>' + (t.reply ? '<div class="reply" title="' + esc(t.reply) + '">' + esc(t.reply) + '</div><div class="sub">' + esc(String(t.replyTime).replace(' · auto', '')) + '</div>' : '<span class="sub">–</span>') + '</td>' +
+            '<td class="actions">' + btns + '</td></tr>'];
+        }));
     }
     var n = Object.keys(tSel).length;
     $('tBulk').classList.toggle('show', n > 0);
@@ -2388,10 +2499,12 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     return '<div class="sub stline">' + t.texts + ' ' + w + (t.lastSent ? ' · ' + esc(String(t.lastSent).slice(-5)) : '') + '</div>';
   }
   function noteFor(t) { var c = S.clients.filter(function (x) { return x.mobile === t.mobile && x.name === t.name; })[0]; return c && c.notes ? '<div class="sub">' + esc(c.notes) + '</div>' : ''; }
+  var DAY_OF = {};                             // worked out once per date
   function dayName(dmy) {
+    if (DAY_OF[dmy]) return DAY_OF[dmy];
     var m = String(dmy).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
     if (!m) return '';
-    return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(+m[3], +m[2] - 1, +m[1]).getDay()];
+    return DAY_OF[dmy] = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(+m[3], +m[2] - 1, +m[1]).getDay()];
   }
   /* A customer on more than one day / run this week: Ordered / No order asks which day it's for */
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -2493,18 +2606,17 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   }
   function renderClients() {
     var rows = clientRows();
-    $('cShowing').textContent = 'Showing ' + rows.length + ' of ' + S.clients.length;
+    $('cShowing').textContent = 'Showing ' + rows.length + ' of ' + S.clients.length; cShown = rows.map(cKey);
     $('clientTable').className = '';
     if (!rows.length) {
       $('clientTable').innerHTML = '<div class="empty">' + (S.clients.length ? 'No clients match these filters.' : 'No clients yet – press “+ Add client”.') + '</div>';
     } else {
       var allSel = rows.every(function (c) { return cSel[cKey(c)]; });
-      $('clientTable').innerHTML = '<table><thead><tr>' +
+      drawTable('clientTable', '<tr>' +
         '<th class="cb"><input type="checkbox" id="cAll" aria-label="Select all shown"' + (allSel ? ' checked' : '') + '></th>' +
-        '<th>Client</th><th>Delivers</th><th>Last delivery</th><th>Notes</th><th></th></tr></thead><tbody>' +
-        rows.map(function (c) {
+        '<th>Client</th><th>Delivers</th><th>Last delivery</th><th>Notes</th><th></th></tr>', rows.map(function (c) {
           var k = cKey(c), s = !!cSel[k], paused = c.schedule === 'Paused' || !!c.until;
-          return '<tr class="' + (s ? 'sel' : '') + '"><td class="cb"><input type="checkbox" data-csel="' + esc(k) + '"' + (s ? ' checked' : '') + ' aria-label="Select ' + esc(c.name) + '"></td>' +
+          return [k, '<tr class="' + (s ? 'sel' : '') + '"><td class="cb"><input type="checkbox" data-csel="' + esc(k) + '"' + (s ? ' checked' : '') + ' aria-label="Select ' + esc(c.name) + '"></td>' +
             '<td><div class="name"><button class="linkname" data-week="' + esc(cKey(c)) + '" title="Open this week for ' + esc(c.name) + '">' + esc(c.name) + '</button>' + (c.contact === 'Call' ? '<span class="tag call">call</span>' : c.contact === 'WhatsApp' ? '<span class="tag wa">WhatsApp</span>' : '') + (c.special || []).map(function (n) { return '<span class="tag special" title="Gets the ' + esc(n) + ' special order text">' + esc(n) + '</span>'; }).join('') + '</div><div class="sub">' + esc(fmtMobile(c.mobile)) + '</div></td>' +
             '<td>' + (c.until && c.schedule !== 'Paused' && (c.pauses || []).length > 1 ? schedText(c) + '<div>' + c.pauses.map(function (p) { return '<span class="tag away" style="margin:2px 4px 0 0" title="Closed – starts and ends by itself">away ' + (p.from ? esc(dayName(p.from)) + ' ' + esc(p.from.slice(0, 5)) : 'now') + ' – ' + esc(dayName(p.until)) + ' ' + esc(p.until.slice(0, 5)) + '</span>'; }).join('') + '</div>'
               : c.until && c.from && c.schedule !== 'Paused' ? schedText(c) + '<div><span class="tag away" style="margin:2px 0 0" title="Booked ahead – starts and ends by itself">away ' + esc(dayName(c.from)) + ' ' + esc(c.from.slice(0, 5)) + ' – ' + esc(dayName(c.until)) + ' ' + esc(c.until.slice(0, 5)) + '</span></div>'
@@ -2513,8 +2625,8 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
             '<td class="num">' + esc(c.last || '–') + '</td>' +
             '<td class="sub" style="max-width:200px">' + esc(c.notes) + '</td>' +
             '<td class="actions"><button class="btn small" data-cpause="' + esc(k) + '">' + (c.until && (c.from || (c.pauses || []).length > 1) && c.schedule !== 'Paused' ? 'Cancel pause' + ((c.pauses || []).length > 1 ? 's' : '') : paused ? 'Resume' : 'Pause…') + '</button>' +
-            '<button class="btn small" data-cedit="' + esc(k) + '">Edit</button></td></tr>';
-        }).join('') + '</tbody></table>';
+            '<button class="btn small" data-cedit="' + esc(k) + '">Edit</button></td></tr>'];
+        }));
     }
     var n = Object.keys(cSel).length;
     $('cBulk').classList.toggle('show', n > 0);
@@ -2647,7 +2759,6 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     renderSpecial();
     renderSpecialSelects();
     renderRunsheet();
-    renderOrders();
     if ($('rsDrawer').classList.contains('show')) renderRsCheck();
   }
   /* ---------- special order texts (one per special order line) ---------- */
@@ -2774,8 +2885,11 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       '<span class="sub">–</span>';
   }
   var fDaysPicked = [], fSchedule = 'Set days';
+  var formNo = 0;                              // which client form is on screen: a save that fails only brings back its own
+  var saving = {};                             // clients on their way to the sheet (by row): opening one now would show how it was before
   function openEditor(c) {
-    editing = c || null;
+    if (c && saving[c.row]) { toast('Still saving ' + c.name + ', one moment…'); return; }
+    editing = c || null; formNo++;
     $('dTitle').textContent = c ? 'Edit ' + c.name : 'Add client';
     $('fName').value = c ? c.name : '';
     $('fId').value = c ? (c.id || '') : '';
@@ -2834,11 +2948,18 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   function disarm(b) { b.classList.remove('armed'); b.textContent = 'Delete'; b.dataset.armed = ''; }
 
   /* ---------- duplicate check ---------- */
-  var dupCache = { sig: null, res: null };
+  var dupCache = { sig: null, res: null }, dupTimer = null;
+  function dupSig() { return JSON.stringify([S.clients.map(function (c) { return [c.row, c.name, c.mobile, c.raw, c.contact, c.schedule, c.days, c.every]; }), S.notDuplicates]); }
   function dupScan() {
-    var sig = JSON.stringify([S.clients.map(function (c) { return [c.row, c.name, c.mobile, c.raw, c.contact, c.schedule, c.days, c.every]; }), S.notDuplicates]);
+    var sig = dupSig();
     if (dupCache.sig !== sig) dupCache = { sig: sig, res: DUP.scan(S.clients, S.notDuplicates) };
     return dupCache.res;
+  }
+  /* The number on the button. Comparing every client with every other takes a while, so it's done a little at a time while nothing else needs the screen */
+  function dupLater() {
+    clearTimeout(dupTimer); var sig = dupSig(); if (dupCache.sig === sig || $('dupDrawer').classList.contains('show')) { renderDupBadge(); return; }
+    var work = DUP.scanner(S.clients.slice(), S.notDuplicates);
+    dupTimer = setTimeout(function next() { var r = work(8); if (!r) { dupTimer = setTimeout(next, 30); return; } dupCache = { sig: sig, res: r }; if (dupSig() === sig) renderDupBadge(); else dupLater(); }, 300);
   }
   function renderDupBadge() {
     var r = dupScan(), n = r.pairs.filter(function (p) { return p.level <= 2; }).length + r.singles.filter(function (x) { return x.level <= 2; }).length;
@@ -3442,10 +3563,12 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     $('oAheadCount').textContent = later.length;
     $('oAheadBtn').style.display = later.length || ui.oAheadView ? '' : 'none';
     $('oAheadBtn').setAttribute('aria-pressed', !!ui.oAheadView);
+    document.querySelectorAll('.tmenu').forEach(function (m) { m.classList.toggle('on', !!m.querySelector('[aria-pressed=true], input:checked')); });      // a filter inside is on
     if (ui.oAheadView) { renderAheadList(later); return; }
     if (ui.oWeek && q) { renderWeekSearch(rows, q, vehicles); return; }
     var noTT = day && !ttCovers(day) && dayRows.some(function (r) { return !r.oo && !r.x && !noText(r); });
-    $('oBody').innerHTML = (noTT ? '<div class="gapday">✉ <b>Nobody on ' + esc(day) + ' gets the order text:</b> no line in Controls → Sending → Text times has <b>' + esc(day) + '</b> ticked under “Clients delivering on”. Tick ' + esc(day) + ' on a text time and save.<button type="button" class="btn small" data-go="texttimes">Open Text times</button></div>' : '') + showVeh.map(function (v) {
+    var cards = noTT ? [{ k: '!', cls: 'ct', rows: [], head: '<div class="gapday">✉ <b>Nobody on ' + esc(day) + ' gets the order text:</b> no line in Controls → Sending → Text times has <b>' + esc(day) + '</b> ticked under “Clients delivering on”. Tick ' + esc(day) + ' on a text time and save.<button type="button" class="btn small" data-go="texttimes">Open Text times</button></div>' }] : [];
+    showVeh.forEach(function (v) {
       var list = dayRows.filter(function (r) { return r.vehicle === v; });
       var eff = list.map(function (r) { return { r: r, e: effMark(r, ui.oDate, tm, mm) }; });
       var ticked = eff.filter(function (x) { return x.e.m === 'P' || x.e.m === 'W' || x.e.m === 'WT' || x.e.m === 'M'; }).length;
@@ -3461,9 +3584,9 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
         return oMatch(x.r, q, ui.oDate);
       });
       shown += vis.length;
-      if (!list.length || ((ui.oDupOnly || ui.oMissOnly || ui.oGapOnly) && !vis.length)) return '';
-      return '<div class="ovan"><div class="vh"><b>' + esc(v) + '</b><span class="sub" title="Order-only customers count once ticked">' + ticked + ' / ' + total + ' ticked</span>' + '<span class="wc" title="Standing orders (W and WT together) on this run today: ' + nW + ' W, ' + nWT + ' WT">W/WT ' + (nW + nWT) + '</span>' + (npaused ? '<span class="pc">⏸ ' + npaused + ' paused</span>' : '') + '<div class="bar"><i style="width:' + (total ? Math.round(ticked * 100 / total) : 0) + '%"></i></div></div>' +
-        (vis.length ? vis.map(function (x) {
+      if (!list.length || ((ui.oDupOnly || ui.oMissOnly || ui.oGapOnly) && !vis.length)) return;
+      cards.push({ k: 'v' + v, cls: 'ovan' + (vis.length ? '' : ' nohit'), head: '<div class="vh"><b>' + esc(v) + '</b><span class="sub" title="Order-only customers count once ticked">' + ticked + ' / ' + total + ' ticked</span>' + '<span class="wc" title="Standing orders (W and WT together) on this run today: ' + nW + ' W, ' + nWT + ' WT">W/WT ' + (nW + nWT) + '</span>' + (npaused ? '<span class="pc">⏸ ' + npaused + ' paused</span>' : '') + '<div class="bar"><i style="width:' + (total ? Math.round(ticked * 100 / total) : 0) + '%"></i></div></div>',
+        rows: vis.length ? vis.map(function (x) {
           var r = x.r, e = x.e, done = e.m === 'P' || e.m === 'W' || e.m === 'WT' || e.m === 'M';
           var hint = '';
           var rq = function (t) { var x = String(t.reply || '').replace(/^\(other contact [^)]*\)\s*/, ''); return '“' + esc(x.length > 28 ? x.slice(0, 27) + '…' : x) + '”'; };
@@ -3478,7 +3601,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
           if (gp) missH += '<div><button class="gaptag" data-ogap="' + esc(r.ref) + '" title="' + (gp.add ? 'Click to add ' + esc(r.day) + ' to their delivery days in Clients' : gp.tt ? 'Click to open Controls → Sending → Text times' : 'Click to open them in Clients') + '">✉ Won\'t be texted for ' + esc(r.day) + ': ' + esc(gp.why) + ' – ' + (gp.add ? 'add ' + esc(r.day) : gp.tt ? 'set text times' : 'edit') + '</button></div>';
           var others = dups.byRef[r.ref], pz = pausedOn(r, ui.oDate), away = !!pz && pz !== 'Paused';
           var dupH = others ? '<div><span class="duptag" title="Listed more than once on this day">⚠ also ' + esc(others.map(function (o) { return o.vehicle === r.vehicle ? 'this run #' + (o.seq || '–') : o.vehicle + ' #' + (o.seq || '–'); }).join(', ')) + '</span></div>' : '';
-          return '<div class="orow' + (done ? ' done' : '') + (r.oo ? ' oo' : '') + (others ? ' dup' : '') + (e.off ? ' moff' : '') + (away || e.m === 'NO' || e.m === 'S' ? ' paused' : (e.m === 'P' || e.m === 'W' || e.m === 'WT' || e.m === 'M' ? ' m-' + e.m : '')) + '" data-ref="' + esc(r.ref) + '">' +
+          return [r.ref, '<div class="orow' + (done ? ' done' : '') + (r.oo ? ' oo' : '') + (others ? ' dup' : '') + (e.off ? ' moff' : '') + (away || e.m === 'NO' || e.m === 'S' ? ' paused' : (e.m === 'P' || e.m === 'W' || e.m === 'WT' || e.m === 'M' ? ' m-' + e.m : '')) + '" data-ref="' + esc(r.ref) + '">' +
             '<button class="tick" data-otick="' + esc(r.ref) + '"' + (r.w ? (e.m === 'S' || e.m === 'NO' ? ' title="Back to standing order (' + (r.wt ? 'WT' : 'W') + ')"' : e.m === 'P' ? ' title="Next: no order this run"' : ' title="Next: adjusted order confirmed (P)"') : ' title="' + (e.m === 'P' ? 'Next: no order (NO)' : e.m === 'NO' || e.m === 'S' ? 'Next: clear' : 'Next: ordered (P)') + '"') + '>' + (done ? '✓' : '') + '</button>' +
             '<span class="sq">' + esc(r.seq || '–') + '</span>' +
             '<div class="nm"><div class="nl"><b data-ocard="' + esc(r.ref) + '" role="button" tabindex="0" title="Open ' + esc(r.name) + '">' + esc(r.name) + '</b>' +
@@ -3496,10 +3619,11 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
               '</div>' +
               (r.notes ? '<button class="onote" ' + (r.x ? 'data-omenu="' + esc(r.ref) + '" title="Note for this delivery"' : 'data-onote="' + esc(r.ref) + '" data-nk="keep" title="Kept note – every week, all their runs"') + '>📌 ' + esc(r.notes) + '</button>' : '') + (runNote(r.ref, ui.oDate) ? (function () { var dn = runNoteDone(r.ref, ui.oDate); return '<div class="rnwrap"><button class="onote run' + (dn ? ' done' : '') + '" data-ondone="' + esc(r.ref) + '" title="' + (dn ? 'Entered ' + esc(dn) + ' – click to undo' : 'Click once it\'s entered in the order system') + '">' + (dn ? '✅ ' : '📝 ') + esc(runNote(r.ref, ui.oDate)) + (dn ? ' <b>· entered</b>' : '') + '</button><button class="rnedit" data-onote="' + esc(r.ref) + '" data-nk="run" title="Edit this day\'s note">✎</button></div>'; })() : '') + dupH + missH + '</div>' +
             '<button class="mk ' + (e.m || 'none') + '" data-omenu="' + esc(r.ref) + '" title="Change">' + (e.m || '–') + '</button>' +
-            '<button class="more" data-omenu="' + esc(r.ref) + '" aria-label="More">⋯</button></div>';
-        }).join('') : '<div class="orow"><span></span><span></span><span class="sub">Nothing to show</span></div>') + '</div>';
-    }).join('') || '<div class="sub">No runs on this day.</div>';
-    $('oShowing').textContent = shown + ' shown';
+            '<button class="more" data-omenu="' + esc(r.ref) + '" aria-label="More">⋯</button></div>'];
+        }) : [['', '<div class="orow"><span></span><span></span><span class="sub">Nothing to show</span></div>']] });
+    });
+    if (cards.length) drawCards('oBody', cards); else $('oBody').innerHTML = '<div class="sub">No runs on this day.</div>';
+    $('oShowing').textContent = shown + ' shown'; $('oBody').classList.toggle('hits', shown > 0);
   }
   /* ---------- Extra deliveries: one date only, fitted between the stops already on a run ---------- */
   var X_CACHE = { src: null, rows: [] };
@@ -4205,7 +4329,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     var top = $('mpList').scrollTop;
     $('mpList').innerHTML = (one ? '' : '<div class="sub mphint">Show one run on its own to change its order.</div>') + mp.runs.map(function (R) {
       return (one ? '' : '<div class="mpvh"><span class="mpdot" style="background:' + R.col + '"></span>' + esc(R.name) + ' <small>' + R.L.length + ' stop' + (R.L.length === 1 ? '' : 's') + (R.t ? ' · ' + mpHm(R.t.min) + ' · ' + R.t.km.toFixed(0) + ' km' : '') + '</small></div>') + R.L.map(function (s, i) { var a = i ? R.L[i - 1].p : depotPt(); return mpRow(s, a ? kmBetween(a, s.p).toFixed(1) + ' km' : '', one, nums[s.k], R.col); }).join('');
-    }).join(''); $('mpList').scrollTop = top;
+    }).join(''); $('mpList').scrollTop = top; [].forEach.call($('mpList').querySelectorAll('.mpvh'), function (x) { if (x.previousElementSibling) x.previousElementSibling.classList.add('mpend'); });      // the line along the stops ends there
   }
   function mpRow(s, km, grip, num, col) {
     var pick = !!mp.pick[s.r.ref], nm = esc(s.r.name);
@@ -4536,6 +4660,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   function patchORow(ref) {
     var el = document.querySelector('.orow[data-ref="' + String(ref).replace(/"/g, '\\"') + '"]'), r = routeByRef(ref);
     if (!el || !r) return false;
+    (LISTS.oBody || []).forEach(function (d) { d.rows.forEach(function (x) { if (x.k === ref) x.h = ''; }); });      // changed by hand below: the next redraw makes it again
     var e = effMark(r, ui.oDate, todayStatusMap(), marksMap()), pz = pausedOn(r, ui.oDate), away = !!pz && pz !== 'Paused';
     var done = e.m === 'P' || e.m === 'W' || e.m === 'WT' || e.m === 'M';
     ['done', 'paused', 'm-P', 'm-W', 'm-WT', 'm-M', 'moff'].forEach(function (c) { el.classList.remove(c); });
@@ -5437,7 +5562,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     var b = e.target.closest('button[data-tab]'); if (!b) return;
     document.querySelectorAll('nav button').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
     document.querySelectorAll('main section').forEach(function (s) { s.classList.toggle('active', s.id === 'tab-' + b.dataset.tab); });
-    if (stale) { var t = b.dataset.tab; if (t === 'today') renderToday(); else if (t === 'clients') renderClients(); else if (t === 'orders') renderOrders(); }
+    if (S && stale[b.dataset.tab]) drawTab(b.dataset.tab);
   });
   $('refresh').onclick = function () { load().then(function (ok) { if (ok !== false) toast('Up to date'); }); };
   function setAuto(on) { quick(function () { S.settings.autoSending = on; }, 'uiSaveSettings', { autoSending: on }); }
@@ -5501,8 +5626,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   $('todayTable').addEventListener('change', function (e) {
     var t = e.target;
     if (t.id === 'tAll') {
-      var shown = Array.prototype.map.call(document.querySelectorAll('[data-tsel]'), function (x) { return x.dataset.tsel; });
-      shown.forEach(function (k) { if (t.checked) tSel[k] = 1; else delete tSel[k]; });
+      tShown.forEach(function (k) { if (t.checked) tSel[k] = 1; else delete tSel[k]; });
       renderToday();
     } else if (t.dataset.tsel) { if (t.checked) tSel[t.dataset.tsel] = 1; else delete tSel[t.dataset.tsel]; renderToday(); }
   });
@@ -5625,8 +5749,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   $('clientTable').addEventListener('change', function (e) {
     var t = e.target;
     if (t.id === 'cAll') {
-      var shown = Array.prototype.map.call(document.querySelectorAll('[data-csel]'), function (x) { return x.dataset.csel; });
-      shown.forEach(function (k) { if (t.checked) cSel[k] = 1; else delete cSel[k]; });
+      cShown.forEach(function (k) { if (t.checked) cSel[k] = 1; else delete cSel[k]; });
       renderClients();
     } else if (t.dataset.csel) { if (t.checked) cSel[t.dataset.csel] = 1; else delete cSel[t.dataset.csel]; renderClients(); }
   });
@@ -5957,16 +6080,21 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       $('fSave').textContent = 'Save anyway';
       return;
     }
-    $('fSave').disabled = true;
-    var shop0 = editing ? editing.name.trim().toLowerCase() : '';
+    /* The form closes straight away and the sheet is updated behind it. If that fails, the form comes back as it was, with the reason */
+    var shop0 = editing ? editing.name.trim().toLowerCase() : '', was = editing, form = ++formNo, who = String(c.name).trim();
+    $('fSave').textContent = 'Save'; closeEditor(); toast('Saving ' + who + '…'); if (was) saving[was.row] = 1;
     callRetry('uiSaveClient', [c, LIGHT], 0).then(function (state) {
+      if (was) delete saving[was.row];
       if (S.routes) c.addresses.forEach(function (a) { if ('parking' in a) parkLocal({ address: String(a.address).trim(), suburb: String(a.suburb).trim(), id: c.id, name: String(c.name).trim() }, parkRead(a.parking).v); if ('access' in a) accLocal({ address: String(a.address).trim(), suburb: String(a.suburb).trim(), id: c.id, name: String(c.name).trim() }, accRead(a.access).v); if ('qr' in a) qrLocal({ address: String(a.address).trim(), suburb: String(a.suburb).trim(), id: c.id, name: String(c.name).trim() }, a.qr); });
-      $('fSave').disabled = false; $('fSave').textContent = 'Save'; closeEditor();
       if (shop0 && S.routes) { var by = {}; moves.forEach(function (m) { by[aKey(m.from)] = m.to; }); addrSwap(shop0, function (s, n, a, b) { return s === shop0 ? by[aKey({ address: a, suburb: b })] : null; }, c.addresses); }      // the Order list and map follow at once
       if (state.light && state.result.clients) { mergeClients(state.result.clients); refreshSoon(); }
       else if (state.light) load(); else apply(state);
       toast(state.result.message);
-    }).catch(function (e) { $('fSave').disabled = false; $('fSave').textContent = 'Save'; $('fErr').textContent = errText(e) + ' – nothing was saved, press Save again.'; });
+    }).catch(function (e) {
+      if (was) delete saving[was.row];
+      if (form !== formNo) { toast(who + ' wasn\'t saved: ' + errText(e) + ' Please make that change again.', true, 'OK', function () {}); clearTimeout(toastTimer); return; }      // another form is open by now: this stays until it's read
+      editing = was; $('fErr').textContent = errText(e) + ' – nothing was saved, press Save again.'; $('toast').className = 'toast'; $('scrim').classList.add('show'); $('drawer').classList.add('show');
+    });
   };
   $('fAhead').onclick = function () { var ac = editing; if (ac) openAhead({ ref: '', name: ac.name, id: ac.id || '', shop: ac.name.trim().toLowerCase() }, this); };
   $('fDelete').onclick = function () {
@@ -6614,7 +6742,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
     };
     /* the bar and buttons follow whatever the panel has just drawn */
     var due = 0, later = function () { if (!due) due = setTimeout(function () { due = 0; sync(); }, 0); }, seen = new MutationObserver(later);
-    ['oBody', 'todayTable', 'clientTable', 'hdrAutoTxt', 'qText'].forEach(function (id) { seen.observe($(id), { childList: true, subtree: id === 'qText' || id === 'hdrAutoTxt' }); });
+    ['oBody', 'todayTable', 'clientTable', 'hdrAutoTxt', 'qText'].forEach(function (id) { seen.observe($(id), { childList: true, subtree: true }); });
     D.addEventListener('click', later); D.addEventListener('change', later);
     sync();
   }
@@ -6667,8 +6795,9 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   };
   window.__messages.stay = function () { from = null; };
   window.__messages.label = function () { return from ? D.querySelector('body > nav [data-tab=' + from.tab + ']').firstChild.textContent : ''; };
-  function callButtons() {                       // Today and Clients: the number under the name becomes the button
-    D.querySelectorAll('#todayTable [data-week], #clientTable [data-week]').forEach(function (b) {
+  function callButtons(seen) {                   // Today and Clients: the number under the name becomes the button, on rows just drawn
+    var rows = []; seen.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.querySelectorAll) [].push.apply(rows, n.querySelectorAll('[data-week]')); }); });
+    rows.forEach(function (b) {
       var cell = b.closest('td'), k = b.dataset.week, i = k.indexOf('|'), m = k.slice(0, i), old = cell.querySelector('.name + .sub, .name + a.phone');
       if (old && dial(m)) old.replaceWith(contact(m, k.slice(i + 1)));
     });
@@ -6682,7 +6811,14 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
   }
   window.__messages.canCall = function (m) { return !!dial(m); };
   window.__messages.call = function (m) { var a = callLink(m, ''); a.hidden = true; D.body.appendChild(a); a.click(); a.remove(); };
+  /* What's open, as classes on the page. These were :has() rules, but those make the browser look through every row again at every change, so each tap got slower */
+  function openNow() {
+    var on = D.getElementsByClassName('show'), any = function (s) { return [].some.call(on, function (x) { return x.matches(s); }); }, set = function (c, v) { if (D.body.classList.contains(c) !== v) D.body.classList.toggle(c, v); };
+    set('over', any('.sheet, .pop, .msgpop')); set('indrawer', any('.drawer')); set('wheel', any('#wheelPop')); set('inmsgs', msgOpen());
+  }
   function calls() {
+    D.querySelectorAll('.drawer .row > .switch + label').forEach(function (x) { x.parentNode.classList.add('sw'); });
+    new MutationObserver(openNow).observe(D.body, { attributes: true, attributeFilter: ['class'], subtree: true }); openNow();
     D.querySelector('body > nav').addEventListener('click', function () { var w = msgWin(); if (w && w.cameFrom) w.cameFrom(''); });
     $('omDay').insertAdjacentHTML('beforebegin', '<div id="omCall"></div>');
     D.addEventListener('click', function (e) { var b = e.target.closest('[data-omenu]'); if (b) menuCalls(b.dataset.omenu); }, true);
@@ -6692,7 +6828,7 @@ body:has(#wheelPop.show) #veil { background: none !important; }   /* so the app 
       var p = x.textContent.split(' · '); if (!dial(p[0])) return;
       x.textContent = p.length > 1 ? p.slice(1).join(' · ') : ''; x.insertBefore(contact(p[0], 'this client'), x.firstChild);
     }); o.observe($('wkSub'), { childList: true });
-    var t = new MutationObserver(callButtons); t.observe($('todayTable'), { childList: true }); t.observe($('clientTable'), { childList: true });
+    var t = new MutationObserver(callButtons); t.observe($('todayTable'), { childList: true, subtree: true }); t.observe($('clientTable'), { childList: true, subtree: true });
   }
 
   /* ---------- the panel itself ---------- */
