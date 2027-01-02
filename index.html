@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Order Chaser</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-7WwwdXFKY/6DaeZvxSi9s49+E/E2F7n/wsgIe42psBQ=' 'sha256-mf/2kVK1IEQjTN6bSBEvW5SBuKq1enuMLZOZjOez/ng='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2VauwL5tMEtxrVdskEN3HcwKN+v8MSTyJf8dx/mLBuM=' 'sha256-O9+K/eNJpTfRWGzhQWV9HmzqKRS3RPKYyd6kNcxmUMI=' 'sha256-OtrUBBPwFu1tVCdMCvCWZeFhz5JZI9RqrRvvKPOZxh4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d2f29">
@@ -461,6 +461,8 @@
   #mpPics, #mpLines, #mpPins { position: absolute; inset: 0; } #mpPics { isolation: isolate; } #mpPics img { position: absolute; display: block; max-width: none; pointer-events: none; } #mpLines { width: 100%; height: 100%; pointer-events: none; }
   .mpin { position: absolute; transform: translate(-50%, -50%); min-width: 28px; height: 28px; padding: 0 6px; border: 2px solid #fff; border-radius: 14px; background: var(--c, #1c2321); color: #fff; font-weight: 700; font-size: 12px; line-height: 20px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.3); cursor: pointer; } .mpin:hover, .mpin.hov { z-index: 4; box-shadow: 0 0 0 4px rgba(28,35,33,.28), 0 2px 8px rgba(0,0,0,.4); }
   .mpin.wait { background: #fff; color: var(--c); border: 2px dashed var(--c); } .mpin.new { background: #1c2321; color: #fff; border: 2px solid #fff; } .mpin.dep { border-radius: 8px; background: #1c2321; } .mpin.pick { z-index: 4; outline: 3px solid #0e6b57; outline-offset: 1px; } .mpin.on { z-index: 5; outline: 3px solid #ffb300; } .mpin i { font-style: normal; font-weight: 600; opacity: .9; margin-left: 3px; }
+  .mpin.rough { z-index: 3; min-width: 36px; height: 34px; border: 3px solid var(--c); border-radius: 17px; background: #ffc21a; color: #1c1300; font-size: 14px; line-height: 26px; box-shadow: 0 0 0 2px #fff, 0 0 0 10px rgba(255,170,0,.5), 0 3px 12px rgba(0,0,0,.45); } .mpin.rough.wait { border-style: dashed; } .mpin.rough.new { background: #1c2321; color: #ffc21a; } .mpin.rough.on { z-index: 5; outline: 3px solid #111; outline-offset: 2px; }
+  .mprough { margin: 0 8px 0 -8px; padding: 3px 11px; border: 0; border-radius: 13px; background: #ffc21a; color: #1c1300; font: inherit; font-weight: 700; line-height: 20px; cursor: pointer; }
   .mpzoom { position: absolute; right: 12px; bottom: 30px; z-index: 6; display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; background: var(--surface); box-shadow: 0 2px 12px rgba(0,0,0,.25); } .mpzoom button { width: 40px; height: 40px; padding: 0; border: 0; background: none; color: var(--ink); display: grid; place-items: center; } .mpzoom button:hover { background: var(--line-soft); }
   .mpover { position: absolute; z-index: 6; left: 12px; top: 12px; max-width: calc(100% - 24px); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; pointer-events: none; } .mpover > * { pointer-events: auto; }
   #mpSel { display: flex; flex-wrap: wrap; gap: 6px; max-width: 100%; } #mpSel[hidden] { display: none; } #mpSel button, #mpSel .sub, #mpMsg > div { border: 0; border-radius: 17px; background: var(--surface); color: var(--ink); box-shadow: 0 2px 10px rgba(0,0,0,.2); font-size: 13px; } #mpSel button, #mpSel .sub { display: inline-flex; align-items: center; min-height: 34px; padding: 0 13px; } #mpSel button { flex: none; font-weight: 600; } #mpSel button i { font-style: normal; font-size: 16px; color: var(--muted); margin-left: 8px; }
@@ -634,6 +636,32 @@
   .busy::before { content: ""; position: absolute; height: 100%; width: 30%; background: var(--accent); animation: slide 1s infinite ease-in-out; }
   @keyframes slide { from { left: -30%; } to { left: 100%; } }
   .loading { padding: 60px; text-align: center; color: var(--muted); }
+  /* Win back */
+  .wbtiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 2px 20px 12px; flex: none; }
+  .wbtile { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 10px; text-align: left; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 10px 14px; font: inherit; color: var(--ink); cursor: pointer; }
+  .wbtile b { grid-row: 1 / span 2; font-size: 26px; line-height: 1.1; min-width: 32px; font-variant-numeric: tabular-nums; } .wbtile span { font-weight: 600; } .wbtile small { color: var(--muted); font-size: 12px; }
+  .wbtile.k-stop b { color: var(--wait); } .wbtile.k-quiet b { color: var(--rep); } .wbtile.k-due b { color: var(--ord); } .wbtile[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .wbhd, .wbrow { display: grid; grid-template-columns: minmax(130px, 1.1fr) minmax(150px, 1fr) minmax(170px, 1.6fr) 112px 14px; gap: 14px; align-items: center; }
+  .wbhd { position: sticky; top: 0; z-index: 1; padding: 9px 14px; background: var(--surface); border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--muted); }
+  .wbrow { width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line-soft); background: none; padding: 10px 14px; font: inherit; color: var(--ink); cursor: pointer; content-visibility: auto; contain-intrinsic-size: auto 62px; } .wbrow:hover { background: var(--bg); }
+  .wbrow > span { min-width: 0; } .wbn b, .wbn .sub, .wbs .sub, .wbp > span { display: block; overflow-wrap: anywhere; } .wbs .sub { margin-top: 3px; } .wbp .sub { margin-top: 2px; } .wbgo { color: var(--muted); font-size: 18px; }
+  .wbbars { display: flex; align-items: flex-end; gap: 3px; height: 26px; } .wbbars i { flex: 1; background: var(--line); border-radius: 2px; } .wbbars i.on { background: var(--accent); }
+  #wbDrawer { width: 540px; } #wbBody h4 { margin: 20px 0 6px; font-size: 13px; } .wbcon { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 12px 0; } .wbcon .callto { margin: 0; }
+  .wbcon .callto { border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; text-decoration: none; color: inherit; font: inherit; font-weight: 600; background: var(--surface); cursor: pointer; }
+  .wbfacts { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 5px 12px; margin: 12px 0 0; } .wbfacts dt { color: var(--muted); } .wbfacts dd { margin: 0; overflow-wrap: anywhere; }
+  .wbcal { max-width: 460px; } .wbg { display: grid; grid-template-columns: 30px 1fr; } .wbm { display: grid; grid-template-columns: 30px repeat(16, minmax(0, 1fr)); font-size: 11px; color: var(--muted); height: 16px; } .wbm span { white-space: nowrap; overflow: visible; }
+  .wbd { display: grid; grid-template-rows: repeat(7, 1fr); font-size: 11px; color: var(--muted); align-items: center; line-height: 1; } .wbc { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 17px); grid-auto-columns: minmax(0, 1fr); gap: 3px; }
+  .wbcal i { display: block; border-radius: 4px; border: 1px solid transparent; } .c-x { background: var(--line-soft); } .c-f { background: none; } .c-o { background: var(--ord); } .c-t { border-color: var(--ord) !important; background: var(--ord-bg); } .c-n { background: var(--wait); } .c-q { border-color: var(--muted) !important; } .c-a { background: repeating-linear-gradient(135deg, var(--line) 0 3px, var(--surface) 3px 6px); } .wbc i.now { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .wbkey { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 12px; color: var(--muted); } .wbkey span { display: inline-flex; align-items: center; gap: 5px; } .wbkey i { width: 13px; height: 13px; }
+  .wbmon { display: flex; align-items: flex-end; gap: 10px; } .wbmon > div { flex: 0 1 62px; text-align: center; font-size: 12px; } .wbmon b, .wbmon span { display: block; } .wbmon span { color: var(--muted); } .wbmon i { display: block; margin: 3px 0; background: var(--accent); border-radius: 4px; }
+  .wbform { border: 1px solid var(--line); border-radius: 12px; padding: 2px 14px 14px; margin: 18px 0 0; } .wbform h4 { margin-top: 12px !important; } .wbfl { font-weight: 600; margin: 10px 0 4px; } .wbf input.t { width: auto; } .wbform select.t { width: 100%; margin-bottom: 8px; } .wbform .err { margin-top: 6px; }
+  .wblog { display: flex; align-items: flex-start; gap: 10px; border-top: 1px solid var(--line-soft); padding: 9px 0; } .wblog > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .navsec { display: none; }
+  @media (max-width: 820px) {
+    .wbtiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 2px 10px 8px; } .wbtile { padding: 6px 12px; } .wbtile b { font-size: 21px; min-width: 24px; } .wbtile small { display: none; } .wbtile b { grid-row: 1; }
+    .wbhd { display: none; } .wbrow { grid-template-columns: minmax(0, 1fr) 84px; gap: 5px 12px; padding: 12px 14px; contain-intrinsic-size: auto 104px; } .wbn { grid-column: 1; } .wbn b { font-size: 16px; } .wbrow .wbbars { grid-column: 2; grid-row: 1; } .wbs, .wbp { grid-column: 1 / -1; } .wbs { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; } .wbs .sub { margin: 0; } .wbgo { display: none; }
+    .wbm { font-size: 10px; }
+  }
 /* ---- added for the web app (build-web-app.js). The panel in the sheet doesn't have this. ---- */
 html, body { height: 100%; }
 body { height: 100dvh; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
@@ -704,8 +732,8 @@ body.inmsgs .toast { bottom: 100px; }   /* clear of the box where a text is type
   #cntClients { display: none; }
 
   .toolbar, .otb { padding: 5px 10px 0; gap: 6px; } .toolbar { padding-bottom: 5px; } .otb + .otb { padding-bottom: 5px; }
-  .search, #oSearch { width: 100% !important; flex: 1 1 100%; padding: 8px 12px; } #tShowing, #cShowing { display: none; }
-  body:not(.find) #tSearch, body:not(.find) #oSearch { display: none; } #cSearch { flex: 1 1 0; min-width: 0; } #addClient { flex: none; }
+  .search, #oSearch { width: 100% !important; flex: 1 1 100%; padding: 8px 12px; } #tShowing, #cShowing, #wShowing { display: none; }
+  body:not(.find) #tSearch, body:not(.find) #oSearch, body:not(.find) #wSearch { display: none; } #cSearch { flex: 1 1 0; min-width: 0; } #addClient { flex: none; }
   .tabs, .odays { max-width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; } .tabs button, .odays button { flex: 1 0 auto; padding: 8px 10px; white-space: nowrap; } .odays button { padding: 3px 10px; font-size: 13px; } .odays button small { font-size: 11px; }
   .otb .spacer { display: none; } .btn { padding: 9px 13px; } .btn.small { padding: 8px 11px; font-size: 13px; }
   .bulk { margin: 0 12px 8px; flex-wrap: wrap; } .bulk .spacer { display: none; }
@@ -771,6 +799,7 @@ body.inmsgs .toast { bottom: 100px; }   /* clear of the box where a text is type
   --i-orders: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.5h11v10h-11zM13.5 10h4l3.5 3.3v3.2h-7.5z'/%3E%3Ccircle cx='6.8' cy='17.5' r='1.9' fill='white'/%3E%3Ccircle cx='17' cy='17.5' r='1.9' fill='white'/%3E%3C/svg%3E");
   --i-messages: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-8.5L7 20.5V17H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 5z'/%3E%3C/svg%3E");
   --i-controls: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M5 3.5v8M5 16v4.5M12 3.5V7M12 11.5v9M19 3.5v10M19 18v2.5'/%3E%3Ccircle cx='5' cy='13.7' r='2.2'/%3E%3Ccircle cx='12' cy='9.2' r='2.2'/%3E%3Ccircle cx='19' cy='15.7' r='2.2'/%3E%3C/svg%3E");
+  --i-winback: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4.5v5h5M4.6 9.3A8.3 8.3 0 1 1 3.7 13'/%3E%3Cpath d='M12 8v4.3l2.8 1.7'/%3E%3C/svg%3E");
   --i-call: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3.5h3.5l1.8 4.5-2.3 1.5a12 12 0 0 0 5.5 5.5l1.5-2.3 4.5 1.8V18a2.5 2.5 0 0 1-2.7 2.5A16 16 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5z'/%3E%3C/svg%3E");
 }
 body { font-family: Inter, system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -805,7 +834,7 @@ input[type=checkbox] { accent-color: var(--accent); }
 
 /* tab icons */
 body > nav button::before { content: '' !important; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
-body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=clients] { --i: var(--i-clients); } body > nav [data-tab=orders] { --i: var(--i-orders); } body > nav [data-tab=messages] { --i: var(--i-messages); } body > nav [data-tab=controls] { --i: var(--i-controls); }
+body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=clients] { --i: var(--i-clients); } body > nav [data-tab=orders] { --i: var(--i-orders); } body > nav [data-tab=messages] { --i: var(--i-messages); } body > nav [data-tab=controls] { --i: var(--i-controls); } body > nav [data-tab=winback] { --i: var(--i-winback); }
 
 /* ---- phone ---- */
 @media (max-width: 820px), (max-height: 500px) and (pointer: coarse) {
@@ -834,6 +863,7 @@ body > nav [data-tab=today] { --i: var(--i-today); } body > nav [data-tab=client
   body { display: grid; grid-template-columns: 192px minmax(0,1fr); grid-template-rows: auto auto auto auto minmax(0,1fr); }
   body > * { grid-column: 2; } body > header { grid-row: 1; } body > #offbar { grid-row: 2; } body > #blockWarn { grid-row: 3; } body > #phoneWarn { grid-row: 4; } body > main { grid-row: 5; }
   body > nav { grid-column: 1; grid-row: 1 / -1; flex-direction: column; gap: 4px; padding: 76px 12px 16px; background: var(--deep); border: 0; position: relative; }
+  body > nav .navsec { display: block; margin: 18px 12px 2px; color: #a9c4bc; font-size: 12px; font-weight: 600; }
   body > nav::before { content: 'Order Chaser'; position: absolute; top: 22px; left: 24px; color: #fff; font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
   body > nav button { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border: 0; border-radius: 10px; color: #a9c4bc; font-size: 14px; text-align: left; } body > nav button::before { flex: none; width: 20px; height: 20px; } body > nav button:hover { background: rgba(255,255,255,.06); color: #fff; }
   body > nav button[aria-selected="true"] { background: rgba(127,224,197,.16); color: #fff; } body > nav .count { margin-left: auto; } body > nav .count:not(.hot):not(#cntOrders) { background: rgba(255,255,255,.12); color: #cfe2dc; }
@@ -1006,6 +1036,8 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
   <button role="tab" data-tab="orders" aria-selected="false">Order list<span id="cntOrders" hidden></span></button>
   <button role="tab" data-tab="messages" aria-selected="false">Messages<span class="count hot" id="cntMsgs" hidden>0</span></button>
   <button role="tab" data-tab="controls" aria-selected="false">Controls</button>
+  <span class="navsec" aria-hidden="true">Sales</span>
+  <button role="tab" data-tab="winback" aria-selected="false">Win back<span class="count" id="cntWin" hidden>0</span></button>
 </nav>
 
 <main>
@@ -1089,6 +1121,17 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
       <button class="btn primary" id="oPrint">Print</button>
     </div>
     <div class="ocols" id="oBody"></div>
+  </section>
+
+  <section id="tab-winback">
+    <div class="toolbar">
+      <div class="tabs" id="winTabs" role="group" aria-label="Show"></div>
+      <input class="search" id="wSearch" placeholder="Search name, number or notes" type="search">
+      <select id="wSort" aria-label="Sort"><option value="best">Most regular first</option><option value="new">Stopped most recently</option><option value="long">Quiet the longest</option><option value="name">Name A–Z</option></select>
+      <span class="showing" id="wShowing"></span>
+    </div>
+    <div class="wbtiles" id="winTiles" role="group" aria-label="Group"></div>
+    <div class="tablewrap"><div id="winTable"></div></div>
   </section>
 
   <section id="tab-controls">
@@ -1390,6 +1433,11 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
   <div class="ft"><button class="btn" id="fdClose">Close</button><div class="spacer"></div><button class="btn" id="fdAll" title="Clears the list. Nothing else changes">Mark all done</button></div>
 </aside>
 
+<aside class="drawer" id="wbDrawer" aria-label="Order history and win back">
+  <div class="hd"><span id="wbTitle"></span><div class="sub" id="wbSub" style="font-weight:400"></div></div>
+  <div class="bd" id="wbBody"></div>
+  <div class="ft"><button class="btn" id="wbClose">Close</button><div class="spacer"></div><button class="btn" id="wbCard">Customer card</button></div>
+</aside>
 <aside class="drawer" id="weekDrawer" aria-label="This week">
   <div class="hd"><span id="wkTitle">This week</span><div class="sub" id="wkSub" style="font-weight:400"></div></div>
   <div class="bd">
@@ -1421,7 +1469,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
 <div class="pop" id="findPop" role="dialog" aria-label="Find customer">
   <input class="t" id="findIn" type="search" placeholder="Name, customer number, phone or address" autocomplete="off">
   <div id="findList"></div>
-  <div class="sub" id="findKeys">Keys: 1 to 5 change screen · on Today, ↑ ↓ pick a row, then O ordered, N no order, T text, Enter open</div>
+  <div class="sub" id="findKeys">Keys: 1 to 6 change screen · on Today, ↑ ↓ pick a row, then O ordered, N no order, T text, Enter open</div>
 </div>
 <div class="pop omenu" id="dayPick" style="width:300px"></div>
 <div class="pop omenu" id="aheadPop" style="width:320px"></div>
@@ -1872,7 +1920,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
     });
   }
   /* Tabs that are behind. The one on screen is redrawn at once, the others in quiet moments after it, so opening them doesn't wait either */
-  var stale = {}, DRAW = { today: function () { renderToday(); }, clients: function () { renderClients(); }, orders: function () { renderOrders(); } }, staleTimer = null;
+  var stale = {}, DRAW = { today: function () { renderToday(); }, clients: function () { renderClients(); }, orders: function () { renderOrders(); }, winback: function () { renderWin(); } }, staleTimer = null;
   function drawTab(t) { if (DRAW[t]) { delete stale[t]; DRAW[t](); } }
   function allStale() {
     Object.keys(DRAW).forEach(function (t) { stale[t] = 1; }); clearTimeout(staleTimer);
@@ -2303,7 +2351,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
     if (t && t.closest && t.closest('[data-ocard]') && e.key === 'Enter') { t.click(); return; }
     if (t && t.closest && t.closest('input:not([type=checkbox]), select, textarea, [contenteditable]') && t.getClientRects().length) return;   // typing (not in a form that was just closed)
     if (document.querySelector('.pop.show, .msgpop.show, .drawer.show, .sheet.show')) return;
-    if (/^[1-5]$/.test(e.key)) { var nb = document.querySelectorAll('nav[role=tablist] button[data-tab]')[+e.key - 1]; if (nb) nb.click(); return; }
+    if (/^[1-6]$/.test(e.key)) { var nb = document.querySelectorAll('nav[role=tablist] button[data-tab]')[+e.key - 1]; if (nb) nb.click(); return; }
     if (activeTab() !== 'today') return;
     if (/^Arrow(Up|Down)$/.test(e.key)) allRows('todayTable'); var rows = document.querySelectorAll('#todayTable tbody tr');
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (!rows.length) return; e.preventDefault(); setCur(rows, Math.max(0, Math.min(rows.length - 1, curAt + (e.key === 'ArrowDown' ? 1 : -1)))); if (t && t.blur && t !== document.body) t.blur(); return; }
@@ -2320,7 +2368,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
      that is new on screen shows its first rows at once and gets the others in small steps right after.
      On a computer a long table is only drawn a few screens ahead of where it's scrolled to (tables are slow to lay out); a phone draws all of it.
      A list is { id, body, keep: how many nodes before the rows, head, rows: [{ k, h, el }], left: rows still to draw }. */
-  var DRAW_FIRST = 30, LISTS = {}, LIST_TAB = { todayTable: 'today', clientTable: 'clients', oBody: 'orders' }, drawAt = 0, drawStep = 20, drawTimer = null, scrolled = {};
+  var DRAW_FIRST = 30, LISTS = {}, LIST_TAB = { todayTable: 'today', clientTable: 'clients', oBody: 'orders', winTable: 'winback' }, drawAt = 0, drawStep = 20, drawTimer = null, scrolled = {};
   var AHEAD = 60, FULL = false;                // FULL: everything is needed (printing, the browser's own search)
   function lazy(d) { return !FULL && d.table && window.innerWidth > 820; }
   document.addEventListener('scroll', function (e) {
@@ -4316,13 +4364,13 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
   function mpNames(l) { return l.slice(0, 6).map(function (s) { return '<button type="button" class="xlink" data-mpfix="' + esc(s.k) + '" title="Show or change the address">#' + esc(s.r.seq) + ' ' + esc(s.r.name) + '</button>'; }).join(', ') + (l.length > 6 ? ' and ' + (l.length - 6) + ' more' : ''); }
   function mpText(done, err) {
     var n = 0, w = 0, min = 0, km = 0, all = true, lost = [], rough = [];
-    mp.runs.forEach(function (R) { n += R.L.length; w += R.L.filter(function (s) { return !s.ok; }).length; if (R.path.length > 1 && R.L.length) { if (R.t) { min += R.t.min; km += R.t.km; } else { all = false; km += pathKm(R.path); } } lost = lost.concat(R.lost); rough = rough.concat(R.L.filter(function (s) { return s.p[2] === 'area'; })); });
+    mp.runs.forEach(function (R) { n += R.L.length; w += R.L.filter(function (s) { return !s.ok; }).length; if (R.path.length > 1 && R.L.length) { if (R.t) { min += R.t.min; km += R.t.km; } else { all = false; km += pathKm(R.path); } } lost = lost.concat(R.lost); rough = rough.concat(R.L.filter(function (s) { return mpRough(s); })); });
     var cell = function (v, t, c) { return '<div' + (c ? ' class="' + c + '"' : '') + '><b>' + v + '</b> <small>' + t + '</small></div> '; };
     $('mpSum').innerHTML = (!km ? '' : (all ? cell(mpHm(min), 'driving') : done ? '' : cell('', 'getting roads', 'ld')) + cell((all ? '' : '~') + km.toFixed(0) + ' km', 'distance')) + cell(n, n === 1 ? 'stop' : 'stops') + (w ? cell(w, 'not ticked') : '');
     $('mpMap').classList.toggle('mpwait', !done && !all);
     var names = mpNames, m = [];
     if (lost.length) m.push('<span class="bad">Not on the map, no address found:</span> ' + names(lost));
-    if (rough.length) m.push('Only the suburb is known, so the pin is rough: ' + names(rough));
+    if (rough.length) m.unshift('<button type="button" class="mprough" data-mprough="1">' + (rough.length === 1 ? '1 rough pin: show it' : rough.length + ' rough pins: show each') + '</button> ' + names(rough) + ' (only the suburb is known)');
     if (done && !all) m.push('<span class="bad">' + esc(err ? mapErr(err) : 'Google gave no roads for part of this, so the lines are straight.') + '</span>');
     if (mp.noPic) m.push('<span class="bad">' + esc(mp.noPic) + '</span> ' + mpLinks());
     mpSay(m, !!mp.noPic);
@@ -4338,7 +4386,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
   }
   function mpRow(s, km, grip, num, col) {
     var pick = !!mp.pick[s.r.ref], nm = esc(s.r.name);
-    return '<div class="mpr' + (mp.on === s.k ? ' on' : '') + (pick ? ' pick' : '') + '" style="--c:' + col + '" data-mpr="' + esc(s.r.ref) + '"><button type="button" class="mprow" data-mps="' + esc(s.k) + '"><b class="' + (num ? 'new' : s.ok ? '' : 'wait') + '">' + esc(num || s.r.seq) + (num ? '<s>' + esc(s.r.seq) + '</s>' : '') + '</b><span>' + nm + '<small>' + esc(s.r.suburb || fullAddr(s.r)) + (s.ok ? '' : ' · not ticked yet') + '</small></span><em title="From the stop before, roughly">' + km + '</em></button>' +
+    return '<div class="mpr' + (mp.on === s.k ? ' on' : '') + (pick ? ' pick' : '') + '" style="--c:' + col + '" data-mpr="' + esc(s.r.ref) + '"><button type="button" class="mprow" data-mps="' + esc(s.k) + '"><b class="' + (num ? 'new' : s.ok ? '' : 'wait') + '">' + esc(num || s.r.seq) + (num ? '<s>' + esc(s.r.seq) + '</s>' : '') + '</b><span>' + nm + '<small>' + esc(s.r.suburb || fullAddr(s.r)) + (s.ok ? '' : ' · not ticked yet') + (mpRough(s) ? ' · rough pin' : '') + '</small></span><em title="From the stop before, roughly">' + km + '</em></button>' +
       (grip ? '<button type="button" class="mpgrip" aria-pressed="' + pick + '" aria-label="' + nm + ': drag or arrow keys to move, tap to pick" title="Drag to move. Tap to pick a few and move them together">' + (pick ? '✓' : '<svg viewBox="0 0 14 18" aria-hidden="true"><circle cx="4" cy="3" r="1.6"/><circle cx="10" cy="3" r="1.6"/><circle cx="4" cy="9" r="1.6"/><circle cx="10" cy="9" r="1.6"/><circle cx="4" cy="15" r="1.6"/><circle cx="10" cy="15" r="1.6"/></svg>') + '</button>' : '') + '</div>';
   }
   /* No map picture: the same run in Google Maps itself, 11 places at a time (its limit) */
@@ -4395,8 +4443,8 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
     });
     $('mpLines').innerHTML = svg; mp.groups = groups;
     $('mpPins').innerHTML = (depot ? (function () { var q = mpAt(depot); return '<span class="mpin dep" style="left:' + q[0].toFixed(1) + 'px;top:' + q[1].toFixed(1) + 'px" title="Where the runs start and finish">Start</span>'; })() : '') + groups.map(function (g, i) {
-      var on = g.l.some(function (s) { return s.k === mp.on; }), ok = g.l.some(function (s) { return s.ok; });
-      return '<button type="button" class="mpin' + (ok ? '' : ' wait') + (on ? ' on' : '') + (g.l.some(function (s) { return nums[s.k]; }) ? ' new' : '') + (g.l.some(function (s) { return mp.pick[s.r.ref]; }) ? ' pick' : '') + '" data-mpg="' + i + '" style="--c:' + g.R.col + ';left:' + g.at[0].toFixed(1) + 'px;top:' + g.at[1].toFixed(1) + 'px" title="' + (mp.runs.length > 1 ? esc(g.R.name) + ': ' : '') + esc(g.l.map(function (s) { return '#' + num(s) + ' ' + s.r.name; }).join(', ')) + '">' + esc(num(g.l[0])) + (g.l.length > 1 ? '<i>+' + (g.l.length - 1) + '</i>' : '') + '</button>';
+      var on = g.l.some(function (s) { return s.k === mp.on; }), rough = g.l.some(mpRough), ok = g.l.some(function (s) { return s.ok; });
+      return '<button type="button" class="mpin' + (ok ? '' : ' wait') + (on ? ' on' : '') + (rough ? ' rough' : '') + (g.l.some(function (s) { return nums[s.k]; }) ? ' new' : '') + (g.l.some(function (s) { return mp.pick[s.r.ref]; }) ? ' pick' : '') + '" data-mpg="' + i + '" style="--c:' + g.R.col + ';left:' + g.at[0].toFixed(1) + 'px;top:' + g.at[1].toFixed(1) + 'px" title="' + (mp.runs.length > 1 ? esc(g.R.name) + ': ' : '') + esc(g.l.map(function (s) { return '#' + num(s) + ' ' + s.r.name; }).join(', ')) + '">' + esc(num(g.l[0])) + (rough ? '?' : '') + (g.l.length > 1 ? '<i>+' + (g.l.length - 1) + '</i>' : '') + '</button>';
     }).join('');
     mpPopAt();
   }
@@ -4442,6 +4490,13 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
     var k = parkOf(r); if (!k) return '';
     return '<div class="sub">' + (ptOf(k) ? '<b>Pin is on the parking spot</b>' + (/^https:/.test(k) || !/[a-z]/i.test(k) ? '' : ': ' + esc(k)) : 'The parking spot couldn’t be found on the map, so the pin is on the shop’s address') + '</div>';
   }
+  function mpRough(s) { return !!s.p && s.p[2] === 'area'; }      // only the suburb is known
+  /* Goes to one stop: its card, and the map zoomed in on its pin (on a phone in the part above the card) */
+  function mpGoTo(s) {
+    mpShow([s]); if (!s.p || !mp.c) return; var z = mpSize(), q = mpX(s.p), y = innerWidth > 820 ? z[1] / 2 : Math.max(70, (z[1] - $('mpPop').offsetHeight + 30) / 2);
+    mp.z = Math.max(mp.z, 15); mp.c = [q[0], q[1] + (z[1] / 2 - y) / Math.pow(2, mp.z)]; mp.fit = false; mpDraw(); mpFetch();
+  }
+  function mpNextRough() { var l = []; mp.runs.forEach(function (R) { l = l.concat(R.L.filter(mpRough)); }); if (l.length) mpGoTo(l[(l.map(function (s) { return s.k; }).indexOf(mp.on) + 1) % l.length]); }
   function mpShow(l) {
     mp.on = l[0].k; $('mpPop').hidden = false; mp.card = l; if (!l.some(function (s) { return s.k === mp.edit; })) mp.edit = '';
     $('mpPop').innerHTML = l.map(function (s) {
@@ -4509,7 +4564,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
     });
     window.addEventListener('resize', function () { if (!$('mpDrawer').classList.contains('show') || !mp.c) return; if (mp.fit) mpFit(); mpDraw(); mpFetch(); });
   })();
-  $('mpMsg').onclick = function (e) { var f = e.target.closest('[data-mpfix]'), s = f && mpStop(f.dataset.mpfix); if (s) { mpShow([s]); return; } if (e.target.closest('.more') && !e.target.closest('a')) this.classList.toggle('open'); };
+  $('mpMsg').onclick = function (e) { var f = e.target.closest('[data-mpfix]'), s = f && mpStop(f.dataset.mpfix); if (e.target.closest('[data-mprough]')) { mpNextRough(); return; } if (s) { mpGoTo(s); return; } if (e.target.closest('.more') && !e.target.closest('a')) this.classList.toggle('open'); };
   $('oMap').onclick = openMap; $('mpClose').onclick = closeMap;
   $('mpCheck').onclick = function () { var R = mp.runs.length === 1 && mp.runs[0], v = R ? R.v : '', d = R ? R.d : mp.date; closeMap(); if (weekDates().some(function (x) { return x.date === d; })) { ui.oDate = d; renderOrders(); } openCheck(); if (v) { rc.v = v; runCheck(); } };
   $('mpDays').onclick = function (e) { var b = e.target.closest('[data-mpd]'); if (b) { var left = this.scrollLeft; mp.date = b.dataset.mpd; if (!mp.mix) mp.auto = mp.fit = true; runMap(); this.scrollLeft = left; } };
@@ -5554,7 +5609,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
   /* The rest of the customer card: what else there is to do with them, and where they are on the Order list */
   function renderCard(c) {
     wkCard = c; var away = c.schedule === 'Paused' || !!c.until, shop = c.name.trim().toLowerCase(), ds = weekDates().filter(function (d) { return !d.past; });
-    $('wkActs').innerHTML = '<button type="button" class="btn small" data-wk="edit">Edit client</button><button type="button" class="btn small" data-wk="pause">' + (away ? 'Resume' : 'Pause…') + '</button><button type="button" class="btn small" data-wk="extra">+ Extra delivery</button>';
+    $('wkActs').innerHTML = '<button type="button" class="btn small" data-wk="edit">Edit client</button><button type="button" class="btn small" data-wk="pause">' + (away ? 'Resume' : 'Pause…') + '</button><button type="button" class="btn small" data-wk="extra">+ Extra delivery</button><button type="button" class="btn small" data-wk="hist">Order history</button>';
     var spots = routeRows().filter(function (r) { return r.shop === shop || (c.id && r.id === c.id); }).map(function (r) { return { r: r, d: ds.filter(function (d) { return d.day === r.day; })[0] }; })
       .concat(extraRows().filter(function (r) { return (r.shop === shop || (c.id && r.id === c.id)) && !r.off; }).map(function (r) { return { r: r, d: ds.filter(function (d) { return d.date === r.date; })[0] }; }))
       .filter(function (x) { return x.d; }).sort(function (a, b) { return dmyNum(a.d.date) - dmyNum(b.d.date); });
@@ -5576,6 +5631,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
     if (weekChanges().length) { leaveWeek(); return; }
     var k = cKey(c);
     if (b.dataset.wk === 'edit') { closeWeek(); openEditor(clientByKey(k) || c); }
+    else if (b.dataset.wk === 'hist') { closeWeek(); openWin(c.name.trim().toLowerCase()); }
     else if (b.dataset.wk === 'extra') { closeWeek(); openExtra({ c: c }); }
     else if (c.schedule === 'Paused' || c.until) { var items = clientItems([k]); closeWeek(); quick(function () { localPause([k], false); }, 'uiBulkClients', items, 'resume', '', LIGHT, LOUD); }
     else { openPausePop([k], b); closeWeek(); }
@@ -5597,6 +5653,233 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
     }).join('');
   }
   function closeWeek() { $('weekDrawer').classList.remove('show'); if (!$('drawer').classList.contains('show')) $('scrim').classList.remove('show'); wk = null; }
+
+  /* ---------- Win back: who has stopped ordering or orders less, and what was done about it ----------
+     The sheet sends each customer's order days (uiCrm); the pattern is worked out here. Days are day numbers (dayNum). */
+  var wb = { rows: null, at: 0, busy: false, err: '', view: 'todo', kind: '', sort: 'best', find: '', open: '', form: null, want: '' };
+  var WB_KIND = { due: 'Follow-up due', stop: 'Stopped', quiet: 'Going quiet', less: 'Ordering less', ok: 'Ordering', away: 'Away', paused: 'Paused', special: 'Specials only', none: 'No orders on record' };
+  var WB_PILL = { due: 'Ordered', stop: 'Waiting', quiet: 'Replied', less: 'Sent', ok: 'Ordered' };
+  var WB_TEXT = 'Hi {name}, we haven\'t had an order from you for a while and wanted to check in. Is everything OK? Let us know if you need anything, or if there is something we can do better.';
+  function wbToday() { return dayNum(new Date()); }
+  function wbDate(n) { var d = new Date(n * 864e5); return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); }
+  function wbDay(n, year) { var d = wbDate(n); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] + ' ' + d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + (year || Math.abs(wbToday() - n) > 300 ? ' ' + d.getFullYear() : ''); }
+  function wbSpan(n) { return n <= 0 ? 'today' : n < 14 ? n + ' day' + (n === 1 ? '' : 's') : n < 70 ? Math.round(n / 7) + ' weeks' : n < 700 ? Math.round(n / 30.4) + ' months' : Math.round(n / 365) + ' years'; }
+  function wbTimes(n) { return n === 1 ? 'once' : n === 2 ? 'twice' : n + ' times'; }
+  function wbEvery(g) {
+    if (g < 1.6) return 'Nearly every day'; if (g < 5.5) return 'About ' + Math.round(7 / g) + ' times a week'; if (g < 9) return 'Every week';
+    if (g > 11.5 && g < 17) return 'Every 2 weeks'; if (g >= 19 && g < 24) return 'Every 3 weeks'; if (g >= 24 && g < 35) return 'About once a month'; return 'About every ' + Math.round(g) + ' days';
+  }
+  function wbCount(list, from, to) { return list.filter(function (n) { return n >= from && n <= to; }).length; }
+  /* One customer: usual gap between orders, how long it has been, and which group that puts them in.
+     Stopped = quiet for more than 3 usual gaps (at least 2 weeks). Going quiet = more than 2 (at least 1 week). Ordering less = the last 4 weeks at least 40% down
+     on the 8 weeks before. Days they were away, or you were closed, don't count as quiet. */
+  function wbSee(r, today) {
+    var x = { name: r[0], id: r[1], contacts: r[2], o: r[3], t: r[4], no: r[5], na: r[6], from: r[7], to: r[8], log: r[9], trouble: r[10], away: r[11] || [] }, shop = x.name.trim().toLowerCase();
+    x.key = shop; x.clients = S.clients.filter(function (c) { return c.name.trim().toLowerCase() === shop; });
+    var c = x.c = x.clients.filter(function (y) { return y.schedule !== 'Paused'; })[0] || x.clients[0] || { schedule: '', days: '', every: '', notes: '', pauses: [] };
+    x.runs = routeRows().filter(function (q) { return q.shop === shop || (x.id && q.id === x.id); });
+    x.all = x.o.concat(x.t).sort(function (a, b) { return a - b; }).filter(function (n, i, l) { return !i || n !== l[i - 1]; });
+    x.last = x.o.length ? x.o[x.o.length - 1] : 0; var lastAny = x.all.length ? x.all[x.all.length - 1] : 0;
+    var g = [], i, near = x.all.filter(function (n) { return n >= lastAny - 200; }); for (i = 1; i < near.length; i++) g.push(near[i] - near[i - 1]);
+    g = g.slice(-12); var mid = g.slice().sort(function (a, b) { return a - b; })[Math.floor(g.length / 2)], fair = g.filter(function (v) { return v <= mid * 3; });
+    var monthly = x.runs.filter(function (q) { return q.m; })[0];
+    x.sure = g.length >= 3; x.gap = x.sure ? fair.reduce(function (a, b) { return a + b; }, 0) / fair.length : monthly ? monthly.m.wk * 7 : c.schedule === 'Every X days' && +c.every ? +c.every : 7;
+    x.offDays = x.away.filter(function (n) { return n > lastAny && n <= today; }).length;
+    x.quiet = lastAny ? Math.max(0, today - lastAny) : 0; x.silent = Math.max(0, x.quiet - x.offDays); x.lastAny = lastAny;
+    x.missed = Math.floor(x.silent / x.gap); x.rate = 30.4 / x.gap;
+    x.now4 = wbCount(x.all, today - 27, today); x.was4 = wbCount(x.all, today - 83, today - 28) / 2;
+    x.saidNo = wbCount(x.no, lastAny + 1, today); x.noAns = wbCount(x.na, lastAny + 1, today);
+    x.allPaused = x.clients.length > 0 && x.clients.every(function (y) { return y.schedule === 'Paused'; }); var gone = pausedOn({ shop: shop }, fmtDmy(new Date()));
+    x.awayNow = !!gone && gone !== 'Paused';
+    // asked for at least 2 weeks and not one order on record: they stopped before the history started
+    x.asked = x.no.concat(x.na).filter(function (n) { return n <= today; }).length; var never = !lastAny && !x.allPaused && x.asked >= 4 && Math.min.apply(null, x.no.concat(x.na)) <= today - 14;
+    var kind = never ? 'stop' : !lastAny ? (c.schedule === 'Specials only' ? 'special' : 'none') : x.silent > Math.max(14, 3 * x.gap) ? 'stop' : x.silent > Math.max(7, 2 * x.gap) ? 'quiet' :
+      x.all[0] <= today - 77 && x.was4 >= 3 && x.now4 <= x.was4 * 0.6 && x.offDays + wbCount(x.away, today - 27, today) < 5 ? 'less' : 'ok';
+    if (x.awayNow) kind = 'away'; else if (x.allPaused && kind !== 'stop' && kind !== 'none') kind = 'paused'; else if (c.schedule === 'Specials only' && kind !== 'none') kind = 'special';
+    x.kind = kind;
+    // what was done: the latest entry that isn't just a note decides, until they order again
+    var acts = x.log.filter(function (l) { return l.kind !== 'Note'; }), l = acts[acts.length - 1], back = l && x.o.some(function (n) { return n > l.d; });
+    x.act = l; x.state = ''; x.due = false;
+    if (back) {
+      var hit = acts.filter(function (a) { return /^(Called|Texted|Visited)$/.test(a.kind) && (a.was === 'stop' || a.was === 'quiet') && a.d >= today - 90; })[0], first = hit && x.o.filter(function (n) { return n > hit.d; })[0];
+      if (first && kind !== 'stop' && kind !== 'quiet') { x.state = 'won'; x.won = first; }
+    } else if (l) {
+      if (l.kind === 'Lost') x.state = 'lost';
+      else if (l.kind !== 'Back on the list' && l.follow > today) x.state = 'wait';
+      else if (l.kind !== 'Back on the list' && l.follow) x.due = true;
+    }
+    x.todo = !x.state && (x.due || kind === 'stop' || kind === 'quiet' || kind === 'less'); x.group = x.due ? 'due' : kind;
+    return x;
+  }
+  function wbList() { var t = wbToday(); return (wb.rows || []).map(function (r) { return wbSee(r, t); }); }
+  function wbWeekdays(x) {                     // the delivery days most orders were for (texts are left out: they come a day or so before)
+    var n = [0, 0, 0, 0, 0, 0, 0], l = x.o.slice(-30), d = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']; l.forEach(function (v) { n[wbDate(v).getDay()]++; });
+    return l.length < 4 ? [] : [1, 2, 3, 4, 5, 6, 0].filter(function (i) { return n[i] / l.length >= 0.25; }).map(function (i) { return d[i]; });
+  }
+  function wbPattern(x) { var d = wbWeekdays(x); return x.sure ? wbEvery(x.gap) + (d.length ? ', mostly ' + d.join(', ').replace(/, (?=[^,]*$)/, ' and ') : '') : 'Too few orders on record'; }
+  function wbSince(x) {                        // why: what happened since the last order
+    var s = [];
+    if (x.saidNo) s.push('said no ' + wbTimes(x.saidNo)); if (x.noAns) s.push('no answer ' + wbTimes(x.noAns));
+    if (x.allPaused) s.push('paused, so gets no order texts'); else if (!x.saidNo && !x.noAns && x.kind === 'stop') s.push('no order text recorded since');
+    s = s.join(', '); return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+  }
+  function wbActLine(l) { return l.kind + ' ' + wbDay(l.d) + (l.by ? ' by ' + l.by : '') + (l.follow && l.kind !== 'Lost' ? ' · follow up ' + wbDay(l.follow) : ''); }
+  function wbBars(x, today) {                  // orders per week, the last 12 weeks
+    var n = [], i, top = 1; for (i = 11; i >= 0; i--) { var v = wbCount(x.all, today - i * 7 - 6, today - i * 7); n.push(v); top = Math.max(top, v); }
+    return '<span class="wbbars" role="img" aria-label="Orders per week, last 12 weeks: ' + n.join(', ') + '" title="Orders per week, last 12 weeks">' + n.map(function (v) { return '<i' + (v ? ' class="on"' : '') + ' style="height:' + (v ? Math.round(6 + 20 * v / top) : 3) + 'px"></i>'; }).join('') + '</span>';
+  }
+  function wbRow(x, today) {
+    var pill = x.state === 'won' ? '<span class="pill p-Ordered">Back ' + esc(wbDay(x.won)) + '</span>' : x.state === 'lost' ? '<span class="pill p-None">Lost</span>' : '<span class="pill p-' + (WB_PILL[x.group] || 'None') + '">' + WB_KIND[x.group] + '</span>';
+    var when = !x.lastAny ? (x.kind === 'stop' ? 'No order on record, asked ' + x.asked + ' times' : 'No order on record yet') : x.kind === 'less' ? x.now4 + ' order' + (x.now4 === 1 ? '' : 's') + ' in 4 weeks, was about ' + Math.round(x.was4) : x.quiet ? 'No order for ' + wbSpan(x.quiet) : x.lastAny > today ? 'Ordered for ' + wbDay(x.lastAny) : 'Ordered for today';
+    var why = x.act && (x.state === 'wait' || x.state === 'lost' || x.due) ? wbActLine(x.act) + (x.act.note ? ': ' + x.act.note.slice(0, 90) : '') : wbSince(x);
+    return [x.key, '<button type="button" class="wbrow" data-wb="' + esc(x.key) + '"><span class="wbn"><b>' + esc(x.name) + '</b>' + (x.id ? '<span class="sub">' + esc(x.id) + '</span>' : '') + '</span>' +
+      '<span class="wbs">' + pill + '<span class="sub">' + esc(when) + '</span></span><span class="wbp"><span>' + esc(wbPattern(x)) + '</span>' + (why ? '<span class="sub">' + esc(why) + '</span>' : '') + '</span>' + wbBars(x, today) + '<span class="wbgo" aria-hidden="true">›</span></button>'];
+  }
+  function wbBadge(list) { var n = list.filter(function (x) { return x.todo; }).length; $('cntWin').textContent = n; $('cntWin').hidden = !n; }
+  function renderWin() {
+    if (!wb.rows) { $('winTiles').innerHTML = $('winTabs').innerHTML = ''; $('winTable').innerHTML = '<div class="empty">' + (wb.err ? esc(wb.err) + '<br><br><button type="button" class="btn" data-wbretry="1">Try again</button>' : 'Working out who orders when… The first time takes up to a minute.') + '</div>'; LISTS.winTable = []; if (!wb.err && activeTab() === 'winback') loadWin(); return; }
+    var today = wbToday(), list = wbList(), by = function (v) { return list.filter(function (x) { return v === 'todo' ? x.todo : v === 'all' ? true : x.state === v; }); }, todo = by('todo');
+    wbBadge(list);
+    $('winTabs').innerHTML = [['todo', 'To contact'], ['wait', 'Waiting'], ['won', 'Won back'], ['lost', 'Lost'], ['all', 'All']].map(function (v) { return '<button type="button" data-wbv="' + v[0] + '" aria-pressed="' + (wb.view === v[0]) + '">' + v[1] + '<span class="n">' + by(v[0]).length + '</span></button>'; }).join('');
+    $('winTiles').hidden = wb.view !== 'todo';
+    $('winTiles').innerHTML = [['due', 'due today or earlier'], ['stop', 'missed 3 orders or more'], ['quiet', 'missed 2 orders'], ['less', 'down 40% or more']].map(function (k) {
+      return '<button type="button" class="wbtile k-' + k[0] + '" data-wbk="' + k[0] + '" aria-pressed="' + (wb.kind === k[0]) + '"><b>' + todo.filter(function (x) { return x.group === k[0]; }).length + '</b><span>' + WB_KIND[k[0]] + '</span><small>' + k[1] + '</small></button>'; }).join('');
+    var q = wb.find.trim().toLowerCase(), digits = q.replace(/\D/g, '');
+    var shown = (q ? list : by(wb.view)).filter(function (x) {
+      if (!q) return wb.view !== 'todo' || !wb.kind || x.group === wb.kind;
+      return x.key.indexOf(q) !== -1 || String(x.id).toLowerCase().indexOf(q) === 0 || (digits.length > 3 && x.contacts.some(function (c) { return c[0].indexOf(digits) !== -1; })) || x.log.some(function (l) { return l.note.toLowerCase().indexOf(q) !== -1; });
+    });
+    var name = function (a, b) { return a.name.localeCompare(b.name); }, first = function (x) { return wb.view === 'todo' && x.due ? 0 : 1; };
+    shown.sort(function (a, b) {
+      if (wb.view === 'won' && !q) return b.won - a.won; if (wb.view === 'wait' && !q) return a.act.follow - b.act.follow || name(a, b);
+      if (wb.sort === 'name') return name(a, b); if (wb.view === 'all' && !a.lastAny !== !b.lastAny) return a.lastAny ? -1 : 1;
+      return first(a) - first(b) || (wb.sort === 'new' ? b.lastAny - a.lastAny : wb.sort === 'long' ? a.lastAny - b.lastAny : b.rate * (b.sure ? 1 : 0.5) - a.rate * (a.sure ? 1 : 0.5) || b.lastAny - a.lastAny) || name(a, b);
+    });
+    $('wShowing').textContent = shown.length + ' customer' + (shown.length === 1 ? '' : 's') + (q ? ' found' : '');
+    var none = { todo: wb.kind ? 'Nobody in this group right now' : 'Everyone is ordering as usual ✓', wait: 'Nobody is waiting for a follow-up', won: 'Nobody yet. Customers who order again after you contacted them show here for 90 days', lost: 'Nobody is marked as lost', all: 'No customers yet' };
+    if (!shown.length) { $('winTable').innerHTML = '<div class="empty">' + (q ? 'Nobody found' : none[wb.view]) + '</div>'; LISTS.winTable = []; }
+    else { if (!$('winTable').querySelector('.wblist')) $('winTable').innerHTML = ''; drawCards('winTable', [{ k: 'w', cls: 'wblist', head: '<div class="wbhd" aria-hidden="true"><span>Customer</span><span>Now</span><span>Usual pattern</span><span>Last 12 weeks</span></div>', rows: shown.map(function (x) { return wbRow(x, today); }) }]); }
+    if (wb.want) { var w = wb.want; wb.want = ''; openWin(w); }
+  }
+  function loadWin() {
+    if (wb.busy) return; wb.busy = true; wb.err = ''; var g = wb.gen = wb.gen || 0;
+    callQuiet('uiCrm').then(function (r) {
+      wb.busy = false; if (g !== wb.gen) { loadWin(); return; }      // something was noted while this was on its way
+      wb.rows = r.rows; wb.at = Date.now(); if (!S) return; if (activeTab() === 'winback' || wb.want) renderWin(); else { stale.winback = 1; wbBadge(wbList()); }
+      if (wb.open && !wb.form.touched && !wb.form.busy) drawWin();
+    }, function (e) { wb.busy = false; wb.err = /not a function|is not defined|Unknown request|apply/i.test(errText(e)) ? 'This tab needs the new Code and WebApp files in Apps Script, deployed as a new version.' : errText(e); if (activeTab() === 'winback' && !wb.rows) renderWin(); else if (wb.want) { wb.want = ''; toast(wb.err, true); } });
+  }
+  /* one customer: background, order calendar, what was done, and noting what happens next */
+  function wbOne(key) { var t = wbToday(), r = (wb.rows || []).filter(function (y) { return y[0].trim().toLowerCase() === key; })[0]; return r ? wbSee(r, t) : null; }
+  function openWin(key) {
+    if (!wb.rows) { wb.want = key; toast('Getting their order history…'); loadWin(); return; }
+    var x = wbOne(key); if (!x) { toast('No history for this customer yet. They show after the next refresh.', true); loadWin(); return; }
+    wb.open = key; wb.form = { kind: x.state === 'lost' ? 'Note' : 'Called', note: '', days: 7, date: '', why: '', text: false, to: '', msg: '', err: '', busy: false, touched: false };
+    drawWin(); $('wbBody').scrollTop = 0; $('scrim').classList.add('show'); $('wbDrawer').classList.add('show');
+  }
+  function closeWin() { wb.open = ''; $('wbDrawer').classList.remove('show'); if (!document.querySelector('.drawer.show')) $('scrim').classList.remove('show'); }
+  function leaveWin() {                        // words typed and not saved aren't dropped by a stray tap
+    var f = wb.form; if (!wb.open) return true; if (!f.busy && !f.note.trim() || f.bye) { closeWin(); return true; }
+    f.bye = true; setTimeout(function () { f.bye = false; }, 4000); toast(f.busy ? 'Still saving…' : 'Your note isn\'t saved. Close again to drop it.', true); return false;
+  }
+  function wbCal(x, today) {
+    var wide = 16, mon = today - (wbDate(today).getDay() + 6) % 7, from = mon - (wide - 1) * 7, is = {}, word = { o: 'ordered', t: 'text that reads as an order', n: 'said no', q: 'no answer', a: 'away or closed' }, h = '', m = '', was = -1, i;
+    [['a', x.away], ['q', x.na], ['n', x.no], ['t', x.t], ['o', x.o]].forEach(function (p) { p[1].forEach(function (n) { is[n] = p[0]; }); });
+    for (i = 0; i < wide; i++) { var d = wbDate(from + i * 7 + 6), mm = d.getMonth(); m += '<span>' + (mm !== was && i < wide - 1 ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][mm] : '') + '</span>'; was = mm; }
+    for (i = from; i < mon + 7; i++) h += '<i class="c-' + (is[i] || (i > today ? 'f' : 'x')) + (i === today ? ' now' : '') + '" title="' + esc(wbDay(i) + (is[i] ? ': ' + word[is[i]] : '')) + '"></i>';
+    return '<div class="wbcal"><div class="wbm"><span></span>' + m + '</div><div class="wbg"><div class="wbd"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="wbc" role="img" aria-label="Order calendar, last 16 weeks">' + h + '</div></div>' +
+      '<div class="wbkey"><span><i class="c-o"></i>Ordered</span>' + (x.t.length ? '<span><i class="c-t"></i>Likely, from a text</span>' : '') + '<span><i class="c-n"></i>Said no</span><span><i class="c-q"></i>No answer</span>' + (x.away.length ? '<span><i class="c-a"></i>Away or closed</span>' : '') + '</div></div>';
+  }
+  function wbMonths(x, today) {
+    if (!x.all.length || x.all[0] > today - 45) return '';
+    var out = [], d = wbDate(today), i, top = 1; for (i = 5; i >= 0; i--) { var a = new Date(d.getFullYear(), d.getMonth() - i, 1), b = new Date(d.getFullYear(), d.getMonth() - i + 1, 0), n = wbCount(x.all, dayNum(a), dayNum(b)); if (dayNum(b) < x.all[0]) continue; out.push([['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][a.getMonth()], n]); top = Math.max(top, n); }
+    return '<h4>Orders per month, this month so far</h4><div class="wbmon">' + out.map(function (v) { return '<div><b>' + v[1] + '</b><i style="height:' + Math.max(3, Math.round(44 * v[1] / top)) + 'px"></i><span>' + v[0] + '</span></div>'; }).join('') + '</div>';
+  }
+  function wbFacts(x, today) {
+    var f = [], add = function (a, b) { if (b) f.push('<dt>' + a + '</dt><dd>' + esc(b) + '</dd>'); }, c = x.c, seen = {}, where = [], notes = [], days = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
+    add('Usually', wbPattern(x) + (x.sure ? '' : ', so 1 order every ' + Math.round(x.gap) + ' days is assumed'));
+    add('Last order', x.last ? wbDay(x.last, true) + (x.last < today ? ', ' + wbSpan(today - x.last) + ' ago' : '') : '');
+    if (x.t.length && x.lastAny > x.last) add('Later text', 'Looks like an order on ' + wbDay(x.lastAny) + ', not confirmed');
+    if (x.silent > x.gap * 2) add('Missed', 'About ' + x.missed + ' orders' + (x.offDays ? ' (' + x.offDays + ' days away or closed left out)' : ''));
+    add('Since then', wbSince(x));
+    add('Last 4 weeks', x.now4 + ' order' + (x.now4 === 1 ? '' : 's') + (x.all[0] <= today - 77 ? ', was about ' + Math.round(x.was4 * 10) / 10 + ' every 4 weeks' : ''));
+    add('On record', x.all.length ? x.all.length + ' order' + (x.all.length === 1 ? '' : 's') + ' since ' + wbDay(x.all[0], true) : '');
+    add('Asked', c.schedule === 'Set days' ? 'For ' + String(c.days).split(/\s*,\s*/).join(', ') : c.schedule === 'Every X days' ? 'Every ' + c.every + ' days' : c.schedule || 'Never: no schedule set');
+    x.runs.slice().sort(function (a, b) { return days[a.day] - days[b.day]; }).forEach(function (r) { var t = r.day + ' ' + r.vehicle + (r.oo ? ' (order only)' : r.w ? (r.wt ? ' (WT)' : ' (W)') : r.m ? ' (monthly)' : ''); if (!seen[t]) { seen[t] = 1; where.push(t); } if (r.notes && notes.indexOf(r.notes) === -1) notes.push(r.notes); });
+    add('Runs', where.join(', ')); var ad = {}; x.runs.map(fullAddr).concat((c.addresses || []).map(function (a) { return a.address + (a.suburb ? ', ' + a.suburb : ''); })).forEach(function (a) { if (a) ad[a.toLowerCase()] = ad[a.toLowerCase()] || a; });
+    add('Address', Object.keys(ad).map(function (k) { return ad[k]; }).slice(0, 3).join(' · ')); add('Notes', x.clients.map(function (y) { return y.notes; }).filter(function (v, i, l) { return v && l.indexOf(v) === i; }).concat(notes).join(' · '));
+    return '<dl class="wbfacts">' + f.join('') + '</dl>';
+  }
+  function wbTextOk(x) { return x.contacts.filter(function (c) { return /^04\d{8}$/.test(c[0]) && !c[2]; }); }
+  function wbWording(x) { var t = WB_TEXT; try { t = localStorage.getItem('wbText_v1') || t; } catch (e) {} return t.split('{name}').join(x.name); }
+  function wbForm(x) {
+    var f = wb.form, kinds = ['Called', 'Texted', 'Visited', 'Note', 'Leave for now', x.state === 'lost' ? 'Back on the list' : 'Lost'], days = [[3, '3 days'], [7, '1 week'], [14, '2 weeks'], [30, '1 month'], [0, 'No']], dated = !/^(Note|Lost|Back)/.test(f.kind);
+    if (f.kind === 'Leave for now') days = [[30, '1 month'], [60, '2 months'], [90, '3 months']];
+    return '<div class="wbform"><h4>What happened?</h4><div class="seg wbk">' + kinds.map(function (k) { return '<button type="button" data-wbf="' + k + '" aria-pressed="' + (f.kind === k) + '">' + (k === 'Note' ? 'Just a note' : k) + '</button>'; }).join('') + '</div>' +
+      (f.kind === 'Lost' ? '<label class="f" for="wbWhy">Why</label><select class="t" id="wbWhy">' + ['', 'Price', 'Went to another supplier', 'Quality', 'Delivery or service', 'Closed or sold', 'Moved', 'No longer needs it', 'Other'].map(function (w) { return '<option value="' + w + '"' + (f.why === w ? ' selected' : '') + '>' + (w || 'Choose a reason') + '</option>'; }).join('') + '</select>' : '') +
+      '<label class="f" for="wbNote">Note <span>optional</span></label><textarea class="t" id="wbNote" maxlength="1000" placeholder="e.g. Spoke to Sam, trying a cheaper supplier">' + esc(f.note) + '</textarea>' +
+      (dated ? '<div class="f wbfl">' + (f.kind === 'Leave for now' ? 'Look again in' : 'Follow up if no order in') + '</div><div class="seg wbf">' + days.map(function (d) { return '<button type="button" data-wbd="' + d[0] + '" aria-pressed="' + (!f.date && f.days === d[0]) + '">' + d[1] + '</button>'; }).join('') + '<input class="t" type="date" id="wbDate" aria-label="Or pick a date" value="' + esc(f.date) + '" min="' + isoOf(new Date()) + '"></div>' : '') +
+      '<div class="err" role="alert">' + esc(f.err) + '</div><button type="button" class="btn primary" data-wbsave="1"' + (f.busy ? ' disabled' : '') + '>' + (f.busy ? 'Saving…' : 'Save') + '</button></div>';
+  }
+  function drawWin() {
+    var x = wbOne(wb.open); if (!x) { closeWin(); return; }
+    var today = wbToday(), f = wb.form, can = wbTextOk(x), inTab = window.__messages && window.__messages.text, tr = x.trouble[x.trouble.length - 1];
+    $('wbTitle').textContent = x.name; $('wbSub').textContent = [x.id ? 'Customer ' + x.id : '', x.state === 'lost' ? 'Lost' : x.state === 'won' ? 'Won back' : WB_KIND[x.group]].filter(Boolean).join(' · ');
+    $('wbBody').innerHTML = '<div class="wbcon">' + x.contacts.map(function (c) { return '<a class="callto" href="tel:' + esc(c[0]) + '">' + esc(fmtMobile(c[0])) + '</a>' + (c[2] ? '<span class="tag">Replied STOP: call only</span>' : ''); }).join('') + (can.length ? '<button type="button" class="callto textto" data-wbtext="1">Send a text…</button>' : '') + '</div>' +
+      (f.text && can.length ? '<div class="wbform"><h4>Text them</h4>' + (can.length > 1 ? '<select class="t" id="wbTo" aria-label="Send to">' + can.map(function (c) { return '<option' + (f.to === c[0] ? ' selected' : '') + ' value="' + esc(c[0]) + '">' + esc(fmtMobile(c[0])) + '</option>'; }).join('') + '</select>' : '') +
+        '<textarea class="t" id="wbMsg" aria-label="Message" rows="5">' + esc(f.msg) + '</textarea><div class="sub">Goes from the order phone. It\'s noted here, with a follow-up in 1 week if they don\'t order.</div><div class="err" role="alert">' + esc(f.texterr || '') + '</div><div class="row" style="margin:0"><button type="button" class="btn primary" data-wbsend="1"' + (f.busy ? ' disabled' : '') + '>' + (f.busy ? 'Sending…' : 'Send text') + '</button><button type="button" class="btn" data-wbtext="0">Cancel</button></div></div>' : '') +
+      (tr && tr[0] >= (x.lastAny || today) - 21 ? '<div class="note"><b>Delivery problem ' + esc(wbDay(tr[0])) + '</b>: not delivered' + (tr[1] ? ', ' + esc(tr[1]) : '') + '</div>' : '') +
+      wbFacts(x, today) + '<h4>Order calendar</h4>' + wbCal(x, today) + wbMonths(x, today) +
+      (x.from || x.to ? '<h4>Last texts</h4>' + [[x.from, 'From them'], [x.to, 'From you']].filter(function (t) { return t[0]; }).map(function (t) { return '<div class="wkreply"><span class="sub">' + t[1] + ', ' + esc(t[0][0]) + '</span><br>' + esc(t[0][1]) + '</div>'; }).join('') + (inTab && x.contacts[0] ? '<button type="button" class="btn small" data-wbread="1">Read the conversation</button>' : '') : '') +
+      wbForm(x) + (x.log.length ? '<h4>What was done</h4>' + x.log.slice().reverse().map(function (l) { return '<div class="wblog"><div><b>' + esc(l.kind) + '</b> <span class="sub">' + esc(l.at + (l.by ? ' · ' + l.by : '') + (l.follow ? ' · follow up ' + wbDay(l.follow) : '')) + '</span>' + (l.note ? '<div>' + esc(l.note) + '</div>' : '') + '</div>' + (l.id ? '<button type="button" class="btn small" data-wbdel="' + esc(l.id) + '">Remove</button>' : '') + '</div>'; }).join('') : '');
+  }
+  function wbKeep(name, log) { wb.gen = (wb.gen || 0) + 1; (wb.rows || []).forEach(function (r) { if (r[0] === name) r[9] = log; }); renderWinNow(); }
+  function renderWinNow() { if (activeTab() === 'winback') renderWin(); else { stale.winback = 1; wbBadge(wbList()); } }
+  function wbSave() {
+    var x = wbOne(wb.open), f = wb.form, dated = !/^(Note|Lost|Back)/.test(f.kind), follow = '';
+    if (!x || f.busy) return;
+    if (f.kind === 'Note' && !f.note.trim()) { f.err = 'Type the note first.'; drawWin(); $('wbNote').focus(); return; }
+    if (f.kind === 'Lost' && !f.why) { f.err = 'Choose a reason, so you can see later why customers leave.'; drawWin(); return; }
+    if (dated) { if (f.date) follow = dmyOfIso(f.date); else if (f.days) { var d = new Date(); d.setDate(d.getDate() + f.days); follow = fmtDmy(d); } }
+    if (f.date && f.date < isoOf(new Date())) { f.err = 'That date has passed.'; drawWin(); return; }
+    f.busy = true; f.err = ''; drawWin(); f.id = f.id || 'c' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+    callRetry('uiCrmLog', [x.name, { id: f.id, kind: f.kind, note: [f.kind === 'Lost' ? f.why : '', f.note.trim()].filter(Boolean).join(': '), follow: follow, was: x.kind }], 0).then(function (st) {
+      f.busy = false; var id = st.result.id, here = wb.form === f; wbKeep(x.name, st.result.log); if (here) { f.note = ''; closeWin(); }
+      toast(x.name + (f.kind === 'Lost' ? ' marked as lost' : follow ? ': follow up ' + wbDay(dayNum(dmy(follow))) : ' saved'), false, 'Undo', function () { wbRemove(x.name, id); });
+    }, function (e) { f.busy = false; f.err = errText(e); if (wb.form === f && wb.open) drawWin(); else toast(x.name + ' wasn\'t saved: ' + f.err, true); });
+  }
+  function wbRemove(name, id) { callRetry('uiCrmUnlog', [name, id], 0).then(function (st) { wbKeep(name, st.result.log); if (wb.open === name.trim().toLowerCase()) drawWin(); toast('Removed'); }, function (e) { toast(errText(e), true); }); }
+  function wbSend() {
+    var x = wbOne(wb.open), f = wb.form, can = x && wbTextOk(x), d = new Date(); if (!x || f.busy || !can.length) return;
+    if (!f.msg.trim()) { f.texterr = 'Type the message first.'; drawWin(); return; }
+    d.setDate(d.getDate() + 7); f.busy = true; f.texterr = ''; drawWin();
+    try { localStorage.setItem('wbText_v1', f.msg.split(x.name).join('{name}')); } catch (e) {}
+    call('uiCrmText', x.name, f.to || can[0][0], f.msg, { follow: fmtDmy(d), was: x.kind }).then(function (st) {      // never repeated by itself: it could go twice
+      f.busy = false; f.text = false; if (st.result.log) wbKeep(x.name, st.result.log); if (wb.form === f && wb.open) drawWin();
+      toast(st.result.unlogged ? 'Text sent, but it wasn\'t noted here. Save it as Texted.' : 'Text on its way to ' + x.name, !!st.result.unlogged);
+    }, function (e) { f.busy = false; f.texterr = errText(e); if (wb.form === f && wb.open) drawWin(); else toast('Text to ' + x.name + ': ' + f.texterr, true); });
+  }
+  $('tab-winback').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; var d = b.dataset;
+    if (d.wbv) { wb.view = d.wbv; wb.kind = ''; renderWin(); } else if (d.wbk) { wb.kind = wb.kind === d.wbk ? '' : d.wbk; renderWin(); } else if (d.wb !== undefined) openWin(d.wb); else if (d.wbretry) { wb.err = ''; renderWin(); }
+  });
+  $('wSearch').oninput = function () { wb.find = this.value; renderWin(); };
+  $('wSort').onchange = function () { wb.sort = this.value; renderWin(); };
+  $('wbClose').onclick = leaveWin;
+  $('wbCard').onclick = function () { var x = wbOne(wb.open), c = x && x.clients[0]; if (c && leaveWin()) openWeek(cKey(c)); };
+  $('wbBody').addEventListener('input', function (e) { var t = e.target, f = wb.form; f.touched = true; if (t.id === 'wbNote') f.note = t.value; else if (t.id === 'wbMsg') f.msg = t.value; });
+  $('wbBody').addEventListener('change', function (e) { var t = e.target, f = wb.form; f.touched = true; if (t.id === 'wbWhy') f.why = t.value; else if (t.id === 'wbTo') f.to = t.value; else if (t.id === 'wbDate') { f.date = t.value; drawWin(); } });
+  $('wbBody').addEventListener('click', function (e) {
+    if (e.target.closest('a.callto')) { wb.form.kind = 'Called'; wb.form.touched = true; setTimeout(function () { if (wb.open) drawWin(); }, 300); return; }
+    var b = e.target.closest('button'), f = wb.form, x = b && wbOne(wb.open); if (!b || !x || f.busy) return; var d = b.dataset; f.touched = true;
+    if (d.wbf) { f.kind = d.wbf; f.err = ''; f.date = ''; f.days = d.wbf === 'Leave for now' ? 30 : 7; drawWin(); }
+    else if (d.wbd) { f.days = +d.wbd; f.date = ''; drawWin(); }
+    else if (d.wbsave) wbSave(); else if (d.wbsend) wbSend(); else if (d.wbdel) wbRemove(x.name, d.wbdel);
+    else if (d.wbtext) { f.text = d.wbtext === '1'; if (f.text && !f.msg) f.msg = wbWording(x); drawWin(); if (f.text) $('wbMsg').focus(); }
+    else if (d.wbread) { var m = (x.contacts.filter(function (c) { return /^04/.test(c[0]); })[0] || x.contacts[0])[0]; if (leaveWin()) window.__messages.text(m); }
+  });
+  document.querySelector('nav').addEventListener('click', function (e) { if (e.target.closest('[data-tab=winback]') && wb.rows && Date.now() - wb.at > 60000) loadWin(); });
+  setTimeout(function first() { if (wb.rows || wb.busy) return; if (!S || pendingQuick > 0 || document.hidden) { setTimeout(first, 15000); return; } loadWin(); }, 12000);      // fetched ahead in a quiet moment, so the tab opens at once
 
   /* ---------- events ---------- */
   $('ctlNav').addEventListener('click', function (e) {
@@ -6062,7 +6345,8 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
     if (e.key === 'Escape') {
       if ($('findPop').classList.contains('show')) { closeFind(); return; }
       closeDayPick();
-      if ($('weekDrawer').classList.contains('show')) closeWeek();
+      if ($('wbDrawer').classList.contains('show')) leaveWin();
+      else if ($('weekDrawer').classList.contains('show')) closeWeek();
       else if ($('drawer').classList.contains('show')) closeEditor();
       else if ($('dupDrawer').classList.contains('show')) closeDup();
       else if ($('routeDrawer').classList.contains('show')) closeRoute();
@@ -6645,7 +6929,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
   }
 
   /* ---------- requests to the sheet ---------- */
-  var READS = { uiGetStateIf: 1, uiGetClientWeek: 1, uiAfterOpen: 1, uiShopState: 1, uiMapPoints: 1, uiRunTimes: 1, uiMapPics: 1, unread: 1, ping: 1, login: 1, plUiList: 1, plUiThread: 1, plUiClients: 1 };
+  var READS = { uiGetStateIf: 1, uiGetClientWeek: 1, uiAfterOpen: 1, uiShopState: 1, uiMapPoints: 1, uiRunTimes: 1, uiMapPics: 1, unread: 1, ping: 1, login: 1, plUiList: 1, plUiThread: 1, plUiClients: 1, uiCrm: 1 };
   /* Wording matters: the panel repeats a request by itself when an error says busy / lock / timed out / try again.
      A request that may have reached the sheet must not be repeated by itself, or a text could go out twice. */
   function post(o) {
@@ -6746,11 +7030,11 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
 
   /* ---------- phone layout: one-line top bar, the rest in sheets (shell.css). On a computer none of this shows ---------- */
   var ICON = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' + d + '</svg>'; };
-  var SHEETS = { today: 'shToday', clients: 'shClients', orders: 'shOrders' };
+  var SHEETS = { today: 'shToday', clients: 'shClients', orders: 'shOrders', winback: 'shWin' };
   function tab() { return D.querySelector('body > nav [aria-selected=true]').dataset.tab; }
   function closeSheets() { D.querySelectorAll('.sheet.show').forEach(function (x) { x.classList.remove('show'); }); }
   function find(on) {
-    if (!on) ['tSearch', 'oSearch'].forEach(function (id) { if ($(id).value) { $(id).value = ''; $(id).dispatchEvent(new Event('input')); } });
+    if (!on) ['tSearch', 'oSearch', 'wSearch'].forEach(function (id) { if ($(id).value) { $(id).value = ''; $(id).dispatchEvent(new Event('input')); } });
     D.body.classList.toggle('find', on); $('findBtn').setAttribute('aria-pressed', on);
   }
   function groups() {
@@ -6768,7 +7052,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
     $('whoLook').innerHTML = window.__look.html + window.__look.hues;
     D.querySelector('.ctlpane[data-pane=sending]').insertAdjacentHTML('afterbegin', '<div class="card" id="lookCard"><div class="lookrow"><div><h3>Look</h3><p class="help">Only on this device. Auto follows its own light or dark setting.</p></div>' + window.__look.html + '</div>' + window.__look.hues + '</div>');
     window.__look.show();
-    wrap('shToday', 'Today: show', $('tContact'), $('tDate')); wrap('shClients', 'Clients', $('filterBtn'), $('acBtn')); wrap('shOrders', 'Order list', $('oShow'), $('oPrint'));
+    wrap('shToday', 'Today: show', $('tContact'), $('tDate')); wrap('shClients', 'Clients', $('filterBtn'), $('acBtn')); wrap('shWin', 'Win back: sort', $('wSort'), $('wSort')); wrap('shOrders', 'Order list', $('oShow'), $('oPrint'));
     D.querySelector('header').insertAdjacentHTML('beforeend', '<div id="pgTitle"></div><div id="hdBtns"><button type="button" id="textsBtn"><span></span></button>' +
       '<button type="button" id="findBtn" aria-label="Search" aria-pressed="false">' + ICON('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>') + '</button>' +
       '<button type="button" id="moreBtn" aria-label="Filters and more">' + ICON('<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>') + '<i class="dot" hidden></i></button></div>');
@@ -6777,7 +7061,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
     $('veil').onclick = closeSheets;
     $('textsBtn').onclick = function () { $('shFor').textContent = $('nextDelivery').textContent; h.classList.add('show'); };
     $('moreBtn').onclick = function () { $(SHEETS[tab()]).classList.add('show'); };
-    $('findBtn').onclick = function () { var on = !D.body.classList.contains('find'); find(on); if (on) $(tab() === 'orders' ? 'oSearch' : 'tSearch').focus(); };
+    $('findBtn').onclick = function () { var on = !D.body.classList.contains('find'); find(on); if (on) $({ orders: 'oSearch', winback: 'wSearch' }[tab()] || 'tSearch').focus(); };
     $('oWeek').addEventListener('change', function () { if (this.checked) { closeSheets(); find(true); if (!$('oSearch').value) $('oSearch').focus(); } });
     D.querySelectorAll('.phonewarn').forEach(function (w) { w.addEventListener('click', function (e) { if (!e.target.closest('button')) w.classList.toggle('open'); }); });
     $('nowBar').lastChild.onclick = function () {
@@ -6798,7 +7082,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
     var pane = D.querySelector('.ctlpane.active').dataset.pane;      // the panel clears this when you change tabs
     D.querySelectorAll('#ctlNav button').forEach(function (x) { x.setAttribute('aria-selected', x.dataset.pane === pane); });
     $('pgTitle').textContent = b.firstChild.textContent;
-    $('findBtn').hidden = t !== 'today' && t !== 'orders'; $('moreBtn').hidden = !SHEETS[t];
+    $('findBtn').hidden = t !== 'today' && t !== 'orders' && t !== 'winback'; $('moreBtn').hidden = !SHEETS[t];
     var auto = $('hdrAutoTxt').textContent, q = shown($('qBadge')) ? parseInt($('qText').textContent, 10) || 0 : 0;
     $('textsBtn').classList.toggle('off', auto === 'OFF'); $('textsBtn').firstChild.textContent = 'Texts ' + (auto === 'OFF' ? 'off' : 'on') + (q ? ' · ' + q + ' queued' : '');
     if (t === 'today') ['tContact', 'tDate'].forEach(function (id) { var s = $(id); if (s.value) on.push(s.options[s.selectedIndex].textContent); });
@@ -6839,6 +7123,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
     D.querySelector('body > nav [data-tab=' + f.tab + ']').click();
     if (f.week) { $('scrim').classList.add('show'); $('weekDrawer').classList.add('show'); }
   };
+  window.__messages.text = openText;
   window.__messages.stay = function () { from = null; };
   window.__messages.label = function () { return from ? D.querySelector('body > nav [data-tab=' + from.tab + ']').firstChild.textContent : ''; };
   function callButtons(seen) {                   // Today and Clients: the number under the name becomes the button, on rows just drawn
@@ -6902,7 +7187,7 @@ body.wheel #veil { background: none !important; }   /* so the app can be seen ch
   /* The phone's Back button closes what's open, then goes to Today, and only then leaves the app */
   window.addEventListener('popstate', function (e) {
     if (!running || (e.state && e.state.app)) return;
-    var stay = true, shown = ['fCancel:drawer', 'rtCancel:routeDrawer', 'wkCancel:weekDrawer', 'dupClose:dupDrawer', 'rsClose:rsDrawer', 'xCancel:xDrawer', 'rcClose:rcDrawer', 'mpClose:mpDrawer', 'acClose:acDrawer', 'fdClose:fdDrawer', 'cmClose:cmDrawer'].filter(function (x) { return $(x.split(':')[1]).classList.contains('show'); })[0];
+    var stay = true, shown = ['wbClose:wbDrawer', 'fCancel:drawer', 'rtCancel:routeDrawer', 'wkCancel:weekDrawer', 'dupClose:dupDrawer', 'rsClose:rsDrawer', 'xCancel:xDrawer', 'rcClose:rcDrawer', 'mpClose:mpDrawer', 'acClose:acDrawer', 'fdClose:fdDrawer', 'cmClose:cmDrawer'].filter(function (x) { return $(x.split(':')[1]).classList.contains('show'); })[0];
     var pop = D.querySelector('.pop.show, .msgpop.show');
     if (D.querySelector('.sheet.show')) closeSheets();
     else if (pop) { if (pop.id === 'dayPick') D.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); pop.classList.remove('show'); }
